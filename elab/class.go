@@ -3,8 +3,8 @@ package elab
 import (
 	"slices"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Classes (§6.7.4). An interface is a structure marked as a class. Each of

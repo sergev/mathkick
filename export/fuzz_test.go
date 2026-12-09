@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"goproof/kernel"
+	"mathkick/kernel"
 )
 
 // FuzzExport reads arbitrary input: Read never panics, what it reads

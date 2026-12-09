@@ -3,9 +3,9 @@ package cache
 import (
 	"testing"
 
-	"goproof/elab"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/elab"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // FuzzDecode checks that decoding never panics, and that what decodes is

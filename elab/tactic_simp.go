@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // simp (§7.8) rewrites the target bottom-up to a fixed point. Terms are

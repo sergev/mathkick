@@ -3,8 +3,8 @@ package elab
 import (
 	"slices"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // ObjKind is the kind of a named object.

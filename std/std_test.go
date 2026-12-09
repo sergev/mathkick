@@ -7,11 +7,11 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/diag"
-	"goproof/elab"
-	"goproof/kernel"
-	"goproof/module"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/elab"
+	"mathkick/kernel"
+	"mathkick/module"
+	"mathkick/syntax"
 )
 
 // allowed lists the axioms that each package may depend on (spec §8.7).

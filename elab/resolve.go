@@ -3,8 +3,8 @@ package elab
 import (
 	"slices"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Instance resolution (§6.8). An instance-implicit argument is a

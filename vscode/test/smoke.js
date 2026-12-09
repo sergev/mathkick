@@ -1,7 +1,7 @@
-// A smoke test of goproof lsp through vscode-jsonrpc, the protocol library
-// of the VS Code client: it opens examples/exercises/sort.gp and asks for
+// A smoke test of mkick lsp through vscode-jsonrpc, the protocol library
+// of the VS Code client: it opens examples/exercises/sort.math and asks for
 // diagnostics, goals, hover, and completion.
-// Usage: node test/smoke.js [path to goproof]
+// Usage: node test/smoke.js [path to mkick]
 'use strict';
 
 const assert = require('assert');
@@ -12,8 +12,8 @@ const url = require('url');
 const rpc = require('vscode-jsonrpc/node');
 
 const root = path.resolve(__dirname, '../..');
-const goproof = process.argv[2] || path.join(root, 'goproof');
-const file = path.join(root, 'examples/exercises/sort.gp');
+const mkick = process.argv[2] || path.join(root, 'mkick');
+const file = path.join(root, 'examples/exercises/sort.math');
 const uri = url.pathToFileURL(file).toString();
 const text = fs.readFileSync(file, 'utf8');
 
@@ -24,7 +24,7 @@ function positionOf(marker, delta) {
 }
 
 async function main() {
-  const server = cp.spawn(goproof, ['lsp', '-cache=false'], { stdio: ['pipe', 'pipe', 'inherit'] });
+  const server = cp.spawn(mkick, ['lsp', '-cache=false'], { stdio: ['pipe', 'pipe', 'inherit'] });
   const conn = rpc.createMessageConnection(new rpc.StreamMessageReader(server.stdout), new rpc.StreamMessageWriter(server.stdin));
   const diagnostics = new Promise((resolve) => {
     conn.onNotification('textDocument/publishDiagnostics', (p) => { if (p.uri === uri) resolve(p.diagnostics); });
@@ -34,15 +34,15 @@ async function main() {
     processId: process.pid, rootUri: url.pathToFileURL(root).toString(),
     capabilities: { general: { positionEncodings: ['utf-16'] } },
   });
-  assert.strictEqual(init.serverInfo.name, 'goproof');
+  assert.strictEqual(init.serverInfo.name, 'mathkick');
   assert.ok(init.capabilities.hoverProvider && init.capabilities.completionProvider);
   conn.sendNotification('initialized', {});
-  conn.sendNotification('textDocument/didOpen', { textDocument: { uri, languageId: 'goproof', version: 1, text } });
+  conn.sendNotification('textDocument/didOpen', { textDocument: { uri, languageId: 'mathkick', version: 1, text } });
 
   const ds = await diagnostics;
   assert.deepStrictEqual(ds, [], 'no diagnostics');
 
-  const goals = await conn.sendRequest('goproof/goals', { textDocument: { uri }, position: positionOf('simp insert, h', 1) });
+  const goals = await conn.sendRequest('mathkick/goals', { textDocument: { uri }, position: positionOf('simp insert, h', 1) });
   assert.ok(goals && goals.before.length === 1 && goals.before[0].includes('|- '), 'goals: ' + JSON.stringify(goals));
 
   const hover = await conn.sendRequest('textDocument/hover', { textDocument: { uri }, position: positionOf('list.Perm', 6) });

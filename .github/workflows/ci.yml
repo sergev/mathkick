@@ -29,7 +29,7 @@ jobs:
         run: make test
       - name: Check std and examples
         run: make check
-      - name: Export and verify them with gpverify
+      - name: Export and verify them with mverify
         run: make verify
 
   # Packages the VS Code extension.
@@ -47,7 +47,7 @@ jobs:
           node-version: lts/*
       - name: Package
         run: make vscode
-      - name: Talk to goproof lsp
+      - name: Talk to mkick lsp
         run: make build && cd vscode && npm test
 
   # Compares the benchmarks of the base and the head. Runners are noisy,

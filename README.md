@@ -1,12 +1,12 @@
-# Goproof
+# Mathkick
 
-[![CI](https://github.com/sergev/goproof/actions/workflows/ci.yml/badge.svg)](https://github.com/sergev/goproof/actions/workflows/ci.yml)
+[![CI](https://github.com/sergev/mathkick/actions/workflows/ci.yml/badge.svg)](https://github.com/sergev/mathkick/actions/workflows/ci.yml)
 
-Goproof is a proof assistant with the look and feel of Go. You use it to write mathematical definitions and theorems, and to prove those theorems in a way a computer can check.
+Mathkick is a proof assistant with the look and feel of Go. You use it to write mathematical definitions and theorems, and to prove those theorems in a way a computer can check.
 
 It is inspired by [Lean](https://lean-lang.org) and is based on dependent type theory, specifically a variant of the Calculus of Inductive Constructions. Propositions are types, and a proof is a term of that type. A small trusted kernel checks every proof, so a bug elsewhere in the tool cannot make a false theorem pass.
 
-Goproof's syntax follows Go. Code is organized in packages and uses `func`, `type`, `struct`, and `interface`, with braces and no semicolons. A theorem's body is a block of tactics, and proofs can also be written directly as terms.
+Mathkick's syntax follows Go. Code is organized in packages and uses `func`, `type`, `struct`, and `interface`, with braces and no semicolons. A theorem's body is a block of tactics, and proofs can also be written directly as terms.
 
 ```go
 package arith
@@ -35,36 +35,36 @@ The checker works. A small trusted kernel, the elaborator, and tactics are in pl
 
 ## Building and installing
 
-Goproof needs Go 1.24 or later, and nothing else. Get the source, then build and install:
+Mathkick needs Go 1.24 or later, and nothing else. Get the source, then build and install:
 
 ```
-git clone https://github.com/sergev/goproof.git
-cd goproof
-make            # builds ./goproof and ./gpverify
+git clone https://github.com/sergev/mathkick.git
+cd mathkick
+make            # builds ./mkick and ./mverify
 make install    # installs them in ~/.local/bin
 ```
 
-`make install BINDIR=/usr/local/bin` installs elsewhere; the directory should be in your `PATH`. Without `make`, `go install ./cmd/goproof` installs the binary in `$(go env GOPATH)/bin`.
+`make install BINDIR=/usr/local/bin` installs elsewhere; the directory should be in your `PATH`. Without `make`, `go install ./cmd/mkick` installs the binary in `$(go env GOPATH)/bin`.
 
-To check that everything works, `make test` runs the tests, `make check` checks the standard library and the examples, and `make verify` checks them again with `gpverify`.
+To check that everything works, `make test` runs the tests, `make check` checks the standard library and the examples, and `make verify` checks them again with `mverify`.
 
 ## Usage
 
 ```
-goproof check file.gp       # check a single file
-goproof check examples      # check a package
-goproof fmt -w file.gp      # format
-goproof lsp                 # the language server, for editors
-goproof export -o p.gpx p   # write the kernel's declarations of p and its imports
-gpverify p.gpx              # check them again, with the kernel alone
+mkick prove file.math       # check a single file
+mkick prove examples      # check a package
+mkick fmt -w file.math      # format
+mkick lsp                 # the language server, for editors
+mkick export -o p.mathx p   # write the kernel's declarations of p and its imports
+mverify p.mathx              # check them again, with the kernel alone
 ```
 
-`gpverify` is a small program that contains only the kernel and a reader of the export format. It checks a proof again without the parser, the elaborator, or the tactics, lists the axioms a theorem depends on with `-axioms`, prints a statement with `-show`, and compares statements with those of a reference export with `-expect`.
+`mverify` is a small program that contains only the kernel and a reader of the export format. It checks a proof again without the parser, the elaborator, or the tactics, lists the axioms a theorem depends on with `-axioms`, prints a statement with `-show`, and compares statements with those of a reference export with `-expect`.
 
 ## Editor support
 
-The [VS Code extension](vscode/) shows the goals at the cursor in a panel beside the editor, reports errors as you type, and gives the type and documentation of a name on hover, go to definition, completion, and formatting. Build it with `make vscode`, which needs npm, and install it with `code --install-extension vscode/goproof-*.vsix`. Other editors can use `goproof lsp`, a language server described in [doc/Editor.md](doc/Editor.md).
+The [VS Code extension](vscode/) shows the goals at the cursor in a panel beside the editor, reports errors as you type, and gives the type and documentation of a name on hover, go to definition, completion, and formatting. Build it with `make vscode`, which needs npm, and install it with `code --install-extension vscode/mathkick-*.vsix`. Other editors can use `mkick lsp`, a language server described in [doc/Editor.md](doc/Editor.md).
 
 ## License
 
-Goproof is released under the MIT License. See [LICENSE](LICENSE).
+Mathkick is released under the MIT License. See [LICENSE](LICENSE).

@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Equation theorems of recursive functions (§8.6) live in the namespace

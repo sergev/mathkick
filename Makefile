@@ -12,12 +12,12 @@ LIMIT = ulimit -v 4000000 2>/dev/null; timeout 600
 all: build
 
 build:
-	go build -o goproof ./cmd/goproof
-	go build -o gpverify ./cmd/gpverify
+	go build -o mkick ./cmd/mkick
+	go build -o mverify ./cmd/mverify
 
 install: build
 	install -d $(BINDIR)
-	install -m 755 goproof gpverify $(BINDIR)
+	install -m 755 mkick mverify $(BINDIR)
 
 test:
 	($(LIMIT) env GOMEMLIMIT=2GiB go test ./...)
@@ -25,27 +25,27 @@ test:
 lint:
 	@out=$$(gofmt -l .); if [ -n "$$out" ]; then echo "gofmt needed:"; echo "$$out"; exit 1; fi
 	go vet ./...
-	@out=$$(go run ./cmd/goproof fmt -l examples std); if [ -n "$$out" ]; then echo "goproof fmt needed:"; echo "$$out"; exit 1; fi
+	@out=$$(go run ./cmd/mkick fmt -l examples std); if [ -n "$$out" ]; then echo "mkick fmt needed:"; echo "$$out"; exit 1; fi
 
 # The end-to-end check: the standard library with no sorry, the
 # examples as one package, and the ports of Theorem Proving in Lean 4
 # and of Euclid.
 check: build
-	($(LIMIT) ./goproof check std/...)
-	($(LIMIT) ./goproof check examples)
-	($(LIMIT) ./goproof check examples/tpil/...)
-	($(LIMIT) ./goproof check examples/exercises)
-	($(LIMIT) ./goproof check examples/euclid/...)
+	($(LIMIT) ./mkick prove std/...)
+	($(LIMIT) ./mkick prove examples)
+	($(LIMIT) ./mkick prove examples/tpil/...)
+	($(LIMIT) ./mkick prove examples/exercises)
+	($(LIMIT) ./mkick prove examples/euclid/...)
 
 # Export what check checks, into .verify/, and check the exports again
-# with gpverify, which trusts only the kernel (doc/Export.md).
+# with mverify, which trusts only the kernel (doc/Export.md).
 VERIFY = std/... examples examples/exercises examples/tpil/... examples/euclid/...
 verify: build
 	@mkdir -p .verify
 	@for t in $(VERIFY); do \
-		f=".verify/$$(echo $$t | sed 's|/\.\.\.$$||; s|/|_|g').gpx"; \
-		($(LIMIT) ./goproof export -o "$$f" $$t) || exit 1; \
-		($(LIMIT) ./gpverify "$$f") || exit 1; \
+		f=".verify/$$(echo $$t | sed 's|/\.\.\.$$||; s|/|_|g').mathx"; \
+		($(LIMIT) ./mkick export -o "$$f" $$t) || exit 1; \
+		($(LIMIT) ./mverify "$$f") || exit 1; \
 	done
 
 # Regenerate the golden files of the parser, formatter, and elaborator;
@@ -74,10 +74,10 @@ fuzz:
 	done
 
 # Benchmarks of a cold check of std/..., the examples, and the stress
-# package (cmd/goproof/testdata/stress), into bench.txt; compare two runs
+# package (cmd/mkick/testdata/stress), into bench.txt; compare two runs
 # with benchstat (golang.org/x/perf).
 bench:
-	@($(LIMIT) go test ./cmd/goproof -run '^$$' -bench . -benchtime=1x -count=6 > bench.txt) || { cat bench.txt; exit 1; }
+	@($(LIMIT) go test ./cmd/mkick -run '^$$' -bench . -benchtime=1x -count=6 > bench.txt) || { cat bench.txt; exit 1; }
 	@cat bench.txt
 
 # docs: the SVG figures and the PDFs; docs-pdf: only the PDFs (pandoc
@@ -89,10 +89,10 @@ docs-pdf:
 	$(MAKE) -C doc pdf
 
 # The VS Code extension (vscode), packaged as a .vsix; needs npm.
-# Install it with: code --install-extension vscode/goproof-*.vsix
+# Install it with: code --install-extension vscode/mathkick-*.vsix
 vscode:
 	cp LICENSE vscode/LICENSE
 	cd vscode && npm ci --no-audit --no-fund && npx vsce package
 
 clean:
-	rm -f goproof vscode/*.vsix gpverify .verify/*.gpx
+	rm -f mkick vscode/*.vsix mverify .verify/*.mathx

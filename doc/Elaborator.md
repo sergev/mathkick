@@ -1,6 +1,6 @@
-# The Goproof Elaborator
+# The Mathkick Elaborator
 
-This document describes the elaborator of Goproof: the package `elab/`. It says what the elaborator does, how a package flows through it, and how its main parts work: names, terms, metavariables, unification, instances, pattern matching, recursion, and tactics. The language is defined in [Language_Specification.md](Language_Specification.md) ("spec"), and the kernel, which checks everything the elaborator produces, in [Kernel.md](Kernel.md).
+This document describes the elaborator of Mathkick: the package `elab/`. It says what the elaborator does, how a package flows through it, and how its main parts work: names, terms, metavariables, unification, instances, pattern matching, recursion, and tactics. The language is defined in [Language_Specification.md](Language_Specification.md) ("spec"), and the kernel, which checks everything the elaborator produces, in [Kernel.md](Kernel.md).
 
 ## 1. Purpose
 
@@ -81,7 +81,7 @@ Types, instances, axioms, aliases, and variables have their own, shorter paths (
 - **`check` and `typ`** recover with an *error term*, a fresh metavariable of the expected type, so that independent errors later in the declaration are reported too. The declaration is marked as failed.
 - **`protect`** recovers per declaration. A failed declaration is not added, and the declarations that use it are skipped silently.
 
-**Interruption** (`interrupt.go`). `Config.Interrupt`, the function that `goproof check` also gives the kernel (doc/Kernel.md §4.6), is called by `poll` in the long loops (postponed constraints, `simp`'s rewriting, `auto`'s search) and before any error is reported, since the error may follow from the interruption. A kernel error caused by it, from a query or an `Add`, is recognized too. Then `panic(interrupted{…})` passes through the recovery of declarations up to `Check`, which reports one error at the innermost tactic, directive, or declaration running (`active`, set by `at`), and checks no more of the package.
+**Interruption** (`interrupt.go`). `Config.Interrupt`, the function that `mkick prove` also gives the kernel (doc/Kernel.md §4.6), is called by `poll` in the long loops (postponed constraints, `simp`'s rewriting, `auto`'s search) and before any error is reported, since the error may follow from the interruption. A kernel error caused by it, from a query or an `Add`, is recognized too. Then `panic(interrupted{…})` passes through the recovery of declarations up to `Check`, which reports one error at the innermost tactic, directive, or declaration running (`active`, set by `at`), and checks no more of the package.
 
 ## 6. Terms
 
@@ -209,18 +209,18 @@ A theorem's body, or a `proof { … }` expression, is a tactic block (`tactic.go
 
 **Directives** run after the package is checked (`directive.go`). `#check` prints a type, `#reduce` and `#eval` reduce with the kernel's `Reduce`, `#print` prints a declaration, and `#axioms` collects the axioms a declaration depends on, by walking the constants of its value.
 
-**Printing** (`print.go`). The `Printer` prints core terms in Goproof syntax: applications as calls, `Eq` as `==`, `Nat` literals as numerals, implicit arguments hidden, and auxiliary nested types as their occurrences. When an expected and a found type print the same, `distinct` prints them again with implicit arguments, then with universe levels.
+**Printing** (`print.go`). The `Printer` prints core terms in Mathkick syntax: applications as calls, `Eq` as `==`, `Nat` literals as numerals, implicit arguments hidden, and auxiliary nested types as their occurrences. When an expected and a found type print the same, `distinct` prints them again with implicit arguments, then with universe levels.
 
 **Diagnostics.** Errors and warnings go to a `diag.List`, with notes: the expected and found types, the goals at a failing tactic, a missing case, or the origin of a metavariable. The command prints them in GCC's style (spec Appendix B).
 
 ## 13. The prelude
 
-`LoadPrelude` (`prelude.go`) creates the environment and calls the kernel's `InitNat`. It elaborates `std/prelude` with the built-ins already declared, then calls `InitString` and `AddQuot`, declares the quotient primitives as objects, and elaborates the files that need them or the whole prelude (`lateFiles`: `funext.gp`, `algebra.gp`, `ring.gp`, `linarith.gp`) as a second package with the same path, whose scope, methods, instances, and hints it merges. Its `Package` is the universe scope of every later package. Inductive types of the prelude wait for `PUnit`, `PProd`, `Eq`, and `HEq`, which their derived constants need.
+`LoadPrelude` (`prelude.go`) creates the environment and calls the kernel's `InitNat`. It elaborates `std/prelude` with the built-ins already declared, then calls `InitString` and `AddQuot`, declares the quotient primitives as objects, and elaborates the files that need them or the whole prelude (`lateFiles`: `funext.math`, `algebra.math`, `ring.math`, `linarith.math`) as a second package with the same path, whose scope, methods, instances, and hints it merges. Its `Package` is the universe scope of every later package. Inductive types of the prelude wait for `PUnit`, `PProd`, `Eq`, and `HEq`, which their derived constants need.
 
 ## 14. Testing
 
-- **Golden tests.** `elab/testdata/*.gp` are checked with the prelude. Their directive output is compared with `.out` files, and their diagnostics with `// ERROR` comments. `go test ./elab -update` regenerates the outputs.
+- **Golden tests.** `elab/testdata/*.math` are checked with the prelude. Their directive output is compared with `.out` files, and their diagnostics with `// ERROR` comments. `go test ./elab -update` regenerates the outputs.
 - **Shared prelude.** Tests load the prelude once, and reset the environment with `env.Truncate` for each file (`shared_test.go`).
 - **Strict mode.** In tests, an internal error, a metavariable reaching the kernel, or a kernel rejection panics instead of being reported.
-- **End to end.** `examples/`, the error examples in `examples/testdata/errors/`, the specification's examples, and `std/...` are checked by tests in `cmd/goproof` and `std`.
+- **End to end.** `examples/`, the error examples in `examples/testdata/errors/`, the specification's examples, and `std/...` are checked by tests in `cmd/mkick` and `std`.
 - **Fuzzing.** `FuzzCheck` elaborates random inputs, which must not crash the elaborator or reach the kernel ill-formed. Fuzz only with limits on memory and time.

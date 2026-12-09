@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"goproof/kernel"
-	"goproof/limit"
+	"mathkick/kernel"
+	"mathkick/limit"
 )
 
 // edits returns versions of src, each an edit of the one before or of
@@ -65,10 +65,10 @@ func edits(t *testing.T, src string) []string {
 // diagnostics, the records, and the view must be the same.
 func TestIncremental(t *testing.T) {
 	files := []string{
-		"../examples/exercises/lists.gp",
-		"../std/list/perm.gp",
-		"../std/order/order.gp",
-		"../std/nat/dvd.gp",
+		"../examples/exercises/lists.math",
+		"../std/list/perm.math",
+		"../std/order/order.math",
+		"../std/nat/dvd.math",
 	}
 	if testing.Short() {
 		files = files[:1]
@@ -157,7 +157,7 @@ func sameRecord(a, b kernel.Record) bool {
 // TestIncrementalAfterCancel cancels checks part of the way, then checks
 // from what they left: the result must still be that of a fresh check.
 func TestIncrementalAfterCancel(t *testing.T) {
-	path, _ := filepath.Abs("../std/nat/dvd.gp")
+	path, _ := filepath.Abs("../std/nat/dvd.math")
 	src, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)
@@ -200,7 +200,7 @@ func TestIncrementalAfterCancel(t *testing.T) {
 func TestFreshStart(t *testing.T) {
 	defer func(n int) { maxParsed = n }(maxParsed)
 	maxParsed = 1 << 10
-	path, _ := filepath.Abs("../std/order/order.gp")
+	path, _ := filepath.Abs("../std/order/order.math")
 	src, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)

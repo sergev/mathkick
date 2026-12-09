@@ -11,10 +11,10 @@ import (
 
 var update = flag.Bool("update", false, "update golden files")
 
-// TestGolden formats testdata/*.gp and compares the output with
+// TestGolden formats testdata/*.math and compares the output with
 // testdata/*.golden. check verifies the AST, comments, and idempotence.
 func TestGolden(t *testing.T) {
-	files, _ := filepath.Glob("testdata/*.gp")
+	files, _ := filepath.Glob("testdata/*.math")
 	if len(files) == 0 {
 		t.Fatal("no golden tests")
 	}
@@ -24,7 +24,7 @@ func TestGolden(t *testing.T) {
 			t.Fatal(err)
 		}
 		out := check(t, name, src)
-		golden := strings.TrimSuffix(name, ".gp") + ".golden"
+		golden := strings.TrimSuffix(name, ".math") + ".golden"
 		if *update {
 			if err := os.WriteFile(golden, out, 0o644); err != nil {
 				t.Fatal(err)

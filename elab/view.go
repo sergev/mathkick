@@ -4,8 +4,8 @@ import (
 	"maps"
 	"slices"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // A View is the elaborator's knowledge of a checked package, beyond its

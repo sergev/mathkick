@@ -12,9 +12,9 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 var update = flag.Bool("update", false, "update golden files")
@@ -48,7 +48,7 @@ var marker = regexp.MustCompile(`// (ERROR|WARNING|NOTE) "(.*)"`)
 // ERROR and WARNING comments, line by line, as in examples/testdata/errors; other
 // files must check with no diagnostics.
 func TestCheck(t *testing.T) {
-	paths, _ := filepath.Glob("testdata/*.gp")
+	paths, _ := filepath.Glob("testdata/*.math")
 	for _, path := range paths {
 		src, err := os.ReadFile(path)
 		if err != nil {
@@ -57,7 +57,7 @@ func TestCheck(t *testing.T) {
 		fset, _, _ := sharedPrelude(t)
 		var out bytes.Buffer
 		diags := checkSource(t, fset, &out, path).Diagnostics()
-		golden := strings.TrimSuffix(path, ".gp") + ".out"
+		golden := strings.TrimSuffix(path, ".math") + ".out"
 		if *update && out.Len() > 0 {
 			if err := os.WriteFile(golden, out.Bytes(), 0o644); err != nil {
 				t.Fatal(err)
@@ -135,7 +135,7 @@ func describe(ds []*diag.Diagnostic) string {
 
 func TestPackageClause(t *testing.T) {
 	dir := t.TempDir()
-	a, b := filepath.Join(dir, "a.gp"), filepath.Join(dir, "b.gp")
+	a, b := filepath.Join(dir, "a.math"), filepath.Join(dir, "b.math")
 	os.WriteFile(a, []byte("package p\n\naxiom A() Prop\n"), 0o644)
 	os.WriteFile(b, []byte("package q\n\naxiom A() Prop\n"), 0o644)
 	fset := syntax.NewFileSet()
@@ -159,7 +159,7 @@ type Vec[A Type] inductive(n Nat) {
 }
 type Sigma[u, v Level, A Sort(u), B func(A) Sort(v)] struct { fst A; snd B(fst) }
 `)
-	f, errs := syntax.ParseFile(fset, "x.gp", src)
+	f, errs := syntax.ParseFile(fset, "x.math", src)
 	if len(errs) > 0 {
 		t.Fatal(errs[0].Msg)
 	}
@@ -199,7 +199,7 @@ type Sigma[u, v Level, A Sort(u), B func(A) Sort(v)] struct { fst A; snd B(fst) 
 // the error files of testdata shows the goals (Appendix B), but for "no
 // goals" and termination.
 func TestTacticErrorGoals(t *testing.T) {
-	paths, _ := filepath.Glob("testdata/*_errors.gp")
+	paths, _ := filepath.Glob("testdata/*_errors.math")
 	for _, path := range paths {
 		fset, _, _ := sharedPrelude(t)
 		diags := checkSource(t, fset, io.Discard, path)

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/diag"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/syntax"
 )
 
 // TestSimpSuggest checks that the call simp? suggests proves its goal:
@@ -39,7 +39,7 @@ theorem E(x Nat) (if x + 0 == x { 1 } else { 2 }) == 1 { simp? }
 	dir := t.TempDir()
 	var fset *syntax.FileSet
 	check := func(src string) *diag.List {
-		path := filepath.Join(dir, "p.gp")
+		path := filepath.Join(dir, "p.math")
 		if err := os.WriteFile(path, []byte(src), 0o644); err != nil {
 			t.Fatal(err)
 		}
@@ -80,7 +80,7 @@ theorem T(a, b, c, d Prop, h1 a -> b, h2 a -> c, h3 b -> d, h4 c -> d) d {
 	auto
 }
 `
-	path := filepath.Join(t.TempDir(), "p.gp")
+	path := filepath.Join(t.TempDir(), "p.math")
 	if err := os.WriteFile(path, []byte(src), 0o644); err != nil {
 		t.Fatal(err)
 	}

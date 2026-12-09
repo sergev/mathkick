@@ -15,20 +15,20 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/diag"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/syntax"
 )
 
 // ModFile is the name of the file at the root of a module.
-const ModFile = "goproof.mod"
+const ModFile = "mathkick.mod"
 
 // Module is a directory tree of packages, with an import path.
 type Module struct {
-	Path string // its import path, from goproof.mod
-	Root string // the directory of goproof.mod
+	Path string // its import path, from mathkick.mod
+	Root string // the directory of mathkick.mod
 }
 
-// ParseModFile returns the module path that a goproof.mod declares: one
+// ParseModFile returns the module path that a mathkick.mod declares: one
 // line "module <path>", with blank lines and // comments allowed.
 func ParseModFile(src []byte) (string, error) {
 	var mod string
@@ -61,7 +61,7 @@ func validPath(p string) bool {
 }
 
 // FindModule returns the module that contains dir: that of the nearest
-// goproof.mod in dir or above it, or nil if there is none.
+// mathkick.mod in dir or above it, or nil if there is none.
 func FindModule(dir string) (*Module, error) {
 	abs, err := filepath.Abs(dir)
 	if err != nil {
@@ -183,7 +183,7 @@ func (l *Loader) LoadDir(dir string) *Package {
 	}
 	names := l.glob(dir)
 	if len(names) == 0 {
-		l.Diags.Errorf(syntax.NoPos, "no Goproof files in %s", dir)
+		l.Diags.Errorf(syntax.NoPos, "no Mathkick files in %s", dir)
 		return nil
 	}
 	p := &Package{Path: ip, Dir: dir}
@@ -226,14 +226,14 @@ func (l *Loader) readFile(name string) ([]byte, error) {
 	return os.ReadFile(name)
 }
 
-// glob returns the .gp files of dir, on disk or in the overlay, sorted.
+// glob returns the .math files of dir, on disk or in the overlay, sorted.
 func (l *Loader) glob(dir string) []string {
-	names, _ := filepath.Glob(filepath.Join(dir, "*.gp"))
+	names, _ := filepath.Glob(filepath.Join(dir, "*.math"))
 	if len(l.Overlay) > 0 {
 		abs, err := filepath.Abs(dir)
 		if err == nil {
 			for name := range l.Overlay {
-				if filepath.Dir(name) == abs && filepath.Ext(name) == ".gp" {
+				if filepath.Dir(name) == abs && filepath.Ext(name) == ".math" {
 					rel := filepath.Join(dir, filepath.Base(name))
 					if !slices.Contains(names, rel) {
 						names = append(names, rel)
@@ -305,7 +305,7 @@ func (l *Loader) load(imp Import, by *Package) {
 				return l.readFile(filepath.Join(l.StdDir, filepath.FromSlash(name)))
 			}
 		} else {
-			names, _ = fs.Glob(l.Std, path.Join(dir, "*.gp"))
+			names, _ = fs.Glob(l.Std, path.Join(dir, "*.math"))
 			slices.Sort(names)
 		}
 		if len(names) == 0 {
@@ -326,7 +326,7 @@ func (l *Loader) load(imp Import, by *Package) {
 		dir := filepath.Join(l.Module.Root, filepath.FromSlash(rel))
 		names := l.glob(dir)
 		if len(names) == 0 {
-			l.Diags.Errorf(imp.Pos, "cannot find package %q: no Goproof files in %s", imp.Path, dir)
+			l.Diags.Errorf(imp.Pos, "cannot find package %q: no Mathkick files in %s", imp.Path, dir)
 			return
 		}
 		p.Dir = dir

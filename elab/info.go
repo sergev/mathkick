@@ -3,9 +3,9 @@ package elab
 import (
 	"slices"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Info collects what the elaborator found at spans of the source, for an

@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // elabString elaborates the expression src with the level parameters
@@ -17,7 +17,7 @@ func elabString(t *testing.T, src string, lparams ...string) (string, string, []
 	t.Helper()
 	env := testEnv(t)
 	fset := syntax.NewFileSet()
-	x, errs := syntax.ParseExpr(fset, "x.gp", []byte(src))
+	x, errs := syntax.ParseExpr(fset, "x.math", []byte(src))
 	if len(errs) > 0 {
 		t.Fatalf("%s: %s", src, errs[0].Msg)
 	}

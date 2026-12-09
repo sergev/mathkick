@@ -1,12 +1,12 @@
-# The Goproof Language Specification
+# The Mathkick Language Specification
 
 ## 1. Introduction
 
-Goproof is a proof assistant with the syntax of Go. Its logic is dependent type theory: a variant of the Calculus of Inductive Constructions, as in Lean 4. Propositions are types, and a proof of a proposition is a term of that type.
+Mathkick is a proof assistant with the syntax of Go. Its logic is dependent type theory: a variant of the Calculus of Inductive Constructions, as in Lean 4. Propositions are types, and a proof of a proposition is a term of that type.
 
-This document defines the language: its lexical structure, its grammar, and its meaning. Where Goproof follows Go, it says so briefly. Where it differs, it says how.
+This document defines the language: its lexical structure, its grammar, and its meaning. Where Mathkick follows Go, it says so briefly. Where it differs, it says how.
 
-A Goproof program is a set of packages. A package holds definitions, theorems, and their proofs. The checker reads the packages, translates them into a small core language, and has a *kernel* check every declaration. Only the kernel is trusted (§8.8). Goproof generates no code: evaluation (`#eval`, `#reduce`) is reduction by the kernel.
+A Mathkick program is a set of packages. A package holds definitions, theorems, and their proofs. The checker reads the packages, translates them into a small core language, and has a *kernel* check every declaration. Only the kernel is trusted (§8.8). Mathkick generates no code: evaluation (`#eval`, `#reduce`) is reduction by the kernel.
 
 ![The path of a declaration through the checker. Only the kernel is trusted.](figures/trust.svg)
 
@@ -31,7 +31,7 @@ The examples are checked: every Go-highlighted example in this document is a par
 
 ## 3. Source code representation
 
-Source code is Unicode text in UTF-8, in files with the extension `.gp`. The text is not normalized: an accented code point differs from a letter followed by a combining accent. A byte order mark (U+FEFF) is ignored at the start of a file, and is an error anywhere else.
+Source code is Unicode text in UTF-8, in files with the extension `.math`. The text is not normalized: an accented code point differs from a letter followed by a combining accent. A byte order mark (U+FEFF) is ignored at the start of a file, and is an error anywhere else.
 
 ### 3.1 Characters
 
@@ -129,7 +129,7 @@ Warnings cannot be suppressed; rename the identifier instead.
 
 ### 4.5 Keywords
 
-All 25 keywords of Go are reserved, though some have no meaning in Goproof. Using one of those is a syntax error.
+All 25 keywords of Go are reserved, though some have no meaning in Mathkick. Using one of those is a syntax error.
 
 ```
 break        default      func         interface    select
@@ -139,7 +139,7 @@ const        fallthrough  if           range        type
 continue     for          import       return       var
 ```
 
-Goproof adds:
+Mathkick adds:
 
 ```
 axiom        exists       instance     proof        theorem
@@ -250,7 +250,7 @@ attribute = "@" identifier .
 
 ## 5. Terms and types
 
-Types are terms, so Goproof has one syntactic category, the *expression*, for values, types, propositions, and proofs. `Nat`, `0`, `n + 0 == n`, and a proof of it are all expressions. The elaborator, not the parser, decides what an expression denotes. Typing rules are in §8.
+Types are terms, so Mathkick has one syntactic category, the *expression*, for values, types, propositions, and proofs. `Nat`, `0`, `n + 0 == n`, and a proof of it are all expressions. The elaborator, not the parser, decides what an expression denotes. Typing rules are in §8.
 
 ### 5.1 Names and selectors
 
@@ -741,22 +741,22 @@ Declaration   = VarDecl | FuncDecl | TheoremDecl | AxiomDecl | TypeDecl | Instan
 
 Packages and imports work as in Go:
 
-- **Packages.** A package is a directory of `.gp` files with the same package clause. Package names are lowercase by convention.
-- **Modules.** A *module* is a directory tree with a file `goproof.mod` at its root. The file holds one line, `module <path>`, possibly followed by `//` comments; the path must not start with `std`. A package's import path is the module path followed by the package's directory relative to the root: in module `example.com/proofs`, the directory `algebra/group` is the package `"example.com/proofs/algebra/group"`. There are no versions, and nothing is downloaded. Outside a module, a package may import only the standard library, and its import path is its name.
+- **Packages.** A package is a directory of `.math` files with the same package clause. Package names are lowercase by convention.
+- **Modules.** A *module* is a directory tree with a file `mathkick.mod` at its root. The file holds one line, `module <path>`, possibly followed by `//` comments; the path must not start with `std`. A package's import path is the module path followed by the package's directory relative to the root: in module `example.com/proofs`, the directory `algebra/group` is the package `"example.com/proofs/algebra/group"`. There are no versions, and nothing is downloaded. Outside a module, a package may import only the standard library, and its import path is its name.
 - **Import paths.** Paths that start with `std/` name the standard library, which the checker carries with it (§9). Other paths name packages of the current module.
 - **Import names.** An import declares the package's name in the file's scope, or the given alias: `import l "std/list"`. With `.`, the exported names of the package are declared in the file's scope directly. With `_`, the package is imported only for its instances and methods.
 - **The prelude.** Every package sees the prelude, `std/prelude`, which cannot be imported (§6.13).
 - **Errors.** An import cycle is an error at the import that closes it. So are an unused import and an import of a missing package.
 
-**Checking.** The command `goproof check` checks a directory, every package of a tree (`dir/...`), or files given on the command line, which form one package. As in Go, a tree's directories named `testdata` are skipped. Imported packages are checked first, in the same environment; only the named packages print the output of their directives. A standard library package checked from disk, as in `goproof check std/...`, imports the standard library from disk too. The option `-color=auto|always|never` controls colors (Appendix B). The exit status is 1 if there are errors.
+**Checking.** The command `mkick prove` checks a directory, every package of a tree (`dir/...`), or files given on the command line, which form one package. As in Go, a tree's directories named `testdata` are skipped. Imported packages are checked first, in the same environment; only the named packages print the output of their directives. A standard library package checked from disk, as in `mkick prove std/...`, imports the standard library from disk too. The option `-color=auto|always|never` controls colors (Appendix B). The exit status is 1 if there are errors.
 
-**Memory limit.** Kernel reduction is unbounded: an `#eval`, a `decide`, or a recursive definition may need more memory than the machine has. The option `-maxmem=size` limits the heap of `goproof check`, in bytes or with a suffix `KiB`, `MiB`, or `GiB`. The default is 4GiB, or the value of `GOMEMLIMIT` when it is set. When the live heap reaches 90% of the limit, the declaration being checked fails with an error, `memory limit exceeded`, at the tactic or directive that was running, or else at the declaration; the rest of the package is not checked. The limit only makes checks fail: no declaration is accepted because of it. A reduction that runs long without allocating is stopped by the time limit instead: the option `-timeout=duration`, as `10s` or `1m`, fails a declaration or directive that takes longer, with an error `time limit exceeded`, in the same way. It has no default for `goproof check`; the language server sets one. The option `-stats` prints, to standard error, the time and peak heap of each package, and the five slowest declarations. The option `-v` makes the failures of `auto`, `simp`, and `omega` show what they tried (§7.8).
+**Memory limit.** Kernel reduction is unbounded: an `#eval`, a `decide`, or a recursive definition may need more memory than the machine has. The option `-maxmem=size` limits the heap of `mkick prove`, in bytes or with a suffix `KiB`, `MiB`, or `GiB`. The default is 4GiB, or the value of `GOMEMLIMIT` when it is set. When the live heap reaches 90% of the limit, the declaration being checked fails with an error, `memory limit exceeded`, at the tactic or directive that was running, or else at the declaration; the rest of the package is not checked. The limit only makes checks fail: no declaration is accepted because of it. A reduction that runs long without allocating is stopped by the time limit instead: the option `-timeout=duration`, as `10s` or `1m`, fails a declaration or directive that takes longer, with an error `time limit exceeded`, in the same way. It has no default for `mkick prove`; the language server sets one. The option `-stats` prints, to standard error, the time and peak heap of each package, and the five slowest declarations. The option `-v` makes the failures of `auto`, `simp`, and `omega` show what they tried (§7.8).
 
-**The cache.** A package that checks with no diagnostic is cached, in `$GOPROOFCACHE` or in `goproof` under the user's cache directory. The entry holds the package's kernel declarations, its names, and the output of its directives, under a hash of its files and of its imports' keys. A later check replays the declarations through the kernel, which checks them again, so the cache is not trusted. An entry that fails is ignored, and the package is elaborated again. `-cache=false` turns the cache off.
+**The cache.** A package that checks with no diagnostic is cached, in `$MATHKICKCACHE` or in `mathkick` under the user's cache directory. The entry holds the package's kernel declarations, its names, and the output of its directives, under a hash of its files and of its imports' keys. A later check replays the declarations through the kernel, which checks them again, so the cache is not trusted. An entry that fails is ignored, and the package is elaborated again. `-cache=false` turns the cache off.
 
-**Export.** `goproof export` checks its arguments as `goproof check` does, then writes the kernel's records of the named packages and of everything they import, prelude included, to an export file (`.gpx`), with `-o file`, or to standard output. Nothing is written if a package has errors. The standalone verifier `gpverify` reads an export and replays its records through the kernel, without the parser, the elaborator, or the cache. It lists the axioms of declarations with `-axioms`, prints their types with `-show`, and compares the statements and definitions with those of a reference export with `-expect`. The format and the commands are described in doc/Export.md (§8.8).
+**Export.** `mkick export` checks its arguments as `mkick prove` does, then writes the kernel's records of the named packages and of everything they import, prelude included, to an export file (`.mathx`), with `-o file`, or to standard output. Nothing is written if a package has errors. The standalone verifier `mverify` reads an export and replays its records through the kernel, without the parser, the elaborator, or the cache. It lists the axioms of declarations with `-axioms`, prints their types with `-show`, and compares the statements and definitions with those of a reference export with `-expect`. The format and the commands are described in doc/Export.md (§8.8).
 
-**Formatting.** `goproof fmt` formats files as `gofmt` does: to standard output, or in place with `-w`. Directories are walked recursively, skipping those named `testdata` below the named ones. `-l` lists the files whose formatting differs, and `-d` shows the differences. The formatter keeps the line structure of the source, aligns cells in columns, and rewrites Unicode spellings of tokens to ASCII (§4.6). As in Go, a long header is split after `(` and commas, or after a binary operator, since a line that ends in `)` ends the declaration's header there (§4.3). A parameter list whose first parameter and closer are on different lines, or which holds comments, is written as gofmt writes one: a group of parameters per line, each followed by a comma, and the closer at the start of a line, where the statement or result follows it. A chain of one operator broken after its operators, as `p &&` newline `q &&` newline `r`, indents its continuation lines one level, all of them:
+**Formatting.** `mkick fmt` formats files as `gofmt` does: to standard output, or in place with `-w`. Directories are walked recursively, skipping those named `testdata` below the named ones. `-l` lists the files whose formatting differs, and `-d` shows the differences. The formatter keeps the line structure of the source, aligns cells in columns, and rewrites Unicode spellings of tokens to ASCII (§4.6). As in Go, a long header is split after `(` and commas, or after a binary operator, since a line that ends in `)` ends the declaration's header there (§4.3). A parameter list whose first parameter and closer are on different lines, or which holds comments, is written as gofmt writes one: a group of parameters per line, each followed by a comma, and the closer at the start of a line, where the statement or result follows it. A chain of one operator broken after its operators, as `p &&` newline `q &&` newline `r`, indents its continuation lines one level, all of them:
 
 ```go
 theorem Swap3(
@@ -1248,7 +1248,7 @@ Attributes precede a declaration, on their own lines or on its line:
 
 - **`@simp` rules.** After its parameters and hypotheses, the statement of a `@simp` theorem is an equation `a == b`, an equivalence `p <-> q`, a negation `!p` (used as `p <-> False`), or another proposition `p` (used as `p <-> True`). Its left side is not a parameter. A package's set holds its own `@simp` theorems, those of the packages it imports, directly or not, and the prelude's. A package's `@simp` theorems are checked before its other declarations, except those they use, so `simp` sees them wherever it runs; among themselves they are checked in source order.
 - **`@auto` hints.** A package's hints are its own `@auto` declarations and those of the packages it imports, directly or not. `auto` applies them as it applies the lemmas listed in the call.
-- **Deriving.** `@derive` takes the names of classes, and declares an instance `T.C` of each for the type `T`. The elaborator generates its definition as Goproof code and elaborates it as the user's, so the kernel checks it. A parameter `A` of `T`, and each field's type, must have an instance of the class, which the generated instance takes as an instance argument. The classes are:
+- **Deriving.** `@derive` takes the names of classes, and declares an instance `T.C` of each for the type `T`. The elaborator generates its definition as Mathkick code and elaborates it as the user's, so the kernel checks it. A parameter `A` of `T`, and each field's type, must have an instance of the class, which the generated instance takes as an instance argument. The classes are:
   - `DecidableEq`: a method `T.DecEq(a, b)`, a `switch` on both values with a case per pair of constructors, and the instance of it. Equal constructors compare their fields in order, except proofs, and recursive fields call `DecEq` itself, by structural recursion. Structures have an instance without `@derive` (§6.7.3); `@derive` replaces it.
   - `Inhabited`: the first constructor whose fields all have a `Default`, applied to them. Instances of `Inhabited` for the type parameters are required only if that constructor needs them: `List[A]` is inhabited by `Nil` for every `A`.
 - **Limits.** Deriving fails, with an error at the class's name, for a type with indices, a field without the class (a function field has no decidable equality), a field whose type nests the type itself, as `List[T]`, and a type with no constructor whose fields have values.
@@ -1384,10 +1384,10 @@ The proof state is a list of *goals*. A goal has a *local context*, the variable
 Goals are displayed one hypothesis per line, name and type, a let-bound one with its value after `=`, then the target after `|-`. In a diagnostic, each line is a note:
 
 ```
-proof.gp:13:20: error: rfl: add(0, Nat.Succ(k)) and Nat.Succ(k) are not definitionally equal
-proof.gp:13:20: note: k Nat
-proof.gp:13:20: note: ih add(0, k) == k
-proof.gp:13:20: note: |- add(0, Nat.Succ(k)) == Nat.Succ(k)
+proof.math:13:20: error: rfl: add(0, Nat.Succ(k)) and Nat.Succ(k) are not definitionally equal
+proof.math:13:20: note: k Nat
+proof.math:13:20: note: ih add(0, k) == k
+proof.math:13:20: note: |- add(0, Nat.Succ(k)) == Nat.Succ(k)
 ```
 
 ### 7.2 Tactic blocks
@@ -1853,7 +1853,7 @@ theorem Rg2(a, b Int) (a - b)*(a+b) == a^2 - b^2 { ring }
 - **Effect.** Closes goals of linear arithmetic over an ordered field: a type with an instance of `LinearOrderedField`, as `Rat`.
 - **Facts.** The hypotheses, the listed terms, which are proofs, and the negation of the target, if it is a comparison: `<`, `<=`, `==`, and the negations of `<` and `<=`, between sums of products by numerals. A quotient `e / k` by a positive numeral is a new atom `y` with the fact `k * y == e`. Other subterms are atoms. A target `a == b` is proved from the refutations of `a < b` and `b < a`.
 - **Method.** Fourier–Motzkin elimination over the field, without tightening. Over a field it is complete: it fails only if the facts, with their atoms as variables, have a solution.
-- **Proof.** The elimination gives non-negative multiples of the facts whose sum is a constant that contradicts them. The prelude's lemmas (`linarith.gp`) prove the sum non-negative or positive, `ring` proves it equal to the constant, and a lemma refutes the constant. `LeOrLt`, a law of `LinearOrderedField`, turns the refutation of a negated target into the target, with no axiom.
+- **Proof.** The elimination gives non-negative multiples of the facts whose sum is a constant that contradicts them. The prelude's lemmas (`linarith.math`) prove the sum non-negative or positive, `ring` proves it equal to the constant, and a lemma refutes the constant. `LeOrLt`, a law of `LinearOrderedField`, turns the refutation of a negated target into the target, with no axiom.
 - **Fails if** the facts have a solution. The message lists them.
 
 ```go
@@ -1997,7 +1997,7 @@ A declaration uses only declarations already in the environment. Recursive group
 - **Strings.** Before it accepts string literals, the kernel checks that the prelude's `List`, `Char`, `Char.OfNat`, `String`, and `String.Mk` have the expected types.
 - **Quotients.** The kernel declares the quotient primitives and `Quot.Sound`, after checking that `Eq` and `Eq.Refl` have the prelude's types.
 
-Each of the three is one step of the sequence of declarations, at its place in the prelude: the natural numbers first, strings after the prelude's `List`, `Char`, and `String`, and quotients after `Eq`. So the sequence, which `goproof export` writes, rebuilds the whole environment.
+Each of the three is one step of the sequence of declarations, at its place in the prelude: the natural numbers first, strings after the prelude's `List`, `Char`, and `String`, and quotients after `Eq`. So the sequence, which `mkick export` writes, rebuilds the whole environment.
 
 ### 8.3 Typing rules
 
@@ -2123,7 +2123,7 @@ func add(m, n Nat) Nat {
 
 The kernel trusts these, and nothing else.
 
-**Quotient soundness**, built into the kernel with the quotients. In Goproof notation, though its qualified name cannot be declared in source:
+**Quotient soundness**, built into the kernel with the quotients. In Mathkick notation, though its qualified name cannot be declared in source:
 
 <!-- fragment -->
 ```go
@@ -2156,7 +2156,7 @@ The trusted base of a proof is:
 
 The parser, elaborator, instance resolution, termination checking, tactics, automation, and cache are not trusted. A bug in any of them can only reject a correct proof, or build a term the kernel rejects.
 
-**Checking again.** The kernel's declarations, in order, are a complete certificate of a package and its imports: the elaborator's other calls to the kernel only ask questions, and need no trust. `goproof export` writes them, and `gpverify`, which contains only the kernel and a reader of the format, checks them again (§6.1). Its acceptance relies on the kernel, the reader, and the axioms it lists. The export carries its own definitions, so a statement means what they say: `gpverify -show` prints it, and `-expect` compares it with that of a reference.
+**Checking again.** The kernel's declarations, in order, are a complete certificate of a package and its imports: the elaborator's other calls to the kernel only ask questions, and need no trust. `mkick export` writes them, and `mverify`, which contains only the kernel and a reader of the format, checks them again (§6.1). Its acceptance relies on the kernel, the reader, and the axioms it lists. The export carries its own definitions, so a statement means what they say: `mverify -show` prints it, and `-expect` compares it with that of a reference.
 
 ### 8.9 Names in the core
 
@@ -2175,7 +2175,7 @@ Methods of one type declared in different packages never clash in the kernel; on
 
 ## 9. The standard library
 
-The standard library is written in Goproof, and carried by the checker. Every package sees the prelude (§6.13). The other packages are imported:
+The standard library is written in Mathkick, and carried by the checker. Every package sees the prelude (§6.13). The other packages are imported:
 
 | Package | Contents | Axioms |
 |:---|:---|:---|
@@ -2198,13 +2198,13 @@ The standard library is written in Goproof, and carried by the checker. Every pa
 
 **The prelude** (`std/prelude`) holds:
 
-- **Data** (`data.gp`, `classes.gp`): the predeclared types, the classes of operators, and their instances.
-- **Logic** (`logic.gp`, `decidable.gp`): equality, the connectives, `Decidable` and its instances, `Ite`, `Dite`, `decide`, and `OfDecideEqTrue`.
-- **Natural numbers** (`nat_add.gp`, `nat_mul.gp`, `nat_sub.gp`, `nat_order.gp`, `nat_div.gp`): the laws of `+`, `*`, `-`, `/`, `%`, and the order, as methods: `n.AddComm(m)`, `Nat.LtTrans`, `Nat.ModLt`.
-- **Integers** (`int_rep.gp`, `int_ring.gp`, `int_order.gp`, `int_nat.gp`, `int_cast.gp`): the laws of a commutative ring and of the order on `Int`, and of the coercion from `Nat`.
-- **Recursion** (`wf.gp`): `Acc`, `WellFounded`, `InvImage`, `Lex`, and the well-foundedness of `<` on `Nat`.
-- **Algebra** (`algebra.gp`): the classes `CommSemiring`, `CommRing`, `Field`, and `LinearOrderedField`, with instances for `Nat` and `Int`, and `Int.Pow`.
-- **Automation** (`simp.gp`, `omega.gp`, `ring.gp`, `linarith.gp`): the congruence lemmas of `simp`, `Funext`, and the reflected arithmetic of `omega`, `ring`, and `linarith`. `funext.gp`, `algebra.gp`, `ring.gp`, and `linarith.gp` are checked after the rest of the prelude, which they use, `Quot.Sound` included.
+- **Data** (`data.math`, `classes.math`): the predeclared types, the classes of operators, and their instances.
+- **Logic** (`logic.math`, `decidable.math`): equality, the connectives, `Decidable` and its instances, `Ite`, `Dite`, `decide`, and `OfDecideEqTrue`.
+- **Natural numbers** (`nat_add.math`, `nat_mul.math`, `nat_sub.math`, `nat_order.math`, `nat_div.math`): the laws of `+`, `*`, `-`, `/`, `%`, and the order, as methods: `n.AddComm(m)`, `Nat.LtTrans`, `Nat.ModLt`.
+- **Integers** (`int_rep.math`, `int_ring.math`, `int_order.math`, `int_nat.math`, `int_cast.math`): the laws of a commutative ring and of the order on `Int`, and of the coercion from `Nat`.
+- **Recursion** (`wf.math`): `Acc`, `WellFounded`, `InvImage`, `Lex`, and the well-foundedness of `<` on `Nat`.
+- **Algebra** (`algebra.math`): the classes `CommSemiring`, `CommRing`, `Field`, and `LinearOrderedField`, with instances for `Nat` and `Int`, and `Int.Pow`.
+- **Automation** (`simp.math`, `omega.math`, `ring.math`, `linarith.math`): the congruence lemmas of `simp`, `Funext`, and the reflected arithmetic of `omega`, `ring`, and `linarith`. `funext.math`, `algebra.math`, `ring.math`, and `linarith.math` are checked after the rest of the prelude, which they use, `Quot.Sound` included.
 
 Lemmas about a type are methods on it (§6.5). The prelude uses no axioms but `Quot.Sound`, in `Funext`. Divisibility has no operator, since `|` is bitwise or (§5.7): it is written `nat.Dvd(a, b)`. A set-builder is a literal of a function literal: `set.Set[Nat]{func(n Nat) { n > 2 }}`. [std/README.md](../std/README.md) is the guide to the library: what goes where, naming, and `@simp`.
 
@@ -2367,12 +2367,12 @@ The abstract syntax is in `doc/grammar.asdl`, the checker's AST in `doc/ast.asdl
 The checker reports errors, warnings, and notes in the style of GCC, on standard error. The output of directives goes to standard output.
 
 ```
-proof.gp:13:20: error: rfl: add(0, Nat.Succ(k)) and Nat.Succ(k) are not definitionally equal
+proof.math:13:20: error: rfl: add(0, Nat.Succ(k)) and Nat.Succ(k) are not definitionally equal
    13 | 	case Succ(k, ih): rfl
       | 	                  ^
-proof.gp:13:20: note: k Nat
-proof.gp:13:20: note: ih add(0, k) == k
-proof.gp:13:20: note: |- add(0, Nat.Succ(k)) == Nat.Succ(k)
+proof.math:13:20: note: k Nat
+proof.math:13:20: note: ih add(0, k) == k
+proof.math:13:20: note: |- add(0, Nat.Succ(k)) == Nat.Succ(k)
 ```
 
 - **Header.** `file:line:column: severity: message`. Lines and columns start at 1; columns count code points. The severity is `error`, `warning`, or `note`.
@@ -2388,7 +2388,7 @@ proof.gp:13:20: note: |- add(0, Nat.Succ(k)) == Nat.Succ(k)
 - **Memory and time.** A check that exceeds the memory limit or the time limit (§6.1) stops with one error, and checks no more of its package:
 
   ```
-  big.gp:4:1: error: memory limit exceeded (4GiB)
+  big.math:4:1: error: memory limit exceeded (4GiB)
       4 | #eval ack(4, 2)
         | ^
   ```
@@ -2400,7 +2400,7 @@ The examples in `examples/testdata/errors/` show the diagnostics for each kind o
 
 ## Appendix C. Differences from Go and Lean
 
-**From Go.** Goproof keeps Go's lexical structure, package system, declaration syntax, and formatting. It differs where proofs require:
+**From Go.** Mathkick keeps Go's lexical structure, package system, declaration syntax, and formatting. It differs where proofs require:
 
 - Terms and types share one syntax, and functions are curried values (§5).
 - Bracket parameters are implicit arguments, and interfaces are type classes with laws, satisfied only by declared instances (§6.7.4, §6.8).

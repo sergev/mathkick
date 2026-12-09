@@ -1,4 +1,4 @@
-// The Goproof extension: it runs goproof lsp (doc/Editor.md) and shows
+// The Mathkick extension: it runs mkick lsp (doc/Editor.md) and shows
 // the proof state at the cursor in a panel beside the editor.
 'use strict';
 
@@ -13,8 +13,8 @@ let generation = 0;
 function activate(context) {
   client = startClient();
   context.subscriptions.push(
-    vscode.commands.registerCommand('goproof.showGoals', () => showGoals()),
-    vscode.commands.registerCommand('goproof.restartServer', async () => {
+    vscode.commands.registerCommand('mathkick.showGoals', () => showGoals()),
+    vscode.commands.registerCommand('mathkick.restartServer', async () => {
       await client.stop();
       client = startClient();
     }),
@@ -27,13 +27,13 @@ function activate(context) {
       }
     }),
   );
-  const config = vscode.workspace.getConfiguration('goproof');
+  const config = vscode.workspace.getConfiguration('mathkick');
   const editor = vscode.window.activeTextEditor;
-  if (config.get('showGoalsOnOpen') && editor && isGoproof(editor.document)) {
+  if (config.get('showGoalsOnOpen') && editor && isMathkick(editor.document)) {
     showGoals();
   } else if (config.get('showGoalsOnOpen')) {
     const sub = vscode.workspace.onDidOpenTextDocument((doc) => {
-      if (isGoproof(doc)) {
+      if (isMathkick(doc)) {
         sub.dispose();
         showGoals();
       }
@@ -46,21 +46,21 @@ function deactivate() {
   return client ? client.stop() : undefined;
 }
 
-function isGoproof(doc) {
-  return doc.languageId === 'goproof';
+function isMathkick(doc) {
+  return doc.languageId === 'mathkick';
 }
 
-// startClient starts goproof lsp. The client restarts it if it exits.
+// startClient starts mkick lsp. The client restarts it if it exits.
 function startClient() {
-  const config = vscode.workspace.getConfiguration('goproof');
-  const command = config.get('path') || 'goproof';
+  const config = vscode.workspace.getConfiguration('mathkick');
+  const command = config.get('path') || 'mkick';
   const args = ['lsp', ...(config.get('serverArgs') || [])];
   const serverOptions = { run: { command, args }, debug: { command, args } };
   const clientOptions = {
-    documentSelector: [{ scheme: 'file', language: 'goproof' }],
-    synchronize: { fileEvents: vscode.workspace.createFileSystemWatcher('**/*.gp') },
+    documentSelector: [{ scheme: 'file', language: 'mathkick' }],
+    synchronize: { fileEvents: vscode.workspace.createFileSystemWatcher('**/*.math') },
   };
-  const c = new LanguageClient('goproof', 'Goproof', serverOptions, clientOptions);
+  const c = new LanguageClient('mathkick', 'Mathkick', serverOptions, clientOptions);
   c.start();
   return c;
 }
@@ -70,7 +70,7 @@ function showGoals() {
   if (panel) {
     panel.reveal(vscode.ViewColumn.Beside, true);
   } else {
-    panel = vscode.window.createWebviewPanel('goproofGoals', 'Goals', { viewColumn: vscode.ViewColumn.Beside, preserveFocus: true }, {});
+    panel = vscode.window.createWebviewPanel('mathkickGoals', 'Goals', { viewColumn: vscode.ViewColumn.Beside, preserveFocus: true }, {});
     panel.onDidDispose(() => { panel = undefined; });
   }
   schedule(vscode.window.activeTextEditor);
@@ -78,7 +78,7 @@ function showGoals() {
 
 // schedule updates the panel shortly, so that typing sends few requests.
 function schedule(editor) {
-  if (!panel || !editor || !isGoproof(editor.document)) {
+  if (!panel || !editor || !isMathkick(editor.document)) {
     return;
   }
   clearTimeout(timer);
@@ -94,7 +94,7 @@ async function update(editor) {
   let result;
   try {
     await client.start();
-    result = await client.sendRequest('goproof/goals', params);
+    result = await client.sendRequest('mathkick/goals', params);
   } catch (err) {
     result = { error: String(err) };
   }

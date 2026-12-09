@@ -89,11 +89,11 @@ func (p *parser) localDeclOrExpr() (LocalDecl, Expr) {
 	return &Define{Span: p.span(pos), Names: names, Rest: rest, Values: values}, nil
 }
 
-// rejectGoKeyword reports Go statements, which Goproof does not have.
+// rejectGoKeyword reports Go statements, which Mathkick does not have.
 func (p *parser) rejectGoKeyword() {
 	switch p.tok {
 	case BREAK, CHAN, CONST, CONTINUE, DEFER, FALLTHROUGH, FOR, GO, GOTO, MAP, RANGE, RETURN, SELECT:
-		p.errorf(p.pos, "unexpected %s: Goproof has no %s", p.tok, p.tok)
+		p.errorf(p.pos, "unexpected %s: Mathkick has no %s", p.tok, p.tok)
 	}
 }
 

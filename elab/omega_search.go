@@ -4,7 +4,7 @@ import (
 	"math/big"
 	"slices"
 
-	"goproof/kernel"
+	"mathkick/kernel"
 )
 
 // The search of omega: the Omega test (doc/Tactics.md §7.3). Facts are

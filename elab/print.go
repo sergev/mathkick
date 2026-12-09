@@ -7,13 +7,13 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"goproof/kernel"
+	"mathkick/kernel"
 )
 
 // preludePath is the import path of the prelude (spec §6.13).
 const preludePath = "std/prelude"
 
-// Printer prints core terms in Goproof syntax, for messages and
+// Printer prints core terms in Mathkick syntax, for messages and
 // directives.
 type Printer struct {
 	Env      *kernel.Env
@@ -86,7 +86,7 @@ var binops = map[string]binop{
 	"BitXor.bitXor":         {"~", precAdd, left, 4},
 }
 
-// String returns e in Goproof syntax.
+// String returns e in Mathkick syntax.
 func (p *Printer) String(e *kernel.Expr) string {
 	var b strings.Builder
 	p.taken = map[string]int{}
@@ -95,7 +95,7 @@ func (p *Printer) String(e *kernel.Expr) string {
 	return b.String()
 }
 
-// Level returns l in Goproof syntax.
+// Level returns l in Mathkick syntax.
 func (p *Printer) Level(l *kernel.Level) string {
 	base, n := l.Offset()
 	var s string

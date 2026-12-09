@@ -19,7 +19,7 @@ type Options struct {
 	Timeout  time.Duration // the time limit of a declaration; 0 for none
 	Log      io.Writer     // a log of messages and checks, or nil
 	Version  string        // the server's version, for initialize
-	CacheDir string        // the .gpo cache, or "" for none
+	CacheDir string        // the .matho cache, or "" for none
 }
 
 // Server states.
@@ -52,7 +52,7 @@ var handlers map[string]handler
 
 // async are the requests answered in a goroutine of their own: they may
 // wait for a check, which must not stop the reading of changes.
-var async = map[string]bool{"goproof/goals": true, "textDocument/hover": true, "textDocument/definition": true, "textDocument/completion": true}
+var async = map[string]bool{"mathkick/goals": true, "textDocument/hover": true, "textDocument/definition": true, "textDocument/completion": true}
 
 func init() {
 	handlers = map[string]handler{
@@ -66,7 +66,7 @@ func init() {
 		"textDocument/didClose":           (*Server).didClose,
 		"textDocument/didSave":            (*Server).didSave,
 		"workspace/didChangeWatchedFiles": (*Server).didChangeWatchedFiles,
-		"goproof/goals":                   (*Server).goals,
+		"mathkick/goals":                  (*Server).goals,
 		"textDocument/hover":              (*Server).hover,
 		"textDocument/definition":         (*Server).definition,
 		"textDocument/completion":         (*Server).completion,
@@ -296,7 +296,7 @@ func (s *Server) initialize(params json.RawMessage) (any, error) {
 				"save":      map[string]any{"includeText": false},
 			},
 		},
-		"serverInfo": map[string]any{"name": "goproof", "version": s.opts.Version},
+		"serverInfo": map[string]any{"name": "mathkick", "version": s.opts.Version},
 	}, nil
 }
 
@@ -422,7 +422,7 @@ func (s *Server) didSave(params json.RawMessage) (any, error) {
 	return nil, nil
 }
 
-// didChangeWatchedFiles checks again the packages of .gp files that
+// didChangeWatchedFiles checks again the packages of .math files that
 // changed on disk.
 func (s *Server) didChangeWatchedFiles(params json.RawMessage) (any, error) {
 	var p struct {
@@ -435,7 +435,7 @@ func (s *Server) didChangeWatchedFiles(params json.RawMessage) (any, error) {
 	}
 	var paths []string
 	for _, c := range p.Changes {
-		if path := uriPath(c.URI); filepath.Ext(path) == ".gp" {
+		if path := uriPath(c.URI); filepath.Ext(path) == ".math" {
 			paths = append(paths, path)
 		}
 	}

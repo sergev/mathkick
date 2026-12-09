@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // indType is a type of an inductive group being elaborated.

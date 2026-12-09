@@ -4,16 +4,16 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // checkString checks one source file, with the prelude.
 func checkString(t *testing.T, src string) []*diag.Diagnostic {
 	t.Helper()
 	fset := syntax.NewFileSet()
-	f, errs := syntax.ParseFile(fset, "x.gp", []byte(src))
+	f, errs := syntax.ParseFile(fset, "x.math", []byte(src))
 	if len(errs) > 0 {
 		t.Fatal(errs[0].Msg)
 	}

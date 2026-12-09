@@ -1,8 +1,8 @@
 package elab
 
 import (
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // calc (§7.6). Consecutive steps chain through instances of Trans.

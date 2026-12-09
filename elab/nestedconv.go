@@ -4,7 +4,7 @@ import (
 	"errors"
 	"slices"
 
-	"goproof/kernel"
+	"mathkick/kernel"
 )
 
 // Conversions between an auxiliary type of a nested inductive type and

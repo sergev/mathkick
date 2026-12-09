@@ -233,7 +233,7 @@ func params(open string, list []*ParamDecl, close string) string {
 
 func parseExpr(src string) (Expr, string) {
 	fset := NewFileSet()
-	x, errs := ParseExpr(fset, "x.gp", []byte(src))
+	x, errs := ParseExpr(fset, "x.math", []byte(src))
 	var msgs []string
 	for _, e := range errs {
 		msgs = append(msgs, fmt.Sprintf("%d: %s", fset.Position(e.Pos).Column, e.Msg))
@@ -362,7 +362,7 @@ func TestHeaderContexts(t *testing.T) {
 	for _, tt := range tests {
 		var p parser
 		fset := NewFileSet()
-		p.init(fset.AddFile("x.gp", []byte(tt.src)))
+		p.init(fset.AddFile("x.math", []byte(tt.src)))
 		x := p.headerExpr()
 		if p.tok != LBRACE || len(p.errors) > 0 {
 			t.Errorf("%q: stopped at %s, errors %v", tt.src, p.tok, p.errors)
@@ -449,9 +449,9 @@ func TestBlocks(t *testing.T) {
 func TestBlockErrors(t *testing.T) {
 	tests := []struct{ src, want string }{
 		{"if n == 0 { 1 }", "16: missing else: if is an expression, so it needs both branches"},
-		{"func() { goto end }", "10: unexpected goto: Goproof has no goto"},
-		{"func() { return 1 }", "10: unexpected return: Goproof has no return"},
-		{"switch n { case Zero: fallthrough; case Succ(k): k }", "23: unexpected fallthrough: Goproof has no fallthrough"},
+		{"func() { goto end }", "10: unexpected goto: Mathkick has no goto"},
+		{"func() { return 1 }", "10: unexpected return: Mathkick has no return"},
+		{"switch n { case Zero: fallthrough; case Succ(k): k }", "23: unexpected fallthrough: Mathkick has no fallthrough"},
 		{"func() { x := 1 }", "17: missing value at end of block"},
 		{"func() { }", "10: missing value at end of block"},
 		{"func() { a b }", "12: unexpected name b, expected end of block after its value"},

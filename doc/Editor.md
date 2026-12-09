@@ -1,18 +1,18 @@
-# The Goproof Language Server
+# The Mathkick Language Server
 
-This document describes `goproof lsp`, the language server of Goproof, and the VS Code extension that uses it. It says what the server offers an editor, how it keeps the checker's results up to date as a file is edited, and how it shows the proof state. The language itself is defined in [Language_Specification.md](Language_Specification.md), cited here as "spec"; the elaborator is described in [Elaborator.md](Elaborator.md), and the kernel in [Kernel.md](Kernel.md).
+This document describes `mkick lsp`, the language server of Mathkick, and the VS Code extension that uses it. It says what the server offers an editor, how it keeps the checker's results up to date as a file is edited, and how it shows the proof state. The language itself is defined in [Language_Specification.md](Language_Specification.md), cited here as "spec"; the elaborator is described in [Elaborator.md](Elaborator.md), and the kernel in [Kernel.md](Kernel.md).
 
 ## 1. Purpose
 
 A proof is written against a proof state that the source does not show: the goals and hypotheses between tactics. Without an editor, the only views of it are error messages and `trace` (spec §7.9). The server shows the state at the cursor while the proof is being written, and reports errors as the user types.
 
-The server is part of the checker, not a separate program. It uses the same packages: `module/` to load, `elab/` to elaborate, and `kernel/` to check. It changes nothing about trust: every declaration it shows as checked was added to the environment by the kernel, as with `goproof check`.
+The server is part of the checker, not a separate program. It uses the same packages: `module/` to load, `elab/` to elaborate, and `kernel/` to check. It changes nothing about trust: every declaration it shows as checked was added to the environment by the kernel, as with `mkick prove`.
 
 | Package | Contents |
 |:---|:---|
 | `lsp/` | the protocol, the document store, the checking of packages, and the requests |
-| `limit/` | the guard of memory, time, and cancellation, shared with `goproof check` |
-| `cmd/goproof` | the command `goproof lsp` |
+| `limit/` | the guard of memory, time, and cancellation, shared with `mkick prove` |
+| `cmd/mkick` | the command `mkick lsp` |
 | `elab/` | incremental checking (`Config.Prev`, `reuse.go`) and the info records (`Config.Info`) |
 | `kernel/` | `Truncate`, `Next`, and `Readd`, which put back the declarations of the previous check |
 | `module/` | the overlay of open documents |
@@ -20,14 +20,14 @@ The server is part of the checker, not a separate program. It uses the same pack
 
 ## 2. Running the server
 
-`goproof lsp` talks the Language Server Protocol 3.17 over its standard input and output. The editor starts it, one per workspace. Its options:
+`mkick lsp` talks the Language Server Protocol 3.17 over its standard input and output. The editor starts it, one per workspace. Its options:
 
 | Option | Meaning |
 |:---|:---|
-| `-maxmem size` | the memory limit, as for `goproof check` (4GiB by default) |
+| `-maxmem size` | the memory limit, as for `mkick prove` (4GiB by default) |
 | `-timeout d` | the time limit of one declaration or directive (10s by default) |
 | `-log file` | a log of the messages and of the time each check takes; standard output carries the protocol |
-| `-cache=false` | do not use the `.gpo` cache |
+| `-cache=false` | do not use the `.matho` cache |
 
 The server uses only Go's standard library. Messages are framed by a `Content-Length` header and coded with `encoding/json`. It implements JSON-RPC 2.0 requests, responses, notifications, and errors, and `$/cancelRequest`.
 
@@ -40,12 +40,12 @@ The server implements only what the editor features need:
 | `initialize`, `initialized`, `shutdown`, `exit` | the life cycle |
 | `textDocument/didOpen`, `didChange`, `didClose`, `didSave` | the document store; documents are synced in full |
 | `textDocument/publishDiagnostics` | errors, warnings, and notes, sent by the server (§6) |
-| `goproof/goals` | the proof state at a position (§7) |
+| `mathkick/goals` | the proof state at a position (§7) |
 | `textDocument/hover` | the type and doc comment of a name, or the type of a subterm (§8) |
 | `textDocument/definition` | where a name is declared, also in `std/` (§8) |
 | `textDocument/completion` | names in scope, fields and methods, keywords, and tactics (§8) |
-| `textDocument/formatting` | the formatter of `goproof fmt` |
-| `workspace/didChangeWatchedFiles` | changes to `.gp` files on disk |
+| `textDocument/formatting` | the formatter of `mkick fmt` |
+| `workspace/didChangeWatchedFiles` | changes to `.math` files on disk |
 
 A request that comes before `initialize` or after `shutdown` gets an error. A malformed message gets an error response if it has an id, and is dropped otherwise. The server never stops on bad input.
 
@@ -61,13 +61,13 @@ A diagnostic of the checker has a position, not a range (spec Appendix B). Its r
 
 The document store holds the text of each open document by its path. The module loader (`module.Loader`) takes them as an overlay (`Overlay`): when it reads a file that is open, it reads the document instead, and a document that is not on disk yet joins the package of its directory. So the package of the edited file, and the packages that import it, see the buffers, saved or not. The overlay applies to the standard library when it is on disk (`StdDir`), not to the embedded one.
 
-The package of a document is its directory, as for `goproof check dir`. A document in a `testdata` directory is checked alone, as a package of one file, since `goproof check` skips those directories and `errorcheck_test.go` checks their files one by one. A document with no file path, as an unsaved new one, is not checked.
+The package of a document is its directory, as for `mkick prove dir`. A document in a `testdata` directory is checked alone, as a package of one file, since `mkick prove` skips those directories and `errorcheck_test.go` checks their files one by one. A document with no file path, as an unsaved new one, is not checked.
 
 ### 4.2 What is checked
 
-On a change to a document, the server checks the package that contains it, on top of the packages it imports, and then the packages of the open documents that import it. A package with a syntax or load error is not elaborated, as with `goproof check`: its diagnostics are those errors, and the proof state keeps the results of the last check that elaborated it.
+On a change to a document, the server checks the package that contains it, on top of the packages it imports, and then the packages of the open documents that import it. A package with a syntax or load error is not elaborated, as with `mkick prove`: its diagnostics are those errors, and the proof state keeps the results of the last check that elaborated it.
 
-- **Imports** are checked once per session, from the `.gpo` cache when it is up to date, and kept in memory: their `elab.Package` and their records in the environment. Replaying from the cache runs the kernel again, which can take as long as elaborating, so it is not done per change.
+- **Imports** are checked once per session, from the `.matho` cache when it is up to date, and kept in memory: their `elab.Package` and their records in the environment. Replaying from the cache runs the kernel again, which can take as long as elaborating, so it is not done per change.
 - **The edited package** is elaborated on top of its imports, after `env.Truncate` to the record count of the imports, and with the elaborator's state kept from the previous check (§5).
 - **A change to an imported package**, in a buffer or on disk, invalidates it and every package that imports it, in the order of the loader. They are checked again before the package that was being edited.
 
@@ -75,7 +75,7 @@ There is one environment per session. It holds the prelude, loaded once, then th
 
 ### 4.3 The standard library
 
-The standard library is embedded in the checker (`std.go`), and its files have names like `std/list/perm.gp` that are not paths on disk. To point into it, the server writes the embedded files once to `<cache>/std/<hash>/`, read-only, where `<cache>` is the directory of the `.gpo` cache and `<hash>` the hash of the files. Locations in `std/` name files there. When the workspace is itself in a standard library on disk, the server reads that one instead, as `goproof check` does (`stdFS`).
+The standard library is embedded in the checker (`std.go`), and its files have names like `std/list/perm.math` that are not paths on disk. To point into it, the server writes the embedded files once to `<cache>/std/<hash>/`, read-only, where `<cache>` is the directory of the `.matho` cache and `<hash>` the hash of the files. Locations in `std/` name files there. When the workspace is itself in a standard library on disk, the server reads that one instead, as `mkick prove` does (`stdFS`).
 
 ## 5. Incremental checking
 
@@ -99,12 +99,12 @@ An edit to a group early in the order makes all later groups be checked again, e
 A change starts a check after a short pause (25 ms), so that fast typing does not start a check per keystroke. A new change cancels the check in progress: the server sets an interrupt (`Config.Interrupt`, `Env.SetInterrupt`), which the kernel calls every 4096 steps and the elaborator in its long loops. The canceled check stops at once, and its diagnostics are dropped. What it checked serves the next check: the environment is truncated after the imports, so that `Truncate` keeps its records, followed by those of the check before that it did not reach (Kernel.md §8), and `Package.KeepProofs` completes its proof keys with those of the theorems it did not reach. Without this, a check canceled by fast typing would leave the next one more to do, which would be canceled in turn.
 
 The same interrupt enforces the limits:
-- the memory limit, with the guard of `goproof check -maxmem`;
-- a time limit per declaration or directive, so that a reduction that runs long without allocating, as `#eval ack(4, 2)`, stops. `goproof check -timeout` sets the same limit (spec §6.1).
+- the memory limit, with the guard of `mkick prove -maxmem`;
+- a time limit per declaration or directive, so that a reduction that runs long without allocating, as `#eval ack(4, 2)`, stops. `mkick prove -timeout` sets the same limit (spec §6.1).
 
 The guard is the package `limit/`: `Check` is the interrupt, `Begin` restarts the clock as each group and directive starts (`elab.Config.Begin`), and `Cancel` may be called from another goroutine.
 
-A limit stops the package with one error at the running tactic, directive, or declaration (`elab/interrupt.go`), as in `goproof check`.
+A limit stops the package with one error at the running tactic, directive, or declaration (`elab/interrupt.go`), as in `mkick prove`.
 
 Diagnostics are published per file, after the check of the package, for its files and those of the imports checked with it. A note becomes `relatedInformation` of its diagnostic, or a line of its message if it has no position. The document checked always gets its list, and other files get theirs when it changed, so a file whose diagnostics went away gets an empty list. Files of the embedded standard library get none. Diagnostics are not published before the check is done: a partial list would make the errors of later declarations disappear and come back. The proof state is (§7.2): after each group, at most every 20 ms, the server updates the snapshot of the goals (`elab.Config.Checked`), so that the goals of a declaration come as soon as it is checked, before the declarations after it.
 
@@ -125,7 +125,7 @@ With `Config.Info` nil, nothing is recorded or printed, and the check costs what
 
 ### 7.2 Goals at a position
 
-The request `goproof/goals` takes a document and a position, and returns:
+The request `mathkick/goals` takes a document and a position, and returns:
 
 ```json
 {"before": ["n Nat\nm Nat\nh n < m\n|- n + 1 <= m"], "after": [], "failed": false, "range": {...}}
@@ -135,7 +135,7 @@ The request `goproof/goals` takes a document and a position, and returns:
 
 A declaration with an error still has records for the tactics that ran.
 
-The worker keeps, for each file of the package checked, the text it checked and the spans of its tactics with their goals, in byte offsets, and updates it as the check goes on (§6). Requests read this snapshot, not the checker's state. A request about the proof state runs in a goroutine of its own, and waits up to two seconds for the checks scheduled, so that right after an edit it answers for the new text; `goproof/goals` stops waiting as soon as the snapshot is of the current text and has goals at the position. If the text has changed since the snapshot, positions are mapped through the change: before and after the part that changed they move with the text, and in it they go to its start. A package with a syntax error keeps the snapshot of its last check.
+The worker keeps, for each file of the package checked, the text it checked and the spans of its tactics with their goals, in byte offsets, and updates it as the check goes on (§6). Requests read this snapshot, not the checker's state. A request about the proof state runs in a goroutine of its own, and waits up to two seconds for the checks scheduled, so that right after an edit it answers for the new text; `mathkick/goals` stops waiting as soon as the snapshot is of the current text and has goals at the position. If the text has changed since the snapshot, positions are mapped through the change: before and after the part that changed they move with the text, and in it they go to its start. A package with a syntax error keeps the snapshot of its last check.
 
 ## 8. Hover, definition, and completion
 
@@ -143,7 +143,7 @@ With `Config.Info`, the elaborator also records, in `Info.Terms`, each name it r
 
 **Hover** over a name shows its kind, its full name, and its type as `elab/print.go` prints it, then its doc comment, found by parsing the file it is declared in. Over a local, it shows its type; over another expression, the innermost one, its type; over a package name, its import path; over a tactic, its goals, as in §7.2.
 
-**Definition** of a name gives the position of its declaration: in the package, in an imported package, or in `std/` and the prelude (§4.3). Fields, methods, constructors, and `var` parameters have positions too; a constructor that a structure declares implicitly is at the structure's name. Objects of a package loaded from the `.gpo` cache carry their file and offset in its view (`ObjectView.File`, `Offset`). The kernel's built-ins, `Nat` and `Bool` with their constructors and operations, have no source and no definition.
+**Definition** of a name gives the position of its declaration: in the package, in an imported package, or in `std/` and the prelude (§4.3). Fields, methods, constructors, and `var` parameters have positions too; a constructor that a structure declares implicitly is at the structure's name. Objects of a package loaded from the `.matho` cache carry their file and offset in its view (`ObjectView.File`, `Offset`). The kernel's built-ins, `Nat` and `Bool` with their constructors and operations, have no source and no definition.
 
 **Completion** offers, at the position, the names that start with the identifier before it:
 - after a dot, what may follow the expression before it: the exported names of an imported package, the constructors, members, and methods of a type, or the fields and methods of the type of a value (`TermInfo.Members`, `Package.Members`). If the last check did not see that expression, as when the dot was just typed and the file does not parse, the name before the dot is taken from the text: an import, a hypothesis of the goal there, whose type names a type, or a type;
@@ -156,9 +156,9 @@ Each item has its kind and, for the first 200, its type.
 ## 9. The VS Code extension
 
 The extension is in `vscode/`. It is plain JavaScript, with no build step, and one dependency, `vscode-languageclient`, installed with npm. npm is needed to build the extension, not to build or test the checker. It has:
-- a language configuration (comments, brackets, indentation) and a TextMate grammar (`syntaxes/goproof.tmLanguage.json`) for keywords, universes, tactics, attributes, directives, declarations, comments, strings, and numbers;
-- the client (`extension.js`), which starts `goproof lsp` with the options of the setting `goproof.serverArgs` (the command is the setting `goproof.path`, `goproof` on `PATH` by default), restarts it if it exits, and watches `.gp` files on disk; formatting on save is on by default for Goproof files;
-- the goal panel, a webview beside the editor, which asks for `goproof/goals` 100 ms after the cursor or the document changes, and shows the goals before and after the tactic at the cursor.
+- a language configuration (comments, brackets, indentation) and a TextMate grammar (`syntaxes/mathkick.tmLanguage.json`) for keywords, universes, tactics, attributes, directives, declarations, comments, strings, and numbers;
+- the client (`extension.js`), which starts `mkick lsp` with the options of the setting `mathkick.serverArgs` (the command is the setting `mathkick.path`, `mkick` on `PATH` by default), restarts it if it exits, and watches `.math` files on disk; formatting on save is on by default for Mathkick files;
+- the goal panel, a webview beside the editor, which asks for `mathkick/goals` 100 ms after the cursor or the document changes, and shows the goals before and after the tactic at the cursor.
 
 `make vscode` runs `npm ci` and packages a `.vsix` with `vsce`; `code --install-extension` installs it. Other editors use the server directly. `vscode/README.md` describes the settings and the check by hand that the tests cannot do.
 
@@ -168,6 +168,6 @@ The extension is in `vscode/`. It is plain JavaScript, with no build step, and o
 - **Positions:** conversions in both encodings on lines with non-ASCII characters, and with characters outside the Basic Multilingual Plane.
 - **Diagnostics:** the files of `examples/testdata/errors/`, opened in the server, have the errors that `errorcheck_test.go` expects, at the same positions.
 - **Incremental checking:** sequences of edits on `examples/`, `examples/exercises/`, and packages of `std/` give, after each edit, the same diagnostics, records, and view as a fresh check.
-- **Proof state:** golden files of the goals at each tactic of `elab/testdata/tactics.gp`, and requests at positions inside, between, and after tactics.
-- **Responsiveness:** `BenchmarkEdit` measures a check after an edit to a theorem at the end and one in the middle. `TestResponsiveness` types into a proof, a keystroke at a time, and asks for the goals at the cursor after each: on `std/order` (the size of `std/prelude/nat_order.gp`), `examples/exercises`, and `std/nat`, the median is about 50 ms, of which 25 ms are the pause; the budget is 200 ms, three times that on CI. `TestResponsivenessEarlyChange` changes the first proof of `std/nat`, which makes the kernel check the rest of the package again, and gets its goals within the budget too.
-- **Extension:** a Go test (`syntax/grammar_test.go`) that the grammar is valid JSON, and that its keywords and tactics are those of `syntax/`; `npm test` in `vscode`, which talks to `goproof lsp` through `vscode-jsonrpc`, the protocol library of the VS Code client. CI runs both. The rest is checked by hand, as `vscode/README.md` describes.
+- **Proof state:** golden files of the goals at each tactic of `elab/testdata/tactics.math`, and requests at positions inside, between, and after tactics.
+- **Responsiveness:** `BenchmarkEdit` measures a check after an edit to a theorem at the end and one in the middle. `TestResponsiveness` types into a proof, a keystroke at a time, and asks for the goals at the cursor after each: on `std/order` (the size of `std/prelude/nat_order.math`), `examples/exercises`, and `std/nat`, the median is about 50 ms, of which 25 ms are the pause; the budget is 200 ms, three times that on CI. `TestResponsivenessEarlyChange` changes the first proof of `std/nat`, which makes the kernel check the rest of the package again, and gets its goals within the budget too.
+- **Extension:** a Go test (`syntax/grammar_test.go`) that the grammar is valid JSON, and that its keywords and tactics are those of `syntax/`; `npm test` in `vscode`, which talks to `mkick lsp` through `vscode-jsonrpc`, the protocol library of the VS Code client. CI runs both. The rest is checked by hand, as `vscode/README.md` describes.

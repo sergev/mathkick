@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/module"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/module"
+	"mathkick/syntax"
 )
 
 // checkModuleDir checks the package in dir and those it imports, through
@@ -75,7 +75,7 @@ func TestModules(t *testing.T) {
 				t.Errorf("%s: output differs from %s:\n%s", dir, golden, out.Bytes())
 			}
 		}
-		names, _ := filepath.Glob(filepath.Join(dir, "*.gp"))
+		names, _ := filepath.Glob(filepath.Join(dir, "*.math"))
 		for _, name := range names {
 			src, err := os.ReadFile(name)
 			if err != nil {

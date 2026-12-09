@@ -11,11 +11,11 @@ import (
 	"testing"
 	"time"
 
-	"goproof/diag"
-	"goproof/elab"
-	"goproof/kernel"
-	"goproof/module"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/elab"
+	"mathkick/kernel"
+	"mathkick/module"
+	"mathkick/syntax"
 )
 
 // checked returns the records of the prelude, std/..., and the examples,
@@ -36,7 +36,7 @@ var checked = sync.OnceValues(func() ([]kernel.Record, error) {
 		if d.Name() == "prelude" || d.Name() == "testdata" {
 			return filepath.SkipDir
 		}
-		if m, _ := filepath.Glob(filepath.Join(path, "*.gp")); len(m) > 0 {
+		if m, _ := filepath.Glob(filepath.Join(path, "*.math")); len(m) > 0 {
 			l.LoadDir(path)
 		}
 		return nil
@@ -139,7 +139,7 @@ func optEqual(a, b *kernel.Expr) bool {
 }
 
 // small is a short export: built-in records, and one of each other kind.
-const small = `goproof-export 1
+const small = `mathkick-export 1
 initnat
 0 name "std/prelude" "Nat"
 1 const 0
@@ -196,7 +196,7 @@ func TestMalformed(t *testing.T) {
 	h := Header + "\n"
 	for _, c := range []struct{ in, err string }{
 		{"", "line 1: empty file"},
-		{"goproof-export 2\n", "line 1: not an export"},
+		{"mathkick-export 2\n", "line 1: not an export"},
 		{h + "initnat", "line 2: the line does not end with a newline"},
 		{h + "\n", "line 2: a field is missing"},
 		{h + "1 zero\n", "line 2: entry 0 is expected"},
@@ -243,7 +243,7 @@ func TestDeps(t *testing.T) {
 		t.Skip("go list:", err)
 	}
 	for _, p := range strings.Fields(string(out)) {
-		if strings.HasPrefix(p, "goproof/") && p != "goproof/kernel" && p != "goproof/export" {
+		if strings.HasPrefix(p, "mathkick/") && p != "mathkick/kernel" && p != "mathkick/export" {
 			t.Errorf("export imports %s", p)
 		}
 	}

@@ -8,9 +8,9 @@ import (
 	"maps"
 	"time"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Config configures the check of a package.

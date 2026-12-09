@@ -4,8 +4,8 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // elabGroup elaborates a group of declarations and adds them to the

@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"goproof/kernel"
+	"mathkick/kernel"
 )
 
 // Read reads an export and returns its records. It checks the syntax of

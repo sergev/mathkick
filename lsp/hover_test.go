@@ -9,9 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/elab"
-	"goproof/limit"
-	"goproof/syntax"
+	"mathkick/elab"
+	"mathkick/limit"
+	"mathkick/syntax"
 )
 
 // at returns the position of the first occurrence of marker in text,
@@ -62,14 +62,14 @@ theorem V() n + 0 == n { omega }
 theorem W(f func(Nat) Nat, h 1 == 2) f(1) == f(2) { exact CongrArg(f, h) }
 `
 	root := writeModule(t, map[string]string{
-		"goproof.mod": "module example.com/t\n",
-		"a/a.gp":      aText,
-		"b/b.gp":      bText,
+		"mathkick.mod": "module example.com/t\n",
+		"a/a.math":     aText,
+		"b/b.math":     bText,
 	})
 	cacheDir := t.TempDir()
 	c := newClient(t, Options{CacheDir: cacheDir})
 	c.initialize()
-	uri := c.open(filepath.Join(root, "a", "a.gp"), aText)
+	uri := c.open(filepath.Join(root, "a", "a.math"), aText)
 	if ds := c.diagnostics(uri); len(ds) != 0 {
 		t.Fatalf("diagnostics:\n%s", messages(ds))
 	}
@@ -101,12 +101,12 @@ theorem W(f func(Nat) Nat, h 1 == 2) f(1) == f(2) { exact CongrArg(f, h) }
 		file          string   // of the definition, or "" for none
 		line          int      // its line, from 0
 	}{
-		{"theorem T", "Double", []string{"function example.com/t/a.Double", "Nat -> Nat", "Double doubles."}, "a/a.gp", 7},
-		{"theorem T", "Two", []string{"function example.com/t/b.Two", "Two is two."}, "b/b.gp", 3},
-		{"theorem U", "b.Colored", []string{"type example.com/t/b.Colored"}, "b/b.gp", 12},
+		{"theorem T", "Double", []string{"function example.com/t/a.Double", "Nat -> Nat", "Double doubles."}, "a/a.math", 7},
+		{"theorem T", "Two", []string{"function example.com/t/b.Two", "Two is two."}, "b/b.math", 3},
+		{"theorem U", "b.Colored", []string{"type example.com/t/b.Colored"}, "b/b.math", 12},
 		{"theorem U", "p.X ", []string{"p b.Colored"}, "", 0},
-		{"theorem U", ".X", []string{"field", "Nat", "X is the abscissa."}, "b/b.gp", 8},
-		{"theorem V", "n +", []string{"variable n Nat"}, "a/a.gp", 4},
+		{"theorem U", ".X", []string{"field", "Nat", "X is the abscissa."}, "b/b.math", 8},
+		{"theorem V", "n +", []string{"variable n Nat"}, "a/a.math", 4},
 		{"theorem W", "CongrArg", []string{"theorem CongrArg"}, "std", 0},
 		{"theorem V", "omega", []string{"Before:", "|- n + 0 == n", "After: no goals"}, "", 0},
 		{"theorem T", "== 4", []string{"Prop"}, "", 0},
@@ -159,11 +159,11 @@ theorem W(f func(Nat) Nat, h 1 == 2) f(1) == f(2) { exact CongrArg(f, h) }
 	// positions.
 	c = newClient(t, Options{CacheDir: cacheDir})
 	c.initialize()
-	uri = c.open(filepath.Join(root, "a", "a.gp"), aText)
+	uri = c.open(filepath.Join(root, "a", "a.math"), aText)
 	if ds := c.diagnostics(uri); len(ds) != 0 {
 		t.Fatalf("diagnostics:\n%s", messages(ds))
 	}
-	if l := definition(at(t, aText, "theorem T", "Two", 1)); l.URI != pathURI(filepath.Join(root, "b", "b.gp")) || l.Range.Start.Line != 3 {
+	if l := definition(at(t, aText, "theorem T", "Two", 1)); l.URI != pathURI(filepath.Join(root, "b", "b.math")) || l.Range.Start.Line != 3 {
 		t.Errorf("definition in a package from the cache: %+v", l)
 	}
 	if h := hover(at(t, aText, "theorem T", "Two", 1)); !strings.Contains(h, "Two is two.") {
@@ -176,7 +176,7 @@ theorem W(f func(Nat) Nat, h 1 == 2) f(1) == f(2) { exact CongrArg(f, h) }
 // TestHoverEverywhere checks that every name in a proof of the exercises
 // has a type, and every name of an object a definition.
 func TestHoverEverywhere(t *testing.T) {
-	path, _ := filepath.Abs("../examples/exercises/sort.gp")
+	path, _ := filepath.Abs("../examples/exercises/sort.math")
 	s := NewServer(strings.NewReader(""), io.Discard, Options{CacheDir: t.TempDir()})
 	w := makeWorkspace(s)
 	if !w.check(path, nil, limit.New(0)) || w.result.pkg == nil {

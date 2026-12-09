@@ -1,11 +1,11 @@
-# Goproof Terminology
+# Mathkick Terminology
 
-Goproof looks like Go, but it is a proof assistant, and many of its words come from logic and type theory rather than from programming. This document explains them for a Go programmer, one article per term, in alphabetical order. Each article starts with a one-sentence definition, then explains the idea, how Goproof realizes it, and why it is there, usually with an example. Every Goproof example is checked by the test suite, as those of the spec are.
+Mathkick looks like Go, but it is a proof assistant, and many of its words come from logic and type theory rather than from programming. This document explains them for a Go programmer, one article per term, in alphabetical order. Each article starts with a one-sentence definition, then explains the idea, how Mathkick realizes it, and why it is there, usually with an example. Every Mathkick example is checked by the test suite, as those of the spec are.
 
 **How to read it.**
 
 - *Italic* words have articles of their own, and **See also** lines link to related ones. Section numbers (§) refer to the [specification](Language_Specification.md). [Kernel.md](Kernel.md), [Elaborator.md](Elaborator.md), and [Tactics.md](Tactics.md) describe the implementation.
-- `e : T` says that the term `e` has type `T`, as in logic texts; Goproof source writes `h T` for a parameter. `|-` separates the hypotheses of a *goal* from its *target*. `⟶` is one step of *reduction*, and `≡` is *definitional equality*. Greek letters name the reduction rules: β, δ, ζ, ι, η.
+- `e : T` says that the term `e` has type `T`, as in logic texts; Mathkick source writes `h T` for a parameter. `|-` separates the hypotheses of a *goal* from its *target*. `⟶` is one step of *reduction*, and `≡` is *definitional equality*. Greek letters name the reduction rules: β, δ, ζ, ι, η.
 - Comments after a directive, as in `#eval double(3) // 6`, show what it prints.
 
 **Main examples.** Some ideas are best seen together, so a few articles hold a larger example that others refer to:
@@ -28,7 +28,7 @@ Goproof looks like Go, but it is a proof assistant, and many of its words come f
 
 A function literal, `func(x Nat) { x + 1 }`, written `λx. x + 1` in logic.
 
-The word comes from the λ-calculus: the term `x + 1`, which mentions `x`, is *abstracted* over `x` to make a function. In Goproof, as in Go, functions are values; unlike in Go, they are pure, and the checker can compute with them and compare them (*definitional equality*, *η*). Applying an abstraction to an argument substitutes the argument for the parameter; that is *β-reduction*. In the core language an abstraction is `λ(x : A). e` (§8.1).
+The word comes from the λ-calculus: the term `x + 1`, which mentions `x`, is *abstracted* over `x` to make a function. In Mathkick, as in Go, functions are values; unlike in Go, they are pure, and the checker can compute with them and compare them (*definitional equality*, *η*). Applying an abstraction to an argument substitutes the argument for the parameter; that is *β-reduction*. In the core language an abstraction is `λ(x : A). e` (§8.1).
 
 ```go
 func inc() Nat -> Nat { func(x Nat) { x + 1 } }
@@ -61,7 +61,7 @@ Recursion on a proof of `Acc` is the general form of recursion: `WellFounded.Fix
 
 A composite literal without a type name, `{h1, h2}`, whose type comes from the expected type (§5.9).
 
-Go elides the type of a composite literal inside another one, `[]Point{{1, 2}}`. Goproof extends this to any position with a known expected type, and to every type with one constructor: structures, `And`, `Iff`, `Exists`. Extra elements nest into the last field, so `{x, hx, hy}` is `{x, {hx, hy}}`. This makes anonymous constructors the usual way to build proofs of conjunctions and existentials:
+Go elides the type of a composite literal inside another one, `[]Point{{1, 2}}`. Mathkick extends this to any position with a known expected type, and to every type with one constructor: structures, `And`, `Iff`, `Exists`. Extra elements nest into the last field, so `{x, hx, hy}` is `{x, {hx, hy}}`. This makes anonymous constructors the usual way to build proofs of conjunctions and existentials:
 
 ```go
 theorem Both(a, b Prop, ha a, hb b) a && b { exact {ha, hb} }
@@ -139,9 +139,9 @@ theorem Trans3(a, b, c Prop, f a -> b, g b -> c) a -> c { auto }
 
 ### Auto-bound implicit
 
-A Lean feature that Goproof does not have: a name used in a signature without a declaration, which becomes an *implicit argument* by itself.
+A Lean feature that Mathkick does not have: a name used in a signature without a declaration, which becomes an *implicit argument* by itself.
 
-In Lean, `theorem foo (xs : List α)` makes `α` an implicit parameter silently. In Goproof every name is declared: as a bracket parameter, `[A Type]`, or once for many declarations with a *variable*, `var [A Type]`. A misspelled name is then an error, not a new parameter.
+In Lean, `theorem foo (xs : List α)` makes `α` an implicit parameter silently. In Mathkick every name is declared: as a bracket parameter, `[A Type]`, or once for many declarations with a *variable*, `var [A Type]`. A misspelled name is then an error, not a new parameter.
 
 **See also:** [Variable](#variable-var), [Implicit argument](#implicit-argument).
 
@@ -159,7 +159,7 @@ theorem Everything() 1 == 2 { exact Magic(1 == 2) }
 #axioms Everything // Everything depends on axioms: Magic
 ```
 
-Goproof has three standard axioms, the same as Lean's, and consistent together (§8.7):
+Mathkick has three standard axioms, the same as Lean's, and consistent together (§8.7):
 
 - `Quot.Sound`, built into the kernel with *quotients*: related values have equal classes;
 - `Propext` in `std/logic`, *propositional extensionality*;
@@ -303,7 +303,7 @@ The axiom that turns a proof that a type is non-empty into an element of it (§8
 axiom Choice[u Level, A Sort(u)](h Nonempty[A]) A // std/classical
 ```
 
-A proof of `Nonempty[A]` or of `exists(x A) P(x)` says that a value exists, but, by *proof irrelevance*, a proof cannot be taken apart to get the value out. `Choice` does it anyway, by fiat. The value it gives is unknown, so a definition that uses it does not compute. From `Choice`, `Propext`, and `Quot.Sound` follows the *excluded middle* (Diaconescu's theorem), so `Choice` is what makes Goproof's logic *classical*. `std/classical` builds on it `Choose`, which picks a witness of an existential, and `Em`.
+A proof of `Nonempty[A]` or of `exists(x A) P(x)` says that a value exists, but, by *proof irrelevance*, a proof cannot be taken apart to get the value out. `Choice` does it anyway, by fiat. The value it gives is unknown, so a definition that uses it does not compute. From `Choice`, `Propext`, and `Quot.Sound` follows the *excluded middle* (Diaconescu's theorem), so `Choice` is what makes Mathkick's logic *classical*. `std/classical` builds on it `Choose`, which picks a witness of an existential, and `Em`.
 
 **See also:** [Axiom](#axiom), [Classical logic](#classical-logic), [Excluded middle](#excluded-middle).
 
@@ -315,7 +315,7 @@ See [Type class](#type-class).
 
 Logic with the *excluded middle*: every proposition is true or false.
 
-In everyday mathematics, to prove `P` it is enough to show that `!P` is absurd. That is classical reasoning, and it needs `P || !P` for every `P`. Goproof's logic is *constructive* by default: the prelude proves `P || !P` only for *decidable* `P`. Importing `std/classical` adds the axiom of *choice*, and with it `Em(p)` for every proposition, `ByContradiction`, and `NotNot`:
+In everyday mathematics, to prove `P` it is enough to show that `!P` is absurd. That is classical reasoning, and it needs `P || !P` for every `P`. Mathkick's logic is *constructive* by default: the prelude proves `P || !P` only for *decidable* `P`. Importing `std/classical` adds the axiom of *choice*, and with it `Em(p)` for every proposition, `ByContradiction`, and `NotNot`:
 
 ```go
 import "std/classical"
@@ -354,7 +354,7 @@ func neg(n Nat) Int { -Int(n) }
 #eval neg(5) // Int.NegSucc(4)
 ```
 
-`Int.NegSucc(4)` is `-5`: an `Int` is either `OfNat(n)`, for `n`, or `NegSucc(n)`, for `-(n + 1)`. The coercion is a function like any other, and lemmas about it (`int_cast.gp` in the prelude) let `omega` and `simp` reason across it.
+`Int.NegSucc(4)` is `-5`: an `Int` is either `OfNat(n)`, for `n`, or `NegSucc(n)`, for `-(n + 1)`. The coercion is a function like any other, and lemmas about it (`int_cast.math` in the prelude) let `omega` and `simp` reason across it.
 
 **See also:** [Type class](#type-class), [Instance](#instance).
 
@@ -362,7 +362,7 @@ func neg(n Nat) Int { -Int(n) }
 
 Evaluation by *reduction* in the *kernel*.
 
-Goproof generates no code; to evaluate is to reduce a term to a *normal form*, by the rules β, δ, ζ, ι, and η, as `#reduce` and `#eval` do. Computation matters to proofs because the kernel identifies terms that compute to the same value: `2 + 2 == 4` holds by `rfl`, since both sides reduce to `4`. Tactics such as `decide` and `omega` turn whole proofs into computations (*reflection*). Natural number literals compute with arbitrary precision; the kernel does not count in unary.
+Mathkick generates no code; to evaluate is to reduce a term to a *normal form*, by the rules β, δ, ζ, ι, and η, as `#reduce` and `#eval` do. Computation matters to proofs because the kernel identifies terms that compute to the same value: `2 + 2 == 4` holds by `rfl`, since both sides reduce to `4`. Tactics such as `decide` and `omega` turn whole proofs into computations (*reflection*). Natural number literals compute with arbitrary precision; the kernel does not count in unary.
 
 ```go
 #eval 2^100 // 1267650600228229401496703205376
@@ -374,7 +374,7 @@ Goproof generates no code; to evaluate is to reduce a term to a *normal form*, b
 
 The principle that equal arguments give equal results: if `a == b`, then `f(a) == f(b)`.
 
-In Goproof it is the prelude's `CongrArg(f, h)`, proved by rewriting with `h`. `simp` builds its proofs from congruence: to rewrite `a` to `b` deep inside a term, it proves `a == b` and lifts the equation through each enclosing function.
+In Mathkick it is the prelude's `CongrArg(f, h)`, proved by rewriting with `h`. `simp` builds its proofs from congruence: to rewrite `a` to `b` deep inside a term, it proves `a == b` and lifts the equation through each enclosing function.
 
 ```go
 theorem SuccEq(a, b Nat, h a == b) a + 1 == b + 1 { exact CongrArg(Nat.Succ, h) }
@@ -386,7 +386,7 @@ theorem SuccEq(a, b Nat, h a == b) a + 1 == b + 1 { exact CongrArg(Nat.Succ, h) 
 
 A logical operator that builds propositions from propositions: `&&` (and), `||` (or), `!` (not), `->` (implies), `<->` (if and only if).
 
-In Goproof each is a type (§5.7): `A && B` is the structure `And[A, B]`, `A || B` the inductive type `Or[A, B]`, `!A` the function type `A -> False`, `A <-> B` the structure `Iff[A, B]`. A proof is a value of that type, built by its constructors and used through its eliminator, as the figure under *Curry–Howard correspondence* shows. `&&` and `||` always build propositions; the functions on `Bool` are `and`, `or`, and `not`.
+In Mathkick each is a type (§5.7): `A && B` is the structure `And[A, B]`, `A || B` the inductive type `Or[A, B]`, `!A` the function type `A -> False`, `A <-> B` the structure `Iff[A, B]`. A proof is a value of that type, built by its constructors and used through its eliminator, as the figure under *Curry–Howard correspondence* shows. `&&` and `||` always build propositions; the functions on `Bool` are `and`, `or`, and `not`.
 
 **See also:** [Curry–Howard correspondence](#curryhoward-correspondence), [Iff](#iff), [Quantifier](#quantifier).
 
@@ -394,7 +394,7 @@ In Goproof each is a type (§5.7): `A && B` is the structure `And[A, B]`, `A || 
 
 Proving existence by building the thing; logic without the *excluded middle*.
 
-In constructive logic, a proof of `A || B` says which one holds, and a proof of `exists(n Nat) P(n)` contains a number. Such proofs compute. Goproof is constructive unless a proof uses the axiom of *choice*, directly or through `std/classical`; `#axioms` tells.
+In constructive logic, a proof of `A || B` says which one holds, and a proof of `exists(n Nat) P(n)` contains a number. Such proofs compute. Mathkick is constructive unless a proof uses the axiom of *choice*, directly or through `std/classical`; `#axioms` tells.
 
 **See also:** [Classical logic](#classical-logic), [Decidable](#decidable).
 
@@ -442,7 +442,7 @@ A core term is a *universe* `Sort(ℓ)`, a constant, a variable, an application,
 
 Treating a function of several arguments as a function of one argument that returns a function: `f(a, b)` is `f(a)(b)`.
 
-In Goproof, `func(x A, y B) C` is the same type as `func(x A) func(y B) C`, and `A -> B -> C` is `A -> (B -> C)`. So any function can be applied to fewer arguments than it takes: *partial application*. The name honours Haskell Curry.
+In Mathkick, `func(x A, y B) C` is the same type as `func(x A) func(y B) C`, and `A -> B -> C` is `A -> (B -> C)`. So any function can be applied to fewer arguments than it takes: *partial application*. The name honours Haskell Curry.
 
 ```go
 func add3(a, b, c Nat) Nat { a + b + c }
@@ -456,7 +456,7 @@ func add10() Nat -> Nat { add3(4, 6) }
 
 ### Curry–Howard correspondence
 
-The idea behind Goproof: *propositions* are types, and proofs are values of those types.
+The idea behind Mathkick: *propositions* are types, and proofs are values of those types.
 
 A type is a set of possible values; a proposition is a claim that may have proofs. Curry and Howard noticed that the rules for building proofs are exactly the rules for building programs. A proof of `A -> B` is a function from proofs of `A` to proofs of `B`. A proof of `A && B` is a pair. A proof of `A || B` is a tagged union that says which side holds. A proof of `forall(x T) P(x)` is a function that, for each `x`, returns a proof of `P(x)`. `False` is a type with no values, so it has no proof.
 
@@ -480,7 +480,7 @@ The difference is where they live: `A` is in `Type`, `a` in `Prop`. Proofs in `P
 
 A bound variable represented by a number: how many *binders* lie between it and the one that binds it.
 
-In `λ(y : Nat). λ(x : Nat). x + y`, the kernel stores `x` as `#0`, bound by the nearest binder, and `y` as `#1`. Two terms that differ only in the names of bound variables are then identical, and substitution cannot capture a variable by mistake. Goproof's kernel uses de Bruijn indices for bound variables and named, typed free variables, *locals*, for the context, as Lean's does (§8.1). The figure under *Binder* shows both.
+In `λ(y : Nat). λ(x : Nat). x + y`, the kernel stores `x` as `#0`, bound by the nearest binder, and `y` as `#1`. Two terms that differ only in the names of bound variables are then identical, and substitution cannot capture a variable by mistake. Mathkick's kernel uses de Bruijn indices for bound variables and named, typed free variables, *locals*, for the context, as Lean's does (§8.1). The figure under *Binder* shows both.
 
 **See also:** [Binder](#binder), [Bound variable](#bound-variable).
 
@@ -500,11 +500,11 @@ theorem Dc() 10 < 20 && 3 != 4 { decide }
 
 ### Decidable
 
-A proposition for which an algorithm says whether it holds; in Goproof, one with an *instance* of `Decidable[P]` (§6.13).
+A proposition for which an algorithm says whether it holds; in Mathkick, one with an *instance* of `Decidable[P]` (§6.13).
 
-`n < m` on `Nat` is decidable: compare the numbers. `forall(n Nat) f(n) == 0` in general is not, since no program can try every `n`. In Goproof, `Decidable[p]` is a class with two constructors, `IsTrue(h p)` and `IsFalse(h !p)`: a decision carries its proof. The prelude has instances for equality on `Nat`, `Int`, `Bool`, `Char`, `String`, lists and pairs, for comparisons, and for the connectives of decidable propositions; a structure gets one for `==` when its fields have them.
+`n < m` on `Nat` is decidable: compare the numbers. `forall(n Nat) f(n) == 0` in general is not, since no program can try every `n`. In Mathkick, `Decidable[p]` is a class with two constructors, `IsTrue(h p)` and `IsFalse(h !p)`: a decision carries its proof. The prelude has instances for equality on `Nat`, `Int`, `Bool`, `Char`, `String`, lists and pairs, for comparisons, and for the connectives of decidable propositions; a structure gets one for `==` when its fields have them.
 
-`if` needs a decidable condition, since it must choose a branch by computing. This is why a Goproof `if` reads like Go's even though `a < b` is a proposition:
+`if` needs a decidable condition, since it must choose a branch by computing. This is why a Mathkick `if` reads like Go's even though `a < b` is a proposition:
 
 <!-- errors -->
 ```go
@@ -550,7 +550,7 @@ When a tactic such as `intro h` runs on a goal `?g : A -> B`, it makes a new goa
 
 A function type whose result type depends on the argument's value: `func(n Nat) Vec[A](n)`; also called a Π-type.
 
-In Go, a function's result type is fixed. In Goproof the result type may name a parameter: `func(n Nat) Vec[A](n)` returns, for each `n`, a vector of length exactly `n`. `forall(n Nat) P(n)` is the same thing for propositions: a function that returns, for each `n`, a proof of `P(n)`. The *arrow* `A -> B` is the special case where `B` does not mention the argument. In the core, all of these are `Π(x : A). B` (§8.1).
+In Go, a function's result type is fixed. In Mathkick the result type may name a parameter: `func(n Nat) Vec[A](n)` returns, for each `n`, a vector of length exactly `n`. `forall(n Nat) P(n)` is the same thing for propositions: a function that returns, for each `n`, a proof of `P(n)`. The *arrow* `A -> B` is the special case where `B` does not mention the argument. In the core, all of these are `Π(x : A). B` (§8.1).
 
 ```go
 func NatTuple(n Nat) Type {
@@ -670,7 +670,7 @@ Unfolding a definition: replacing `double(n)` by `n + n`.
 
 ### Elaborator
 
-The part of the checker that turns Goproof source into *core* terms. It is not trusted; the *kernel* checks its output.
+The part of the checker that turns Mathkick source into *core* terms. It is not trusted; the *kernel* checks its output.
 
 Source code leaves out a lot: implicit arguments, instances, the motive of an eliminator, the types of local functions. Recursion is written directly, and proofs as tactic scripts. The elaborator fills all of this in. It infers implicit arguments by *unification*, finds instances by *instance resolution*, compiles `switch` into `CasesOn` and recursion into `BRecOn` or `WellFounded.Fix`, runs *tactics*, and generates *equation theorems*. It is most of the checker, and the complicated part (Elaborator.md).
 
@@ -720,9 +720,9 @@ In `ZeroAdd`, the minor premise for `Succ` gets `ih : 0 + k == k` and must prove
 
 ### Embedding
 
-As in Go, a struct field given only by its type, whose fields are *promoted*; in Goproof, also how one *type class* extends another (§6.7.3).
+As in Go, a struct field given only by its type, whose fields are *promoted*; in Mathkick, also how one *type class* extends another (§6.7.3).
 
-`type Item struct { Named; price Nat }` gives `Item` a field `Named`, and lets `item.name` stand for `item.Named.name`. Algebra needs more than Go: a ring is both an additive group and a multiplicative monoid, and both contain an underlying type with a zero or one. Goproof stores a structure reached through several embeddings once, so every path to a field leads to the same value.
+`type Item struct { Named; price Nat }` gives `Item` a field `Named`, and lets `item.name` stand for `item.Named.name`. Algebra needs more than Go: a ring is both an additive group and a multiplicative monoid, and both contain an underlying type with a zero or one. Mathkick stores a structure reached through several embeddings once, so every path to a field leads to the same value.
 
 ```go
 type Named struct {
@@ -807,7 +807,7 @@ theorem Symm(a, b Nat, h a == b) b == a { exact Eq.Symm(h) }
 
 The principle `p || !p` for every proposition `p`.
 
-It is the heart of *classical logic* and of proof by contradiction. In Goproof it is not an axiom but a theorem, `Em` in `std/classical`, proved from the axiom of *choice* together with `Propext` and `Quot.Sound`, by Diaconescu's argument. For a *decidable* `p`, `p || !p` needs no axiom at all: the decision says which side holds.
+It is the heart of *classical logic* and of proof by contradiction. In Mathkick it is not an axiom but a theorem, `Em` in `std/classical`, proved from the axiom of *choice* together with `Propext` and `Quot.Sound`, by Diaconescu's argument. For a *decidable* `p`, `p || !p` needs no axiom at all: the decision says which side holds.
 
 **See also:** [Classical logic](#classical-logic), [Choice](#choice), [Decidable](#decidable).
 
@@ -843,9 +843,9 @@ Compare *implicit argument*, written in brackets and usually inferred. In `List.
 
 A file of a package's *kernel* declarations, with those of its imports, which a separate program checks again (§6.1, Export.md).
 
-When the checker accepts a declaration, the kernel adds it to the *environment* and keeps a record of it: its name, type, and value, or its inductive types. The records, in order, are all that the kernel was asked to believe; the elaborator's other calls only asked it questions. `goproof export` writes them to a text file, `.gpx`, prelude included. `gpverify` reads such a file and replays every record through the kernel. It has no parser, elaborator, or cache.
+When the checker accepts a declaration, the kernel adds it to the *environment* and keeps a record of it: its name, type, and value, or its inductive types. The records, in order, are all that the kernel was asked to believe; the elaborator's other calls only asked it questions. `mkick export` writes them to a text file, `.mathx`, prelude included. `mverify` reads such a file and replays every record through the kernel. It has no parser, elaborator, or cache.
 
-So a proof can be shipped without its sources, and checked by a program that trusts only the kernel. A statement in an export means what the export's own definitions say. `gpverify -show` prints it, and `-expect` compares it with a reference: the export of the same statements, with `sorry` as their proofs.
+So a proof can be shipped without its sources, and checked by a program that trusts only the kernel. A statement in an export means what the export's own definitions say. `mverify -show` prints it, and `-expect` compares it with a reference: the export of the same statements, with `sorry` as their proofs.
 
 **See also:** [Kernel](#kernel), [Trusted base](#trusted-base), [Axiom](#axiom).
 
@@ -867,7 +867,7 @@ theorem NotZeroEqOne() !(0 == 1) { intro h; contradiction }
 
 ### Field
 
-As in Go, a named component of a structure; in Goproof, a field may hold a proof, and the fields of any constructor are also called fields.
+As in Go, a named component of a structure; in Mathkick, a field may hold a proof, and the fields of any constructor are also called fields.
 
 A field's type may mention earlier fields, and may be a proposition, so a structure can bundle data with its properties: `type Pos struct { n Nat; h n > 0 }`. Fields are read by *projection*, `p.n`. The parameters of a constructor of an inductive type, as `left` and `right` of `Node(left, right Tree)`, are its fields too, named in patterns.
 
@@ -885,7 +885,7 @@ A free variable refers to the *context*: a parameter or a hypothesis. A term is 
 
 The principle that two functions that agree on every argument are equal.
 
-`func(n Nat) { 0 + n }` and `func(n Nat) { n }` give equal results for every `n`, but are not *definitionally equal*: `0 + n` is stuck. Function extensionality says that they are equal anyway. In Goproof it is a theorem of the prelude, `Funext`, proved from `Quot.Sound`.
+`func(n Nat) { 0 + n }` and `func(n Nat) { n }` give equal results for every `n`, but are not *definitionally equal*: `0 + n` is stuck. Function extensionality says that they are equal anyway. In Mathkick it is a theorem of the prelude, `Funext`, proved from `Quot.Sound`.
 
 ```go
 theorem F() (func(n Nat) { 0 + n }) == (func(n Nat) { n }) {
@@ -965,7 +965,7 @@ Behind the scenes, each goal is a *metavariable*, a hole in the *proof term* bei
 
 A position where `{` starts the block that follows, not a composite literal: a result type, an `if` condition, a `switch` scrutinee (§5.12).
 
-Go has the same rule for `if`, `for`, and `switch`: in `if x == T{} {`, the parser cannot tell the literal from the block. Goproof has more such positions, since types and statements are expressions, as the result type of `func f() Point { … }`. In a header context a literal is parenthesized, except where the parser can tell it is one, as `Point{0, 0}.x` in a theorem statement.
+Go has the same rule for `if`, `for`, and `switch`: in `if x == T{} {`, the parser cannot tell the literal from the block. Mathkick has more such positions, since types and statements are expressions, as the result type of `func f() Point { … }`. In a header context a literal is parenthesized, except where the parser can tell it is one, as `Point{0, 0}.x` in a theorem statement.
 
 **See also:** [Anonymous constructor](#anonymous-constructor).
 
@@ -1022,7 +1022,7 @@ theorem AndSwap(a, b Prop) a && b <-> b && a {
 
 An argument written in brackets `[...]` and usually inferred, like the type arguments of Go generics (§5.3).
 
-Go infers `T` in `Max[T](a, b T)` from the arguments. Goproof does the same for every bracket parameter, whether it is a type, a number, or a proof: the elaborator makes a *metavariable* for it and solves it by *unification* with the argument types and the expected type. Implicit parameters are what make dependent types bearable: `Vec.Cons[A, n](x, xs)` is written `Cons(x, xs)`, since `A` and `n` follow from the type of `xs`.
+Go infers `T` in `Max[T](a, b T)` from the arguments. Mathkick does the same for every bracket parameter, whether it is a type, a number, or a proof: the elaborator makes a *metavariable* for it and solves it by *unification* with the argument types and the expected type. Implicit parameters are what make dependent types bearable: `Vec.Cons[A, n](x, xs)` is written `Cons(x, xs)`, since `A` and `n` follow from the type of `xs`.
 
 ```go
 import "std/list"
@@ -1070,7 +1070,7 @@ For `Nat`: prove `P(0)`, and prove `P(k + 1)` assuming `P(k)`. Then `P(n)` holds
 
 ![Induction on expressions: a property of the subtrees gives the property of the tree.](figures/tut_induction.svg)
 
-In Goproof, induction is the tactic `induction`, or recursion in a theorem: a theorem that calls itself on a smaller value is a proof by induction, checked for *termination* like a function. Both compile to the *eliminator*.
+In Mathkick, induction is the tactic `induction`, or recursion in a theorem: a theorem that calls itself on a smaller value is a proof by induction, checked for *termination* like a function. Both compile to the *eliminator*.
 
 ```go
 import "std/list"
@@ -1185,7 +1185,7 @@ theorem SuccInj(m, n Nat, h Nat.Succ(m) == Nat.Succ(n)) m == n {
 
 A declared implementation of a *type class* for a type: `instance NatMul Monoid[Nat] { … }` (§6.8).
 
-In Go, a type satisfies an interface by having its methods. In Goproof an instance is declared, with a name, because it must also prove the class's laws, and because a type may have several instances of one class, as `Nat` is a monoid under `+` and under `*`. An instance is an ordinary value of the class's structure type, found by *instance resolution* when needed. An instance may have parameters, so that one declaration covers a family: `[A Monoid] Monoid[List[A]]`. See *Type class* for an example.
+In Go, a type satisfies an interface by having its methods. In Mathkick an instance is declared, with a name, because it must also prove the class's laws, and because a type may have several instances of one class, as `Nat` is a monoid under `+` and under `*`. An instance is an ordinary value of the class's structure type, found by *instance resolution* when needed. An instance may have parameters, so that one declaration covers a family: `[A Monoid] Monoid[List[A]]`. See *Type class* for an example.
 
 **See also:** [Type class](#type-class), [Instance resolution](#instance-resolution), [Instance-implicit argument](#instance-implicit-argument).
 
@@ -1193,7 +1193,7 @@ In Go, a type satisfies an interface by having its methods. In Goproof an instan
 
 A bracket argument whose type is a class, found by *instance resolution* rather than by unification: `[M Monoid]` (§5.3).
 
-`func square[M Monoid](a M) M` takes the type `M` as an implicit argument, and an instance of `Monoid[M]` as an instance-implicit one; `[M Monoid]` is short for `[M Type, _ Monoid[M]]`. At a call `square(7)`, unification finds `M := Nat`, and resolution finds the instance. Inside `square`, the instance is a local, available to resolution for `op` and `one`. This is how Goproof's operators work: `a + b` takes an instance of `Add`.
+`func square[M Monoid](a M) M` takes the type `M` as an implicit argument, and an instance of `Monoid[M]` as an instance-implicit one; `[M Monoid]` is short for `[M Type, _ Monoid[M]]`. At a call `square(7)`, unification finds `M := Nat`, and resolution finds the instance. Inside `square`, the instance is a local, available to resolution for `op` and `one`. This is how Mathkick's operators work: `a + b` takes an instance of `Add`.
 
 **See also:** [Instance resolution](#instance-resolution), [Implicit argument](#implicit-argument), [Type class](#type-class).
 
@@ -1258,7 +1258,7 @@ A kernel rule that lets equality proofs compute even when they are not literally
 
 A *theorem*, usually a small one used to prove others.
 
-Goproof has no separate `lemma` keyword; every lemma is a `theorem`. By convention, lemmas about a type are methods on it, so they read `n.AddComm(m)` and are found in the type's namespace.
+Mathkick has no separate `lemma` keyword; every lemma is a `theorem`. By convention, lemmas about a type are methods on it, so they read `n.AddComm(m)` and are found in the type's namespace.
 
 **See also:** [Theorem](#theorem), [Method](#method).
 
@@ -1391,7 +1391,7 @@ func (f Forest) size() Nat {
 
 Functions that call each other, as `Rose.size` and `Forest.size` under *Mutual inductive types*.
 
-Goproof finds mutual recursion from references, as Go resolves declarations in any order: declarations that refer to each other form a recursive group (§6.2). The group must terminate as a whole. Structurally, every member recurses on a type of one mutual inductive group, and they compile together through the group's `BRecOn`. Otherwise every member has a `decreasing` measure of one type, and they compile together through `WellFounded.Fix`.
+Mathkick finds mutual recursion from references, as Go resolves declarations in any order: declarations that refer to each other form a recursive group (§6.2). The group must terminate as a whole. Structurally, every member recurses on a type of one mutual inductive group, and they compile together through the group's `BRecOn`. Otherwise every member has a `decreasing` measure of one type, and they compile together through `WellFounded.Fix`.
 
 **See also:** [Mutual inductive types](#mutual-inductive-types), [Structural recursion](#structural-recursion), [Termination](#termination).
 
@@ -1407,7 +1407,7 @@ A type's namespace holds its constructors, its eliminator and derived constants,
 
 ### Natural number
 
-A number `0, 1, 2, …`: Goproof's `Nat`, with no upper bound.
+A number `0, 1, 2, …`: Mathkick's `Nat`, with no upper bound.
 
 `Nat` is the inductive type with constructors `Zero` and `Succ(n)`, so `3` is `Succ(Succ(Succ(Zero)))`, and induction on `Nat` is the familiar mathematical induction. The kernel represents literals as big integers and computes arithmetic on them directly, so `2^100` is fast. Subtraction is truncated: `n - m` is `0` when `m > n`, since there are no negative naturals; `n / 0` is `0`. For negative numbers, use `Int`.
 
@@ -1463,7 +1463,7 @@ theorem SuccInj(a, b Nat, h Nat.Succ(a) == Nat.Succ(b)) a == b {
 
 A term that cannot be reduced further. `#reduce` prints it.
 
-A term is in normal form when no rule of *reduction* applies anywhere in it, under binders and in arguments too. The order of reductions does not change the result. Since every Goproof function terminates, a closed term of a data type, as `Nat`, reaches a normal form, which is a value; it may take very long. (As in Lean, contrived terms that reduce proofs of `Acc` can be exceptions.) The kernel rarely needs the normal form: to compare terms, it reduces only as far as *whnf*, the head.
+A term is in normal form when no rule of *reduction* applies anywhere in it, under binders and in arguments too. The order of reductions does not change the result. Since every Mathkick function terminates, a closed term of a data type, as `Nat`, reaches a normal form, which is a value; it may take very long. (As in Lean, contrived terms that reduce proofs of `Acc` can be exceptions.) The kernel rarely needs the normal form: to compare terms, it reduces only as far as *whnf*, the head.
 
 **See also:** [Reduction](#reduction), [whnf](#whnf).
 
@@ -1617,7 +1617,7 @@ By the *Curry–Howard correspondence*, to prove `P` is to write a term of type 
 
 The principle that any two proofs of the same proposition are equal: only *that* something is proved matters, not how.
 
-In Goproof it is part of *definitional equality*: if `p` and `q` both have type `P`, and `P : Prop`, then `p ≡ q` (§8.3). It lets a structure contain a proof without making equality on the structure harder: two `Pos` values with the same `n` are equal whatever their proofs. It is why theorems are *opaque*, and why a proof cannot be taken apart to compute data (*elimination from Prop*).
+In Mathkick it is part of *definitional equality*: if `p` and `q` both have type `P`, and `P : Prop`, then `p ≡ q` (§8.3). It lets a structure contain a proof without making equality on the structure harder: two `Pos` values with the same `n` are equal whatever their proofs. It is why theorems are *opaque*, and why a proof cannot be taken apart to compute data (*elimination from Prop*).
 
 ```go
 type Pos struct {
@@ -1679,7 +1679,7 @@ Without it, `a <-> b` lets one convert proofs back and forth, but not replace `a
 
 ### Proposition
 
-A statement that may be true or false; in Goproof, a type in `Prop`.
+A statement that may be true or false; in Mathkick, a type in `Prop`.
 
 `2 + 2 == 4`, `forall(n Nat) n + 0 == n`, and `1 == 2` are propositions; the first two have proofs, the third does not. A proposition is true when it has a proof, that is, when the type is inhabited. Propositions are built from equations, comparisons, *predicates*, *connectives*, and *quantifiers*. Being a term, a proposition can be passed to functions, returned, stored in structures, and computed.
 
@@ -1762,7 +1762,7 @@ Reduction serves type checking: a type `Vec[A](2 + 1)` is accepted where `Vec[A]
 
 ### Reflection
 
-Proving by computation: a decision procedure written in Goproof is proved correct once, and a goal is then proved by running it on a description of the goal.
+Proving by computation: a decision procedure written in Mathkick is proved correct once, and a goal is then proved by running it on a description of the goal.
 
 A goal like `10 < 20 && 3 != 4` could be proved by lemmas, one comparison at a time. Reflection instead writes a function `check` and proves once and for all that `check(d) == true` implies the proposition that `d` describes. For a particular goal, the tactic builds the description `d`, and the proof is the theorem applied to `Eq.Refl(true)`: the kernel accepts it by computing `check(d)`. `decide` uses the `Decidable` instances as the checking function; `omega` describes its facts as the prelude's `Term`s and checks a *certificate* with `CheckSound`.
 
@@ -1772,7 +1772,7 @@ A goal like `10 < 20 && 3 != 4` could be proved by lemmas, one comparison at a t
 
 In a `switch` or `cases` on a variable, replacing the variable by each case's pattern in the types, so each case knows which value it has (§5.11).
 
-In Go, a `switch` on a value does not change what the cases know about types. In Goproof it does. In a proof of `P(n)`, `cases n` leaves the goals `P(0)` and `P(k + 1)`; in a function whose result type mentions `n`, each case of `switch n` must return the type with `n` replaced. Variables whose types depend on `n`, as a proof `h : n > 0`, are refined with it, and *indices* are solved: the `Cons` case of a `Vec[A](m)` learns `m == n + 1`.
+In Go, a `switch` on a value does not change what the cases know about types. In Mathkick it does. In a proof of `P(n)`, `cases n` leaves the goals `P(0)` and `P(k + 1)`; in a function whose result type mentions `n`, each case of `switch n` must return the type with `n` replaced. Variables whose types depend on `n`, as a proof `h : n > 0`, are refined with it, and *indices* are solved: the `Cons` case of a `Vec[A](m)` learns `m == n + 1`.
 
 ```go
 theorem PosPred(n Nat, h n > 0) n - 1 + 1 == n {
@@ -1855,7 +1855,7 @@ theorem UseSq(m Nat) sq(0) + m == m { simp }
 
 The property that only true statements can be proved; above all, that `False` has no proof.
 
-A proof assistant is sound if every theorem it accepts is true. In Goproof, soundness rests on the *kernel*: its type theory is consistent, as Lean's is, and it is implemented correctly. And on the *axioms*: the standard three are consistent together, while a user `axiom` may not be. Everything else, parser, elaborator, tactics, automation, cache, can make correct proofs fail, but cannot make false ones pass. The rules that keep the logic consistent show up as restrictions: no `Type : Type`, *positivity*, *termination*, *elimination from Prop*.
+A proof assistant is sound if every theorem it accepts is true. In Mathkick, soundness rests on the *kernel*: its type theory is consistent, as Lean's is, and it is implemented correctly. And on the *axioms*: the standard three are consistent together, while a user `axiom` may not be. Everything else, parser, elaborator, tactics, automation, cache, can make correct proofs fail, but cannot make false ones pass. The rules that keep the logic consistent show up as restrictions: no `Type : Type`, *positivity*, *termination*, *elimination from Prop*.
 
 **See also:** [Kernel](#kernel), [Trusted base](#trusted-base), [Axiom](#axiom).
 
@@ -1975,7 +1975,7 @@ Tactics such as `rewrite` and `simp` search the subterms of a goal for matches, 
 
 A command in a proof that transforms the *goals*: `intro`, `apply`, `induction`, `simp` (§7).
 
-A theorem's body is a tactic block: a script that builds the *proof term* step by step. Tactics read like the steps of a proof on paper: assume this, split into cases, apply that lemma, compute. Each works on the main *goal* and replaces it by simpler goals; when none is left, the proof is complete. Tactics are written in Go as part of the elaborator, and are not trusted: the kernel checks the term they build. Goproof's tactics:
+A theorem's body is a tactic block: a script that builds the *proof term* step by step. Tactics read like the steps of a proof on paper: assume this, split into cases, apply that lemma, compute. Each works on the main *goal* and replaces it by simpler goals; when none is left, the proof is complete. Tactics are written in Go as part of the elaborator, and are not trusted: the kernel checks the term they build. Mathkick's tactics:
 
 | Kind | Tactics |
 |:---|:---|
@@ -2000,7 +2000,7 @@ The target of a theorem's first goal is its *statement*. Tactics change it: `int
 
 Any expression of the language: values, types, propositions, and proofs are all terms.
 
-In Go, types and values are different syntactic worlds. In Goproof they are one: `3`, `Nat`, `Type`, `3 == 3`, and `Eq.Refl` are all terms, and each has a type that is itself a term. A function can take a type and return a proposition. The parser has one category, the expression, and the elaborator decides what each one denotes.
+In Go, types and values are different syntactic worlds. In Mathkick they are one: `3`, `Nat`, `Type`, `3 == 3`, and `Eq.Refl` are all terms, and each has a type that is itself a term. A function can take a type and return a proposition. The parser has one category, the expression, and the elaborator decides what each one denotes.
 
 **See also:** [Core language](#core-language), [Universe](#universe).
 
@@ -2008,14 +2008,14 @@ In Go, types and values are different syntactic worlds. In Goproof they are one:
 
 The requirement that every function end on every input; without it the logic would be inconsistent.
 
-If Goproof accepted `func f(n Nat) Nat { f(n) + 1 }`, the equation `f(n) == f(n) + 1` would hold, and from it `0 == 1`, and then anything. So every recursive declaration, function or theorem, must be shown to terminate, by *structural recursion* or *well-founded recursion*. The elaborator checks this, and then compiles the recursion into terms the kernel checks without any notion of recursion. A recursive theorem is a proof by induction, and must terminate for the same reason.
+If Mathkick accepted `func f(n Nat) Nat { f(n) + 1 }`, the equation `f(n) == f(n) + 1` would hold, and from it `0 == 1`, and then anything. So every recursive declaration, function or theorem, must be shown to terminate, by *structural recursion* or *well-founded recursion*. The elaborator checks this, and then compiles the recursion into terms the kernel checks without any notion of recursion. A recursive theorem is a proof by induction, and must terminate for the same reason.
 
 <!-- errors -->
 ```go
 func loop(n Nat) Nat { loop(n) } // ERROR "cannot prove termination"
 ```
 
-Termination is also why Goproof has no loops and no general recursion: a function is a total mathematical function, and can be used in statements.
+Termination is also why Mathkick has no loops and no general recursion: a function is a total mathematical function, and can be used in statements.
 
 **See also:** [Structural recursion](#structural-recursion), [Well-founded recursion](#well-founded-recursion), [Soundness](#soundness).
 
@@ -2055,7 +2055,7 @@ The *universe* of ordinary types: `Nat`, `List[Nat]`, `Nat -> Bool` have type `T
 
 An `interface` whose implementations, *instances*, are found automatically by *instance resolution*; its members may include laws that every instance must prove (§6.7.4).
 
-A Go interface says which methods a type has. A Goproof interface is a structure, parameterized by a type, whose fields are operations, constants, and *laws*: propositions about the operations. An instance is a value of that structure for a given type, declared explicitly, with proofs of the laws. Generic code takes an instance as an *instance-implicit argument*, and proves things once for every instance:
+A Go interface says which methods a type has. A Mathkick interface is a structure, parameterized by a type, whose fields are operations, constants, and *laws*: propositions about the operations. An instance is a value of that structure for a given type, declared explicitly, with proofs of the laws. Generic code takes an instance as an *instance-implicit argument*, and proves things once for every instance:
 
 ```go
 type Magma[M Type] interface {
@@ -2085,15 +2085,15 @@ theorem NatOp() op(2, 3) == 6 { rfl }
 
 Here `Monoid` embeds `Magma` and adds a constant and a law. `NatMul` makes `Nat` a monoid under multiplication, proving the law with `omega`. `OpOne2` holds for every monoid, using only the law. In `NatOp`, `op(2, 3)` needs an instance of `Magma[Nat]`, which resolution finds inside `NatMul`, through the embedding; `rfl` then computes `2 * 3`.
 
-Goproof's operators are type classes: `a + b` is `Add.add(a, b)` with an instance of `Add` for the operands' type, and `if` takes a `Decidable` instance. The standard algebraic hierarchy is in `std/algebra`.
+Mathkick's operators are type classes: `a + b` is `Add.add(a, b)` with an instance of `Add` for the operands' type, and `if` takes a `Decidable` instance. The standard algebraic hierarchy is in `std/algebra`.
 
 **See also:** [Instance](#instance), [Instance resolution](#instance-resolution), [Instance-implicit argument](#instance-implicit-argument), [Embedding](#embedding), [Decidable](#decidable).
 
 ### Type theory
 
-The logic of Goproof: everything has a type, propositions are types, and proofs are values.
+The logic of Mathkick: everything has a type, propositions are types, and proofs are values.
 
-A type theory is a formal system in which every term has a type, and the typing rules double as rules of logic. Goproof uses the *Calculus of Inductive Constructions*, in the variant of Lean 4: dependent function types, a hierarchy of *universes* with an impredicative `Prop`, *inductive types* with generated *eliminators*, *definitional* η and *proof irrelevance*, and *quotients*. It is a foundation for mathematics as expressive as set theory with a few axioms, and it can compute.
+A type theory is a formal system in which every term has a type, and the typing rules double as rules of logic. Mathkick uses the *Calculus of Inductive Constructions*, in the variant of Lean 4: dependent function types, a hierarchy of *universes* with an impredicative `Prop`, *inductive types* with generated *eliminators*, *definitional* η and *proof irrelevance*, and *quotients*. It is a foundation for mathematics as expressive as set theory with a few axioms, and it can compute.
 
 **See also:** [Curry–Howard correspondence](#curryhoward-correspondence), [Kernel](#kernel), [Universe](#universe).
 
@@ -2156,7 +2156,7 @@ func id[u Level, A Sort(u)](x A) A { x }
 
 At package level, a parameter shared by the declarations that follow, so that related theorems need not repeat it: `var [A Type]` (§6.4).
 
-A `var` declares a name and a type, not a storage location: Goproof has no mutable state. Each later declaration in the file that mentions the variable in its signature gets it as a leading parameter. It plays the role of Lean's `variable`, and the opposite role of an *auto-bound implicit*: names are declared once, explicitly.
+A `var` declares a name and a type, not a storage location: Mathkick has no mutable state. Each later declaration in the file that mentions the variable in its signature gets it as a leading parameter. It plays the role of Lean's `variable`, and the opposite role of an *auto-bound implicit*: names are declared once, explicitly.
 
 ```go
 import "std/list"

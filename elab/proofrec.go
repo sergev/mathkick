@@ -3,8 +3,8 @@ package elab
 import (
 	"slices"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Recursion on proofs (§6.9). An inductive predicate eliminates only into

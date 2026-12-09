@@ -8,7 +8,7 @@ import (
 func TestPositions(t *testing.T) {
 	// é is 2 bytes and 1 UTF-16 unit; 😀 is 4 bytes and 2 units.
 	text := "ab\r\né😀x\nlast\rcr\n"
-	d := newDocument("file:///a.gp", 1, text)
+	d := newDocument("file:///a.math", 1, text)
 	tests := []struct {
 		off  int
 		u16  Position
@@ -64,8 +64,8 @@ func TestURIs(t *testing.T) {
 		t.Skip("Unix paths")
 	}
 	for _, tt := range []struct{ uri, path string }{
-		{"file:///home/u/a.gp", "/home/u/a.gp"},
-		{"file:///home/u/my%20proofs/a.gp", "/home/u/my proofs/a.gp"},
+		{"file:///home/u/a.math", "/home/u/a.math"},
+		{"file:///home/u/my%20proofs/a.math", "/home/u/my proofs/a.math"},
 		{"untitled:Untitled-1", ""},
 		{"::", ""},
 	} {
@@ -73,7 +73,7 @@ func TestURIs(t *testing.T) {
 			t.Errorf("uriPath(%q) = %q, want %q", tt.uri, got, tt.path)
 		}
 	}
-	if got := pathURI("/home/u/my proofs/a.gp"); got != "file:///home/u/my%20proofs/a.gp" {
+	if got := pathURI("/home/u/my proofs/a.math"); got != "file:///home/u/my%20proofs/a.math" {
 		t.Errorf("pathURI = %q", got)
 	}
 }

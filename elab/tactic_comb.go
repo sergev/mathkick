@@ -3,7 +3,7 @@ package elab
 import (
 	"slices"
 
-	"goproof/syntax"
+	"mathkick/syntax"
 )
 
 // The combinators (§7.7).

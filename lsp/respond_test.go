@@ -20,10 +20,10 @@ func TestResponsiveness(t *testing.T) {
 		name  string
 		first bool // type into the first proof, not the last
 	}{
-		{"../std/order/order.gp", false},          // the size of std/prelude/nat_order.gp
-		{"../examples/exercises/lists.gp", false}, // a package of six files
-		{"../std/nat/dvd.gp", false},              // slow proofs
-		{"../std/nat/dvd.gp", true},               // and after them
+		{"../std/order/order.math", false},          // the size of std/prelude/nat_order.math
+		{"../examples/exercises/lists.math", false}, // a package of six files
+		{"../std/nat/dvd.math", false},              // slow proofs
+		{"../std/nat/dvd.math", true},               // and after them
 	}
 	for _, f := range files {
 		name := f.name
@@ -82,9 +82,9 @@ func margin() time.Duration {
 	return 1
 }
 
-// respondLog returns the log of the server, in $GOPROOF_LSP_LOG if set.
+// respondLog returns the log of the server, in $MATHKICK_LSP_LOG if set.
 func respondLog(t *testing.T) *os.File {
-	name := os.Getenv("GOPROOF_LSP_LOG")
+	name := os.Getenv("MATHKICK_LSP_LOG")
 	if name == "" {
 		return nil
 	}
@@ -103,7 +103,7 @@ func TestResponsivenessEarlyChange(t *testing.T) {
 	if testing.Short() {
 		t.Skip("slow")
 	}
-	path, _ := filepath.Abs("../std/nat/dvd.gp")
+	path, _ := filepath.Abs("../std/nat/dvd.math")
 	src, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)

@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // TestRewriteIff rewrites with an equivalence in a package that declares
@@ -36,7 +36,7 @@ theorem T(h P <-> Q, hp P) Q {
 #axioms R
 `
 	fset := syntax.NewFileSet()
-	f, errs := syntax.ParseFile(fset, "logic.gp", []byte(src))
+	f, errs := syntax.ParseFile(fset, "logic.math", []byte(src))
 	if len(errs) > 0 {
 		t.Fatal(errs[0].Msg)
 	}

@@ -1,8 +1,8 @@
-# Goproof Roadmap
+# Mathkick Roadmap
 
 ## 1. Where things stand
 
-Goproof is a proof assistant in the spirit of Lean 4, with Go syntax. The language is specified in [doc/Language_Specification.md](doc/Language_Specification.md), and the examples in `examples/` check as one package. Milestones M1–M18 are done:
+Mathkick is a proof assistant in the spirit of Lean 4, with Go syntax. The language is specified in [doc/Language_Specification.md](doc/Language_Specification.md), and the examples in `examples/` check as one package. Milestones M1–M18 are done:
 
 | Area | State |
 |---|---|
@@ -10,9 +10,9 @@ Goproof is a proof assistant in the spirit of Lean 4, with Go syntax. The langua
 | Frontend (`syntax/`, `format/`, `diag/`) | Scanner with semicolon insertion and look-alike checks, parser, AST in `doc/ast.asdl`, an idempotent formatter, and GCC-style diagnostics. |
 | Elaborator (`elab/`, ~22k lines) | Metavariables, unification, implicit and instance arguments, `switch` through case trees, structural, well-founded, and mutual recursion, nested inductive types, equation lemmas, structures with embedding, classes and instances, notation through classes, list literals, and `@derive`. |
 | Tactics | `intro`, `exact`, `apply`, `rfl`, `rewrite`, `unfold`, `show`, `revert`, `clear`, `rename`, `specialize`, `generalize`, `subst`, `injection`, `funext`, `cases`, `if`, `induction` (also `using` an eliminator), `calc`, `constructor`, `exists`, `left`, `right`, `exfalso`, `assumption`, `contradiction`, `trace`, the combinators `{}`, `try`, `for`, and `all`, and the automation `simp` (also under binders, with `simp *`, `simp?`, and a normal form of sums), `decide`, `omega` (complete, by the Omega test), `ring`, `linarith`, `auto` (with a depth, `@auto` hints, and a failure cache), and `saturate` (forward reasoning with `@forward` rules, which also proves the holes of `f(a, ...)`); locations `at h, \|-` and `at *`. Errors show the goals, where types differ, the origin of what cannot be inferred, and suggestions for misspelled names; `-v` shows what automation tried. |
-| Modules (`module/`, `cache/`, `cmd/goproof`) | `goproof.mod`, import cycles, a `.gpo` cache replayed through the kernel, `goproof check` with memory and time limits and `-stats`, `goproof fmt`, benchmarks, and CI on GitHub Actions. |
-| Export (`export/`, `cmd/gpverify`) | `goproof export` writes the kernel's records of packages and their imports as text; `gpverify`, with only the kernel and the reader, checks them again, lists axioms, prints statements, and compares them with a reference. CI verifies the exports of `std/...` and the examples. |
-| Editor (`lsp/`, `vscode/`) | `goproof lsp`, a language server: diagnostics as you type, the goals at the cursor, hover, go to definition, completion, and formatting, with incremental checking that answers in tens of milliseconds. A VS Code extension with a goal panel. |
+| Modules (`module/`, `cache/`, `cmd/mkick`) | `mathkick.mod`, import cycles, a `.matho` cache replayed through the kernel, `mkick prove` with memory and time limits and `-stats`, `mkick fmt`, benchmarks, and CI on GitHub Actions. |
+| Export (`export/`, `cmd/mverify`) | `mkick export` writes the kernel's records of packages and their imports as text; `mverify`, with only the kernel and the reader, checks them again, lists axioms, prints statements, and compares them with a reference. CI verifies the exports of `std/...` and the examples. |
+| Editor (`lsp/`, `vscode/`) | `mkick lsp`, a language server: diagnostics as you type, the goals at the cursor, hover, go to definition, completion, and formatting, with incremental checking that answers in tens of milliseconds. A VS Code extension with a goal panel. |
 | Library (`std/`, ~8.5k lines) | The prelude (logic, `Nat`, `Int`, classes, decidability, well-founded recursion, the commutative (semi)rings and ordered fields of `ring` and `linarith`, the library of automation), plus `logic`, `classical`, `eq`, `list`, `algebra`, `option`, `sum`, `subtype`, `fin`, `bool`, `prod`, `strings`, `order`, `nat`, `rat`, and `set`, with a guide in `std/README.md` and about 60 exercises in `examples/exercises/`. |
 
 A cold check of `std/...` or of `examples` takes about three seconds; in the editor, a check after an edit takes tens of milliseconds.
@@ -41,14 +41,14 @@ These have no fixed order, and are picked up when they serve a concrete need.
 **Trust and independent checking**
 - **A second kernel** for the export format of `doc/Export.md`, written independently of `kernel/`, possibly in another language, and checked in CI against `std/...`.
 - **Differential fuzzing** of the kernel against the second kernel.
-- **A report of a proof's trusted base:** besides the axioms that `gpverify -axioms` lists, the size of its terms.
+- **A report of a proof's trusted base:** besides the axioms that `mverify -axioms` lists, the size of its terms.
 
 **Performance and scale**
 - **Parallel checking**, of independent packages and of independent declarations within a package. The order of `order.go` already gives the dependency graph.
 - **Kernel sharing:** hash-consing of terms, and a defeq cache that persists across declarations. The caches already hold every term that `whnf` passes through, in two generations, so that the values `BRecOn` shares are reduced once; and well-founded recursion unfolds the lazy accessibility proofs of `WfGen`.
-- **Smaller proof terms:** sharing of common subterms in `.gpo` files, and abstraction of repeated subproofs.
+- **Smaller proof terms:** sharing of common subterms in `.matho` files, and abstraction of repeated subproofs.
 - **A per-declaration cache**, so that editing one theorem re-checks only it and its dependents.
-- **Profiling output:** time per declaration and per tactic, with `goproof check -profile`.
+- **Profiling output:** time per declaration and per tactic, with `mkick prove -profile`.
 
 **Automation**
 - **Library search.** `exact?` and `apply?` over an index of the environment, a discrimination tree keyed by conclusions.
@@ -77,17 +77,17 @@ These have no fixed order, and are picked up when they serve a concrete need.
 - A contribution guide and a review checklist, toward a Mathlib-style library.
 
 **Tooling**
-- **`goproof doc`**, which writes HTML or Markdown documentation of a package's declarations, with their doc comments.
-- **`goproof vet`**, a linter. It reports unused hypotheses and imports, `@simp` lemmas that loop or never fire, and names that break the conventions.
-- **A REPL** (`goproof repl`) for `#eval`, `#check`, and tactics.
+- **`mkick doc`**, which writes HTML or Markdown documentation of a package's declarations, with their doc comments.
+- **`mkick vet`**, a linter. It reports unused hypotheses and imports, `@simp` lemmas that loop or never fire, and names that break the conventions.
+- **A REPL** (`mkick repl`) for `#eval`, `#check`, and tactics.
 - **A web playground.** A WebAssembly build (`GOOS=js`) of the checker, with an editor and the goal view.
-- **Versioned dependencies.** `goproof.mod` requires other modules by version, fetched as Go modules are.
+- **Versioned dependencies.** `mathkick.mod` requires other modules by version, fetched as Go modules are.
 - **A migration tool** that renames lemmas across a module after library changes.
 
 ## 5. Risks
 
 - **Kernel correctness.** Every addition to `kernel/` is the riskiest change in the project. Keep it rare, small, fuzzed, and paired with must-reject tests. The second checker is the long-term answer.
-- **Resource exhaustion.** Kernel reduction is unbounded by nature. `goproof check` stops at its memory limit (M13), and at a time limit per declaration with `-timeout` (M16), but tests and fuzzers bypass them, so they still run under `timeout` and `ulimit`.
+- **Resource exhaustion.** Kernel reduction is unbounded by nature. `mkick prove` stops at its memory limit (M13), and at a time limit per declaration with `-timeout` (M16), but tests and fuzzers bypass them, so they still run under `timeout` and `ulimit`.
 - **The prelude's growth.** Tactics need their library in the prelude, so the prelude grows with automation (`omega`, then `ring`). Keep it to what tactics need, and put everything else in `std/<name>`.
 - **Responsiveness of the editor** depends on incremental checking, which reuses the declarations before the first change in the elaborator's order. An edit early in a large package checks the rest again; the goals at the cursor come first, but the diagnostics wait. If that becomes too slow, the per-declaration cache of the long-term list is the answer.
 - **The library's size versus a single maintainer.** Breadth comes only from conventions and automation that make each lemma cheap. M15 and M17 made routine lemmas cheap; keep it so before a large library push.
@@ -96,8 +96,8 @@ These have no fixed order, and are picked up when they serve a concrete need.
 
 - **Unit and golden tests.**
   - Every package has `go test` unit tests.
-  - The parser, formatter, and elaborator have golden tests (`testdata/*.gp`, with `.out` files).
+  - The parser, formatter, and elaborator have golden tests (`testdata/*.math`, with `.out` files).
   - Kernel tests include cases it must reject.
-- **End to end.** `goproof check std/...` passes with no `sorry` and only the allowed axioms. `examples/` checks as one package and is formatted. The files in `examples/testdata/errors/` fail with their `// ERROR` messages.
+- **End to end.** `mkick prove std/...` passes with no `sorry` and only the allowed axioms. `examples/` checks as one package and is formatted. The files in `examples/testdata/errors/` fail with their `// ERROR` messages.
 - **Fuzzing.** The fuzz targets are `FuzzKernel`, `FuzzParse`, `FuzzFormat`, `FuzzCheck`, `FuzzReadd`, and `FuzzLSP`, always run with CPU and memory limits.
 - **Every milestone adds its own tests:** errorcheck files for new diagnostics, and examples for new features.

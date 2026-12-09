@@ -3,8 +3,8 @@ package elab
 import (
 	"testing"
 
-	k "goproof/kernel"
-	"goproof/syntax"
+	k "mathkick/kernel"
+	"mathkick/syntax"
 )
 
 func TestPrint(t *testing.T) {
@@ -91,7 +91,7 @@ func TestPrint(t *testing.T) {
 		if got != tt.want {
 			t.Errorf("got %s, want %s", got, tt.want)
 		}
-		if _, errs := syntax.ParseExpr(fset, "x.gp", []byte(got)); len(errs) > 0 {
+		if _, errs := syntax.ParseExpr(fset, "x.math", []byte(got)); len(errs) > 0 {
 			t.Errorf("%s does not parse: %s", got, errs[0].Msg)
 		}
 	}

@@ -4,11 +4,11 @@ import (
 	"os"
 	"testing"
 
-	"goproof/diag"
-	"goproof/elab"
-	"goproof/kernel"
-	"goproof/module"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/elab"
+	"mathkick/kernel"
+	"mathkick/module"
+	"mathkick/syntax"
 )
 
 // checkStd checks the standard package dir into env, after the prelude,

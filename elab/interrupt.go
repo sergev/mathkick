@@ -4,8 +4,8 @@ import (
 	"errors"
 	"time"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // interrupted stops the check of a package: Config.Interrupt failed, as

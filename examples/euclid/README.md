@@ -2,7 +2,7 @@
 
 These packages port propositions of Euclid's *Elements* from the Lean proofs of Elements-of-Euclid, which state them in System E (Avigad, Dean, and Mumma, "A formal system for Euclid's Elements", *Review of Symbolic Logic*, 2009), through its library `SystemE`, ported from [LeanEuclid](https://github.com/loganrjmurphy/LeanEuclid) (MIT).
 
-The directory is a module (`goproof.mod`, `module euclid`):
+The directory is a module (`mathkick.mod`, `module euclid`):
 
 | Package | Contents |
 |:---|:---|
@@ -10,10 +10,10 @@ The directory is a module (`goproof.mod`, `module euclid`):
 | [book1](book1) | Book I: Proposition 1 and 1′ |
 
 ```
-goproof check examples/euclid/...
+mkick prove examples/euclid/...
 ```
 
-`TestEuclid` in `cmd/goproof` checks both packages, with no errors and no `sorry`. `#axioms` lists the rules of System E each proposition uses.
+`TestEuclid` in `cmd/mkick` checks both packages, with no errors and no `sorry`. `#axioms` lists the rules of System E each proposition uses.
 
 ## From Lean
 
@@ -35,7 +35,7 @@ theorem Proposition1(
 }
 ```
 
-| Lean | Goproof |
+| Lean | Mathkick |
 |:---|:---|
 | `axiom Point : Type` | `axiom Point() Type` |
 | `opaque Point.onLine : Point → Line → Prop` | `axiom (p Point) OnLine(L Line) Prop` |
@@ -43,7 +43,7 @@ theorem Proposition1(
 | `ℝ`, the lengths | `Real`, an axiomatized `LinearOrderedField`, so that `linarith` works |
 | `\|(a─b)\|` | `Len(a, b)` |
 | `∀ (a b : Point) (AB : Line), h → …` | parameters `(a, b Point, AB Line, h …)` |
-| `∃ c : Point, p ∧ q ∧ ¬r` | `∃(c Point) p ∧ q ∧ ¬r`, which `goproof fmt` writes `exists(c Point) p && q && !r` |
+| `∃ c : Point, p ∧ q ∧ ¬r` | `∃(c Point) p ∧ q ∧ ¬r`, which `mkick fmt` writes `exists(c Point) p && q && !r` |
 | an axiom's hypotheses joined by `∧` | separate parameters |
 | `euclid_intros` | nothing: `saturate` takes the hypotheses apart |
 | `euclid_apply circle_from_points a b as BCD` | `BCD, ... := CircleFromPoints(a, b, ...)`: the hypotheses are proved, and the facts named `h1`, `h2`, … |

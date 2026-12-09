@@ -3,9 +3,9 @@ package elab
 import (
 	"testing"
 
-	"goproof/diag"
-	k "goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	k "mathkick/kernel"
+	"mathkick/syntax"
 )
 
 func metaElab(t *testing.T) *elab {

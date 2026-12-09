@@ -3,8 +3,8 @@ package elab
 import (
 	"slices"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // ifExpr elaborates if c { t } else { e } as Ite(c, inst, t, e), and

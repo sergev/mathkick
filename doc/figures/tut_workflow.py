@@ -8,7 +8,7 @@ from svg import Figure, LARGE, BLUE, GREEN, GRAY, GREY, RED, ORANGE
 
 def main():
     f = Figure(940, 305, LARGE)
-    f.box(20, 50, 150, 70, GRAY, "you write\nfirst.gp", 10.5)
+    f.box(20, 50, 150, 70, GRAY, "you write\nfirst.math", 10.5)
     f.box(230, 50, 210, 70, BLUE, "elaborator\nnames, types, tactics", 10.5)
     f.box(500, 50, 170, 70, GREEN, "kernel\nchecks it all", 10.5, weight="bold")
     f.box(740, 20, 180, 50, GREEN, "checked", 10.5)

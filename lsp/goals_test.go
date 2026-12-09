@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/limit"
-	"goproof/syntax"
+	"mathkick/limit"
+	"mathkick/syntax"
 )
 
 // goalsAt asks for the goals at the position of the first occurrence of
@@ -28,7 +28,7 @@ func (c *client) goalsAt(uri, text, marker string, delta int) *goalsResult {
 func (c *client) goalsAtOffset(uri, text string, off int) *goalsResult {
 	c.t.Helper()
 	pos := textDocument(text).Position(off, encUTF16)
-	m := c.request("goproof/goals", map[string]any{"textDocument": map[string]any{"uri": uri}, "position": pos})
+	m := c.request("mathkick/goals", map[string]any{"textDocument": map[string]any{"uri": uri}, "position": pos})
 	if m.Error != nil {
 		c.t.Fatalf("goals: %v", m.Error)
 	}
@@ -65,10 +65,10 @@ theorem D(p Prop, hp p) p {
 	}
 }
 `
-	root := writeModule(t, map[string]string{"goproof.mod": "module example.com/t\n"})
+	root := writeModule(t, map[string]string{"mathkick.mod": "module example.com/t\n"})
 	c := newClient(t, Options{})
 	c.initialize()
-	uri := c.open(filepath.Join(root, "p", "p.gp"), text)
+	uri := c.open(filepath.Join(root, "p", "p.math"), text)
 	c.diagnostics(uri) // the first check, which may take longer than goals wait
 	last := func(gs []string) string {
 		if len(gs) == 0 {
@@ -156,7 +156,7 @@ func TestMapOffset(t *testing.T) {
 func TestGoalsEverywhere(t *testing.T) {
 	for _, dir := range []string{"../examples", "../examples/exercises"} {
 		t.Run(filepath.Base(dir), func(t *testing.T) {
-			names, _ := filepath.Glob(filepath.Join(dir, "*.gp"))
+			names, _ := filepath.Glob(filepath.Join(dir, "*.math"))
 			s := NewServer(strings.NewReader(""), io.Discard, Options{})
 			w := makeWorkspace(s)
 			path, _ := filepath.Abs(names[0])

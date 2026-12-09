@@ -1,6 +1,6 @@
-# Goproof Tactics
+# Mathkick Tactics
 
-This document describes how the tactics of Goproof work: the proof state, how each tactic builds its part of the proof term, and the algorithms of the automation, `simp`, `decide`, `omega`, `ring`, `linarith`, `auto`, and `saturate`. The user's view of the tactics is in [Language_Specification.md](Language_Specification.md) §7 ("spec"). The tactics are part of the elaborator, described in [Elaborator.md](Elaborator.md), and the kernel, which checks their proofs, in [Kernel.md](Kernel.md).
+This document describes how the tactics of Mathkick work: the proof state, how each tactic builds its part of the proof term, and the algorithms of the automation, `simp`, `decide`, `omega`, `ring`, `linarith`, `auto`, and `saturate`. The user's view of the tactics is in [Language_Specification.md](Language_Specification.md) §7 ("spec"). The tactics are part of the elaborator, described in [Elaborator.md](Elaborator.md), and the kernel, which checks their proofs, in [Kernel.md](Kernel.md).
 
 ## 1. Principles
 
@@ -12,7 +12,7 @@ Three rules follow:
 - **No axioms for automation.** `simp`, `decide`, `omega`, `ring`, and `linarith` build proofs from the prelude's lemmas and from computation, so a theorem proved by them depends on no axiom (§7). The one exception is `simp` in the body of a function literal, which needs `Funext`, and so `Quot.Sound`.
 - **The library is in the prelude.** The lemmas that tactics put into proofs, as `OfDecideEqTrue`, the congruence lemmas of `simp`, and the reflected arithmetic of `omega`, are in `std/prelude`, which every package sees.
 
-The tactics are about 6,500 lines of Go, in `elab/tactic*.go`, `omega_search.go`, and `simp_linear.go`, and about 2,200 lines of Goproof in the prelude (`simp.gp`, `omega.gp`, `decidable.gp`, `algebra.gp`, `ring.gp`, `linarith.gp`).
+The tactics are about 6,500 lines of Go, in `elab/tactic*.go`, `omega_search.go`, and `simp_linear.go`, and about 2,200 lines of Mathkick in the prelude (`simp.math`, `omega.math`, `decidable.math`, `algebra.math`, `ring.math`, `linarith.math`).
 
 | File | Contents |
 |:---|:---|
@@ -173,7 +173,7 @@ If it reduces to `false`, `P` is false. If it does not reduce, the message says 
 
 ### 7.2 simp
 
-`simp` (`tactic_simp.go`) rewrites the target to a simpler form, to a fixed point, and proves the result equivalent. It needs no axiom: terms are rewritten with `==` proofs, combined by `CongrArg`, and propositions with `<->` proofs, combined by the prelude's congruence lemmas, as `AndCongr` and `ImpCongr` (`simp.gp`).
+`simp` (`tactic_simp.go`) rewrites the target to a simpler form, to a fixed point, and proves the result equivalent. It needs no axiom: terms are rewritten with `==` proofs, combined by `CongrArg`, and propositions with `<->` proofs, combined by the prelude's congruence lemmas, as `AndCongr` and `ImpCongr` (`simp.math`).
 
 ![How simp rewrites a proposition.](figures/simp.svg)
 
@@ -249,7 +249,7 @@ CheckSound(fuel, steps, facts, xs, Eq.Refl(true), holds)
 - `holds` proves that each fact holds, from the hypotheses, through `LinearFact`, since `t.Denote(xs)` is the user's expression definitionally;
 - `Eq.Refl(true)` proves `Check(fuel, facts, steps) == true`, which the kernel computes: it replays each step on the facts, and checks that each case ends with a fact with no atoms and a negative constant. `fuel`, one more than the number of steps, bounds the recursion, which follows the splits.
 
-`CheckSound` (`omega.gp`) proves, once and for all, that a certificate accepted by `Check` refutes any facts that hold. So the size of the proof does not grow with the reasoning, and the kernel checks the certificate by evaluation.
+`CheckSound` (`omega.math`) proves, once and for all, that a certificate accepted by `Check` refutes any facts that hold. So the size of the proof does not grow with the reasoning, and the kernel checks the certificate by evaluation.
 
 **Other uses.** `omegaProve` runs the same core without a proof state. The default proof of `decreasing` obligations uses it, with `x % y < y` added for remainders by a variable that `omega` proves positive.
 
@@ -279,9 +279,9 @@ Then:
 
 `ring` (`tactic_ring.go`) proves `a == b` in a commutative semiring or ring by reflection, as `omega` does:
 
-- **Classes** (`algebra.gp`). The prelude's `CommSemiring[R]`, for `R` in `Type`, embeds `Add`, `Mul`, `OfNat`, and `Pow`, with the laws of a commutative semiring as members; numerals are sums of ones (`OfNatSucc`), and powers products (`PowZero`, `PowSucc`). `CommRing[R]` adds `Neg`, `Sub`, `AddNeg`, and `SubEq`. `Nat` and `Int` have instances in the prelude, so that `ring` works on what users write; `std/algebra` derives its `Semiring` and `Ring` from them.
+- **Classes** (`algebra.math`). The prelude's `CommSemiring[R]`, for `R` in `Type`, embeds `Add`, `Mul`, `OfNat`, and `Pow`, with the laws of a commutative semiring as members; numerals are sums of ones (`OfNatSucc`), and powers products (`PowZero`, `PowSucc`). `CommRing[R]` adds `Neg`, `Sub`, `AddNeg`, and `SubEq`. `Nat` and `Int` have instances in the prelude, so that `ring` works on what users write; `std/algebra` derives its `Semiring` and `Ring` from them.
 - **Reification.** Both sides become `RingExpr`s over atoms: `+`, `*`, numerals, `^` by a `Nat` literal, and in a ring `-` and negation; on `Nat`, the kernel's functions and `Succ`. Other subterms are atoms, in a list `xs`; on `Nat`, a subtraction is an atom. `DenoteS(e, xs)` (semiring) and `DenoteR(e, xs)` (ring) are the user's terms definitionally.
-- **Normal form** (`ring.gp`). `Norm` gives a polynomial: a list of monomials `Mono{c, vs}`, a natural coefficient and the sorted indices of its atoms, sorted by `VarsLt`, with no zero coefficients. `AddPoly` merges sorted polynomials in one pass (`Merge`, structural recursion on the first with the merge of its tail as a function), `MulPoly` sums the products by each monomial, and `PowPoly` multiplies. Comparisons are Boolean functions of the kernel (`Nat.Beq`, `Nat.Ble`), which it computes on literals. `NormD` proves `PolyD(Norm(e), xs) == DenoteS(e, xs)` from the laws, and `RingCheckSound` turns `RingCheck(a, b) == true`, `PolyBeq` of the normal forms, into `DenoteS(a, xs) == DenoteS(b, xs)`.
+- **Normal form** (`ring.math`). `Norm` gives a polynomial: a list of monomials `Mono{c, vs}`, a natural coefficient and the sorted indices of its atoms, sorted by `VarsLt`, with no zero coefficients. `AddPoly` merges sorted polynomials in one pass (`Merge`, structural recursion on the first with the merge of its tail as a function), `MulPoly` sums the products by each monomial, and `PowPoly` multiplies. Comparisons are Boolean functions of the kernel (`Nat.Beq`, `Nat.Ble`), which it computes on literals. `NormD` proves `PolyD(Norm(e), xs) == DenoteS(e, xs)` from the laws, and `RingCheckSound` turns `RingCheck(a, b) == true`, `PolyBeq` of the normal forms, into `DenoteS(a, xs) == DenoteS(b, xs)`.
 - **Rings.** An expression is a pair `PolyPair{p, n}`, read as `p - n` (`NormPair`): negation swaps them, and `(p1 - n1)(p2 - n2)` is `(p1p2 + n1n2) - (p1n2 + n1p2)`. `RingCheckR(a, b)` compares `p(a) + n(b)` with `p(b) + n(a)`, which is complete, since polynomials with natural coefficients are equal exactly when they are as integer ones, and `RingCheckRSound` concludes by `SubOfAddEq`. So the normalizer needs no integer coefficients.
 - **In Go**, the sides are first compared as polynomials with integer coefficients; if they differ, the failure shows both, as sums of monomials over the user's atoms. Otherwise the proof is `RingCheckSound[R, inst](a, b, xs, Eq.Refl(true))`, or `RingCheckRSound`, and the kernel computes the normal forms again.
 - **Cost.** The kernel's computation dominates: an identity with 56 monomials, `(a + b + c + d + e + f)^3` expanded, takes about a second.
@@ -290,7 +290,7 @@ Then:
 
 `linarith` (`tactic_linarith.go`) refutes linear facts over an ordered field: a type with an instance of the prelude's `LinearOrderedField`, found from the target or the first hypothesis that compares.
 
-- **Facts.** Each fact is `0 <= e` or `0 < e`, with its proof by a lemma of `linarith.gp`: `a <= b` gives `0 <= b - a` (`SubNonneg`), `a < b` gives `0 < b - a` (`SubPos`), `a == b` both `0 <= b - a` and `0 <= a - b`, and `!(a < b)` and `!(a <= b)` the comparisons `LeOfNotLt` and `LtOfNotLe` give. `e` is read as a linear form with integer coefficients over atoms, with `omega`'s `olin`: `+`, `-`, negation, products by numerals. A quotient `e / k` by a positive numeral is an atom `y`, with the facts of `k * y == e` (`NumMulDiv`). Atoms with the same head that are equal by definition are one.
+- **Facts.** Each fact is `0 <= e` or `0 < e`, with its proof by a lemma of `linarith.math`: `a <= b` gives `0 <= b - a` (`SubNonneg`), `a < b` gives `0 < b - a` (`SubPos`), `a == b` both `0 <= b - a` and `0 <= a - b`, and `!(a < b)` and `!(a <= b)` the comparisons `LeOfNotLt` and `LtOfNotLe` give. `e` is read as a linear form with integer coefficients over atoms, with `omega`'s `olin`: `+`, `-`, negation, products by numerals. A quotient `e / k` by a positive numeral is an atom `y`, with the facts of `k * y == e` (`NumMulDiv`). Atoms with the same head that are equal by definition are one.
 - **Target.** `a < b` is `LtByContra(a, b, λ(h: b <= a). …)`, `a <= b` `LeByContra`, `a == b` `EqByContra` with two refutations, and `False` a refutation. `LeOrLt(a, b)`, `a <= b || b < a`, a law of the class, makes this constructive.
 - **Search.** Fourier–Motzkin elimination without tightening, as `omega`'s, choosing the atom with the fewest new facts; each fact keeps its multipliers of the original ones, non-negative, and whether it is strict. It ends at a fact with no atoms whose constant `c` is negative, or zero if it is strict; it fails after 2,000 facts, or when no atom is left.
 - **Proof.** With multipliers `m_i`, the sum `S = m_1*e_1 + (m_2*e_2 + …)` is non-negative, or positive, by `NumMulNonneg`, `NumMulPos`, `AddNonneg`, `AddPosNonneg`, and `AddNonnegPos`; `ring` proves `S == c`; and `NotNonnegNeg`, `NotPosNeg`, or `LtIrrefl` refutes `0 <= c` or `0 < c`. So no reflection of the field's arithmetic is needed beyond `ring`'s.
@@ -317,9 +317,9 @@ Then:
 
 ## 9. Testing
 
-- **Golden tests** in `elab/testdata`: a file per tactic or group of tactics, such as `simp.gp`, `omega.gp`, `auto.gp`, and files of expected errors, as `simp_errors.gp` and `omega_errors.gp`, with `// ERROR` comments.
-- **`omegacheck.gp`** tests the prelude's reflection library directly, with hand-written certificates passed to `CheckSound`.
-- **Examples.** `examples/tactics.gp` uses every tactic and combinator, and `examples/testdata/errors/tactics.gp` and `automation.gp` their errors. `trace` is tested by `elab/testdata/trace.gp`, with `// NOTE` comments, and `-v` by `cmd/goproof`'s `TestCheck`.
-- **Goals in errors.** `TestTacticErrorGoals` checks that every error inside a tactic block of `elab/testdata/*_errors.gp` shows its goals.
+- **Golden tests** in `elab/testdata`: a file per tactic or group of tactics, such as `simp.math`, `omega.math`, `auto.math`, and files of expected errors, as `simp_errors.math` and `omega_errors.math`, with `// ERROR` comments.
+- **`omegacheck.math`** tests the prelude's reflection library directly, with hand-written certificates passed to `CheckSound`.
+- **Examples.** `examples/tactics.math` uses every tactic and combinator, and `examples/testdata/errors/tactics.math` and `automation.math` their errors. `trace` is tested by `elab/testdata/trace.math`, with `// NOTE` comments, and `-v` by `cmd/mkick`'s `TestCheck`.
+- **Goals in errors.** `TestTacticErrorGoals` checks that every error inside a tactic block of `elab/testdata/*_errors.math` shows its goals.
 - **Specification.** The tactic examples in the specification are checked by `TestSpecification`.
 - **The library.** `std/...` and the prelude's own proofs exercise the tactics on real proofs, and the kernel checks every term they build.

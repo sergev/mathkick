@@ -1,5 +1,5 @@
 SourceFile @1:1-43:1
-  Filename: "testdata/exprs.gp"
+  Filename: "testdata/exprs.math"
   Package: 1:1
   Name: exprs @1:9
   Decls:

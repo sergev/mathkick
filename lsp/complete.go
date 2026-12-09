@@ -7,9 +7,9 @@ import (
 	"unicode"
 	"unicode/utf8"
 
-	"goproof/elab"
-	"goproof/format"
-	"goproof/syntax"
+	"mathkick/elab"
+	"mathkick/format"
+	"mathkick/syntax"
 )
 
 // formatting answers textDocument/formatting: one edit that replaces the
@@ -225,7 +225,7 @@ func importNames(text string) []string {
 // importPaths returns the names and paths of the packages that a file
 // imports, but not those imported with a dot.
 func importPaths(text string) [][2]string {
-	f, _ := syntax.ParseFile(syntax.NewFileSet(), "f.gp", []byte(text))
+	f, _ := syntax.ParseFile(syntax.NewFileSet(), "f.math", []byte(text))
 	if f == nil {
 		return nil
 	}

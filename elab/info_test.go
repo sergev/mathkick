@@ -7,14 +7,14 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/diag"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/syntax"
 )
 
-// TestInfo checks the goals recorded at each tactic of testdata/tactics.gp
+// TestInfo checks the goals recorded at each tactic of testdata/tactics.math
 // against the golden file testdata/tactics.info.
 func TestInfo(t *testing.T) {
-	const path = "testdata/tactics.gp"
+	const path = "testdata/tactics.math"
 	src, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)

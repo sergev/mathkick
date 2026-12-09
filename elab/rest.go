@@ -1,8 +1,8 @@
 package elab
 
 import (
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // The arguments that "..." leaves (§5.4): holes, of which the proofs are

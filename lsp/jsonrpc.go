@@ -1,4 +1,4 @@
-// Package lsp is the language server of Goproof (doc/Editor.md): the
+// Package lsp is the language server of Mathkick (doc/Editor.md): the
 // Language Server Protocol over a stream, the documents an editor has
 // open, and the requests about them.
 package lsp

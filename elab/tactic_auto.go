@@ -5,8 +5,8 @@ import (
 	"math/big"
 	"strings"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // auto (§7.8) is a depth-first search with backtracking: each step is a

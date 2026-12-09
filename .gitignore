@@ -1,5 +1,5 @@
-/goproof
-/gpverify
+/mkick
+/mverify
 /.verify
 *.pdf
 /bench.txt

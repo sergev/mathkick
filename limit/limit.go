@@ -1,5 +1,5 @@
 // Package limit stops checks that exceed their resources: the memory
-// limit of goproof check and goproof lsp, the time limit of a declaration,
+// limit of mkick prove and mkick lsp, the time limit of a declaration,
 // and cancellation by the language server. Its Guard's Check is the
 // interrupt given to the kernel and the elaborator.
 package limit

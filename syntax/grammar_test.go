@@ -12,7 +12,7 @@ import (
 // TestVSCodeGrammar checks the TextMate grammar of the VS Code extension:
 // it is valid JSON, and its keywords and tactics are those of the parser.
 func TestVSCodeGrammar(t *testing.T) {
-	src, err := os.ReadFile("../vscode/syntaxes/goproof.tmLanguage.json")
+	src, err := os.ReadFile("../vscode/syntaxes/mathkick.tmLanguage.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -25,7 +25,7 @@ func TestVSCodeGrammar(t *testing.T) {
 	if err := json.Unmarshal(src, &g); err != nil {
 		t.Fatalf("invalid JSON: %v", err)
 	}
-	if g.ScopeName != "source.goproof" {
+	if g.ScopeName != "source.mathkick" {
 		t.Errorf("scope %q", g.ScopeName)
 	}
 	// simp? is matched by a suffix after simp.

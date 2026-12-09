@@ -1,10 +1,10 @@
-# The Goproof Kernel
+# The Mathkick Kernel
 
-This document describes the kernel of Goproof: the package `kernel/`. It says what the kernel is for, how it checks declarations, what goes in and comes out, how the rest of the checker uses it, and how the cache stores checked packages. The language itself is defined in [Language_Specification.md](Language_Specification.md), cited here as "spec".
+This document describes the kernel of Mathkick: the package `kernel/`. It says what the kernel is for, how it checks declarations, what goes in and comes out, how the rest of the checker uses it, and how the cache stores checked packages. The language itself is defined in [Language_Specification.md](Language_Specification.md), cited here as "spec".
 
 ## 1. Purpose
 
-The kernel is the only trusted part of Goproof. It type-checks terms of a small core language, and adds a declaration to the environment only after checking it. Everything else, the parser, the elaborator, instance resolution, recursion compilation, tactics, and the cache, produces core terms that the kernel checks again.
+The kernel is the only trusted part of Mathkick. It type-checks terms of a small core language, and adds a declaration to the environment only after checking it. Everything else, the parser, the elaborator, instance resolution, recursion compilation, tactics, and the cache, produces core terms that the kernel checks again.
 
 So a bug outside the kernel can make a correct proof fail, but it cannot make a false statement provable. The trusted base of a proof is the kernel, the axioms the proof uses, and the statements of the theorems relied on, as a person reads them (spec §8.8).
 
@@ -165,7 +165,7 @@ Reduction is unbounded, and its caches bound memory only for their own entries: 
 func (env *Env) SetInterrupt(f func() error)
 ```
 
-The checker counts the iterations of `whnfCore` and `whnf`, the comparisons of `isDefEq` that miss its cache, and the terms that `reduceFull` visits, which grow its result even when `whnf` hits its cache. Every 4096 of them, it calls `f`, if set; when `f` returns an error, the checker panics with an `*Error` carrying its message, and the `Add` method or query fails as for any other error. Each `Add` call, each replay, and each `TypeChecker` query uses the function in effect at the time. `goproof check` sets one that compares the heap with its memory limit (spec §6.1); the elaborator calls the same function in its own long loops.
+The checker counts the iterations of `whnfCore` and `whnf`, the comparisons of `isDefEq` that miss its cache, and the terms that `reduceFull` visits, which grow its result even when `whnf` hits its cache. Every 4096 of them, it calls `f`, if set; when `f` returns an error, the checker panics with an `*Error` carrying its message, and the `Add` method or query fails as for any other error. Each `Add` call, each replay, and each `TypeChecker` query uses the function in effect at the time. `mkick prove` sets one that compares the heap with its memory limit (spec §6.1); the elaborator calls the same function in its own long loops.
 
 **Why it does not weaken trust.** An interruption can only make a check fail, never succeed: the kernel accepts a declaration only when its check runs to the end. The function is not part of any declaration or record, so what is accepted does not depend on it, only whether a check finishes.
 
@@ -239,7 +239,7 @@ func (tc *TypeChecker) ReduceBounded(e *Expr, maxSteps uint64) (*Expr, bool, err
 
 The elaborator's metavariables are free variables that it owns. The kernel sees them as ordinary free variables, so the elaborator unifies them itself, and asks the kernel only about terms without unassigned metavariables. A free variable keeps the type it was created with, so before asking, the elaborator replaces variables whose types have assignments by copies with instantiated types (`refresh` in `elab/meta.go`).
 
-**Start-up.** `LoadPrelude` creates the environment, calls `InitNat`, elaborates `std/prelude`, then calls `InitString` and `AddQuot`, and elaborates the prelude's `funext.gp`, which needs `Quot.Sound`. Every package is then checked in the same environment, after the packages it imports.
+**Start-up.** `LoadPrelude` creates the environment, calls `InitNat`, elaborates `std/prelude`, then calls `InitString` and `AddQuot`, and elaborates the prelude's `funext.math`, which needs `Quot.Sound`. Every package is then checked in the same environment, after the packages it imports.
 
 ### 7.1 An example
 
@@ -253,12 +253,12 @@ func double(n Nat) Nat { n + n }
 theorem DoubleTwo() double(2) == 4 { rfl }
 ```
 
-The first `goproof check` finds no cache entry and elaborates the package:
+The first `mkick prove` finds no cache entry and elaborates the package:
 
 1. `double` becomes the closed term `λ(n : Nat). Nat.Add n n`; on `Nat`, `+` is the kernel's `Nat.Add` (spec §5.7). The elaborator calls `AddDefinition`, and the kernel checks the header and the value, adds the definition with height 2 (it uses `Nat.Add`, of height 1), and records it.
 2. The tactic `rfl` must show `double(2)` and `4` definitionally equal. The terms have no metavariables, so the elaborator asks its `TypeChecker`: `IsDefEq`. Lazy δ unfolds `double`, β-reduces to `Nat.Add 2 2`, and `reduceNat` computes `4`.
 3. The proof term is `Eq.Refl[Nat](double(2))`. The elaborator calls `AddTheorem`, and the kernel checks it again from scratch, with its own `isDefEq`: it does not trust the answer of step 2.
-4. The package has no diagnostics, so `goproof check` takes its two records and stores them, with the view, in the cache.
+4. The package has no diagnostics, so `mkick prove` takes its two records and stores them, with the view, in the cache.
 
 The second run finds the entry, replays both records through the kernel, which checks them again, and restores the view. Nothing is elaborated.
 
@@ -285,13 +285,13 @@ type Record struct {
 - **`Truncate(n)`** removes the declarations of the records from `n` on. Nothing earlier refers to them, so the environment is as it was before them. It undoes a replay that failed part of the way, and tests use it to reuse a loaded prelude. It panics below a built-in record, which cannot be undone; callers truncate only after the prelude. It keeps the records it removed, with their declarations, until the next command, before those that an earlier `Truncate` kept, if any: the environment's records followed by those kept are always a sequence that the kernel checked in that order.
 - **`Readd(r)`** puts back the first record that the last `Truncate` kept, without checking it, if it equals `r`, compared with `Equal` in every field. It is sound because nothing else can have been added since: every `Add` method, `Replay`, and the built-ins drop the records kept. So the environment is as it was when the record was checked, and the same check would succeed again. **`Next()`** returns the first record kept. The language server checks a package again this way after an edit (doc/Editor.md §5): the declarations that did not change are put back, and the first one that differs is checked, with all after it.
 
-## 9. The cache and `.gpo` files
+## 9. The cache and `.matho` files
 
 Elaborating a package costs much more than checking its core terms. The cache, the package `cache/`, saves the records of a checked package, so that a later check replays them through the kernel instead of elaborating again. It is not trusted.
 
 ![A cache entry, and what its key hashes.](figures/gpo.svg)
 
-**Location.** The directory is `$GOPROOFCACHE`, or `goproof` in the user's cache directory (`os.UserCacheDir`). Each package has one file, named by a hash of its import path: `<24 hex digits>.gpo`. The option `-cache=false` of `goproof check` turns the cache off.
+**Location.** The directory is `$MATHKICKCACHE`, or `mathkick` in the user's cache directory (`os.UserCacheDir`). Each package has one file, named by a hash of its import path: `<24 hex digits>.matho`. The option `-cache=false` of `mkick prove` turns the cache off.
 
 **Key.** The key of a package is a SHA-256 hash of:
 
@@ -314,7 +314,7 @@ So a change to a file changes its package's key, and the keys of all packages th
 
 **Encoding.** The entry is encoded with `encoding/gob`. Records are encoded with tables of names, levels, and terms: each distinct one is stored once, and refers to its parts by their index, which is always smaller than its own. Terms are shared heavily, so this keeps entries small, and decoding is a single pass. A decoder that meets a bad index or kind reports an error; it does not panic.
 
-**Store.** `goproof check` stores a package only if it checked with no diagnostic at all, not even a warning. The entry is written to a temporary file and renamed into place, so readers never see half a file. A failure to store only loses the cache.
+**Store.** `mkick prove` stores a package only if it checked with no diagnostic at all, not even a warning. The entry is written to a temporary file and renamed into place, so readers never see half a file. A failure to store only loses the cache.
 
 **Load.** For each package, in import order, the checker computes its key and looks up its file:
 
@@ -334,4 +334,4 @@ If any step fails, the environment is truncated back to before the entry, and th
 - **Hand-built terms.** Kernel tests build terms with a small closure DSL (`kernel/dsl_test.go`) on a test prelude (`kernel/prelude_test.go`), independent of the parser and the elaborator.
 - **Must reject.** Each check has tests that it rejects bad input: non-positive types, universe inconsistencies, ill-typed values, theorems that are not propositions, duplicate names, and malformed built-ins. Interrupted checks fail, add nothing, and carry the interrupt's error (`interrupt_test.go`).
 - **Fuzzing.** `FuzzKernel` checks random terms. Records are fuzzed through the cache's encoding (`cache/fuzz_test.go`). Fuzz only with limits on memory and time (`CLAUDE.md`).
-- **End to end.** `goproof check std/...` and the examples run every declaration of the library through the kernel, and the cache tests replay them.
+- **End to end.** `mkick prove std/...` and the examples run every declaration of the library through the kernel, and the cache tests replay them.

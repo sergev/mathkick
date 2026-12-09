@@ -7,20 +7,20 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/std"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/std"
+	"mathkick/syntax"
 )
 
 // lateFiles are the files of the prelude checked after the others, once
 // quotients are added: Funext uses Quot.Sound, and the classes and the
 // reflection of ring use the whole prelude, tactics included.
 var lateFiles = map[string]bool{
-	"prelude/funext.gp":   true,
-	"prelude/algebra.gp":  true,
-	"prelude/ring.gp":     true,
-	"prelude/linarith.gp": true,
+	"prelude/funext.math":   true,
+	"prelude/algebra.math":  true,
+	"prelude/ring.math":     true,
+	"prelude/linarith.math": true,
 }
 
 // LoadPrelude elaborates the prelude, std/prelude, into env, which must
@@ -31,7 +31,7 @@ func LoadPrelude(fset *syntax.FileSet, env *kernel.Env) (*Package, error) {
 	if err := env.InitNat(); err != nil {
 		return nil, err
 	}
-	names, err := fs.Glob(std.Prelude, "prelude/*.gp")
+	names, err := fs.Glob(std.Prelude, "prelude/*.math")
 	if err != nil {
 		return nil, err
 	}

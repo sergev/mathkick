@@ -1,14 +1,14 @@
-# Theorem Proving in Lean 4, in Goproof
+# Theorem Proving in Lean 4, in Mathkick
 
 These packages port examples and exercises from [Theorem Proving in Lean 4](https://lean-lang.org/theorem_proving_in_lean4/) by Jeremy Avigad, Leonardo de Moura, Soonho Kong, and Sebastian Ullrich, with contributions from the Lean Community. The book is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The ports are derived from its examples and follow its order.
 
-Each chapter is one package, importing only the standard library. The names follow Goproof's conventions: `and_swap` becomes `AndSwap`, and the book's unnamed `example`s get names. A Lean `variable` is a `var` declaration (spec §6.4).
+Each chapter is one package, importing only the standard library. The names follow Mathkick's conventions: `and_swap` becomes `AndSwap`, and the book's unnamed `example`s get names. A Lean `variable` is a `var` declaration (spec §6.4).
 
 ```
-goproof check examples/tpil/...
+mkick prove examples/tpil/...
 ```
 
-`TestTPiL` in `cmd/goproof` checks every package, with no errors and no `sorry`.
+`TestTPiL` in `cmd/mkick` checks every package, with no errors and no `sorry`.
 
 | Package | Chapter |
 |:---|:---|
@@ -37,7 +37,7 @@ These are the examples that are left out or written differently. The bugs that t
 | `intros`, `rename_i`, `unhygienic` | `intro` without names keeps the target's names, so no hypothesis is inaccessible | named in `intro`, or `rename x as y` |
 | `simp [even]` to unfold one step and close the goal | `unfold` does not try `rfl`, as in Lean | `simp Even` |
 | `Nat.le_trans h1 h2` | the laws of `Nat` are methods that take the numbers | `Nat.LeTrans(_, _, _, h1, h2)` |
-| `cases d <;> rfl`; `first \| t1 \| t2`, `any_goals`, `repeat` | Goproof's combinators | `cases d; all { rfl }`; `try { t1 } else { t2 }`, `all`, `for` |
+| `cases d <;> rfl`; `first \| t1 \| t2`, `any_goals`, `repeat` | Mathkick's combinators | `cases d; all { rfl }`; `try { t1 } else { t2 }`, `all`, `for` |
 | `termination_by`, `decreasing_by` | — | `decreasing {x, y}`; the default proof handles the book's obligations |
 | `deriving Repr` | — | `#eval` prints any value |
 

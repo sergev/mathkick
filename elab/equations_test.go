@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 func TestIsEquationName(t *testing.T) {
@@ -88,7 +88,7 @@ theorem NotFunc() True { exact DoubleTwo.Eq1 }
 func Local(double Nat) Nat { double.Eq1 }
 `
 	fset := syntax.NewFileSet()
-	f, errs := syntax.ParseFile(fset, "x.gp", []byte(src))
+	f, errs := syntax.ParseFile(fset, "x.math", []byte(src))
 	if len(errs) > 0 {
 		t.Fatal(errs[0].Msg)
 	}

@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Structural recursion (spec §6.9), compiled through T.BRecOn as Lean 4

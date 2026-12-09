@@ -1,9 +1,9 @@
 package elab
 
 import (
-	"goproof/kernel"
-	"goproof/syntax"
 	"maps"
+	"mathkick/kernel"
+	"mathkick/syntax"
 	"slices"
 	"strings"
 )

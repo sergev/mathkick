@@ -5,8 +5,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"goproof/elab"
-	"goproof/syntax"
+	"mathkick/elab"
+	"mathkick/syntax"
 )
 
 // fileSnapshot is what the last check that elaborated a file found in
@@ -142,7 +142,7 @@ func (t *tacticSpan) isBlock(all []tacticSpan) bool {
 	return false
 }
 
-// goalsResult is the result of goproof/goals.
+// goalsResult is the result of mathkick/goals.
 type goalsResult struct {
 	Before []string `json:"before"`
 	After  []string `json:"after"`
@@ -150,7 +150,7 @@ type goalsResult struct {
 	Range  Range    `json:"range"`
 }
 
-// goals answers goproof/goals: the goals before and after the tactic at a
+// goals answers mathkick/goals: the goals before and after the tactic at a
 // position (doc/Editor.md §7.2).
 func (s *Server) goals(params json.RawMessage) (any, error) {
 	var p struct {

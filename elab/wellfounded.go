@@ -5,8 +5,8 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Well-founded recursion (spec §6.9), compiled through WellFounded.Fix as

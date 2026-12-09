@@ -1,7 +1,7 @@
 package format
 
 import (
-	"goproof/syntax"
+	"mathkick/syntax"
 )
 
 // Expressions.

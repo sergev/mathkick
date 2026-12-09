@@ -1,6 +1,6 @@
-// Package export writes and reads export files (.gpx): the kernel's
+// Package export writes and reads export files (.mathx): the kernel's
 // records of a package and its imports, prelude included, as text
-// (doc/Export.md). The reader is trusted, as gpverify uses it; the
+// (doc/Export.md). The reader is trusted, as mverify uses it; the
 // writer is not, since the reader reads whatever it wrote. The package
 // imports only the kernel.
 package export
@@ -12,11 +12,11 @@ import (
 	"strconv"
 	"strings"
 
-	"goproof/kernel"
+	"mathkick/kernel"
 )
 
 // Header is the first line of an export.
-const Header = "goproof-export 1"
+const Header = "mathkick-export 1"
 
 // Write writes records as an export.
 func Write(w io.Writer, recs []kernel.Record) error {

@@ -14,10 +14,10 @@ import (
 	"strings"
 	"time"
 
-	"goproof/elab"
-	"goproof/module"
-	"goproof/std"
-	"goproof/syntax"
+	"mathkick/elab"
+	"mathkick/module"
+	"mathkick/std"
+	"mathkick/syntax"
 )
 
 // errNotChecked is the failure of a query about a file that the last
@@ -132,16 +132,16 @@ func (s *Server) hover(params json.RawMessage) (any, error) {
 		var b strings.Builder
 		switch {
 		case t != nil && t.Obj != nil:
-			fmt.Fprintf(&b, "```goproof\n%s %s %s\n```\n", t.Obj.Kind, fullName(t.Obj), t.Type())
+			fmt.Fprintf(&b, "```mathkick\n%s %s %s\n```\n", t.Obj.Kind, fullName(t.Obj), t.Type())
 			if doc := ws.docComment(t.Obj); doc != "" {
 				b.WriteString("\n" + doc + "\n")
 			}
 		case t != nil && t.Package != "":
-			fmt.Fprintf(&b, "```goproof\npackage %s\n```\n", t.Package)
+			fmt.Fprintf(&b, "```mathkick\npackage %s\n```\n", t.Package)
 		case t != nil && t.Local != "":
-			fmt.Fprintf(&b, "```goproof\n%s %s\n```\n", t.Local, t.Type())
+			fmt.Fprintf(&b, "```mathkick\n%s %s\n```\n", t.Local, t.Type())
 		case t != nil:
-			fmt.Fprintf(&b, "```goproof\n%s\n```\n", t.Type())
+			fmt.Fprintf(&b, "```mathkick\n%s\n```\n", t.Type())
 		default:
 			g := snap.goalsAt(off)
 			if g == nil {
@@ -166,7 +166,7 @@ func goalsMarkdown(g *tacticSpan) string {
 			fmt.Fprintf(&b, "%s: no goals\n\n", label)
 			return
 		}
-		fmt.Fprintf(&b, "%s:\n```goproof\n%s\n```\n", label, strings.Join(goals, "\n\n"))
+		fmt.Fprintf(&b, "%s:\n```mathkick\n%s\n```\n", label, strings.Join(goals, "\n\n"))
 	}
 	show("Before", g.before)
 	if !g.failed {
@@ -270,7 +270,7 @@ func (w *workspace) stdDirectory() (string, error) {
 	}
 	base := w.s.opts.CacheDir
 	if base == "" {
-		base = filepath.Join(os.TempDir(), "goproof")
+		base = filepath.Join(os.TempDir(), "mathkick")
 	}
 	dir := filepath.Join(base, "std", hex.EncodeToString(h.Sum(nil))[:16])
 	if _, err := os.Stat(filepath.Join(dir, "ok")); err == nil {

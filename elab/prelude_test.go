@@ -3,9 +3,9 @@ package elab
 import (
 	"testing"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 func TestPrelude(t *testing.T) {
@@ -99,7 +99,7 @@ theorem Str() "ab" == "ab" { rfl }
 
 theorem Ext(f, g Nat -> Nat, h forall(n Nat) f(n) == g(n)) f == g { funext n; exact h(n) }
 `
-	f, errs := syntax.ParseFile(fset, "p.gp", []byte(src))
+	f, errs := syntax.ParseFile(fset, "p.math", []byte(src))
 	if len(errs) > 0 {
 		t.Fatal(errs)
 	}

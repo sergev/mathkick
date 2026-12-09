@@ -47,7 +47,7 @@ func (c *client) diagnostics(uri string) []Diagnostic {
 func (c *client) open(path, text string) string {
 	c.t.Helper()
 	uri := pathURI(path)
-	c.notify("textDocument/didOpen", map[string]any{"textDocument": map[string]any{"uri": uri, "languageId": "goproof", "version": 1, "text": text}})
+	c.notify("textDocument/didOpen", map[string]any{"textDocument": map[string]any{"uri": uri, "languageId": "mathkick", "version": 1, "text": text}})
 	return uri
 }
 
@@ -85,14 +85,14 @@ func messages(ds []Diagnostic) string {
 
 func TestDiagnostics(t *testing.T) {
 	root := writeModule(t, map[string]string{
-		"goproof.mod": "module example.com/t\n",
-		"a/a.gp":      "package a\n\nimport \"example.com/t/b\"\n\ntheorem T() b.Two() == 2 { rfl }\n",
-		"a/other.gp":  "package a\n\ntheorem U() 1 + 1 == 2 { rfl }\n",
-		"b/b.gp":      "package b\n\nfunc Two() Nat { 2 }\n",
+		"mathkick.mod": "module example.com/t\n",
+		"a/a.math":     "package a\n\nimport \"example.com/t/b\"\n\ntheorem T() b.Two() == 2 { rfl }\n",
+		"a/other.math": "package a\n\ntheorem U() 1 + 1 == 2 { rfl }\n",
+		"b/b.math":     "package b\n\nfunc Two() Nat { 2 }\n",
 	})
 	c := newClient(t, Options{})
 	c.initialize()
-	aPath := filepath.Join(root, "a", "a.gp")
+	aPath := filepath.Join(root, "a", "a.math")
 	src, _ := os.ReadFile(aPath)
 	a := c.open(aPath, string(src))
 	if ds := c.diagnostics(a); len(ds) != 0 {
@@ -115,7 +115,7 @@ func TestDiagnostics(t *testing.T) {
 		t.Errorf("diagnostics after the fix:\n%s", messages(ds))
 	}
 	// An edit of the imported package, unsaved, breaks the importer.
-	bPath := filepath.Join(root, "b", "b.gp")
+	bPath := filepath.Join(root, "b", "b.math")
 	b := c.open(bPath, "package b\n\nfunc Two() Nat { 2 }\n")
 	if ds := c.diagnostics(b); len(ds) != 0 {
 		t.Errorf("diagnostics of b:\n%s", messages(ds))
@@ -136,7 +136,7 @@ func TestDiagnostics(t *testing.T) {
 	if ds := c.diagnostics(a); len(ds) != 0 {
 		t.Errorf("diagnostics of a after the edit back:\n%s", messages(ds))
 	}
-	other := filepath.Join(root, "a", "other.gp")
+	other := filepath.Join(root, "a", "other.math")
 	if err := os.WriteFile(other, []byte("package a\n\ntheorem U() 1 + 1 == 3 { rfl }\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -149,10 +149,10 @@ func TestDiagnostics(t *testing.T) {
 }
 
 func TestSyntaxErrorDiagnostics(t *testing.T) {
-	root := writeModule(t, map[string]string{"goproof.mod": "module example.com/t\n"})
+	root := writeModule(t, map[string]string{"mathkick.mod": "module example.com/t\n"})
 	c := newClient(t, Options{})
 	c.initialize()
-	uri := c.open(filepath.Join(root, "p", "p.gp"), "package p\n\ntheorem T() 1 == 1 { rfl \n")
+	uri := c.open(filepath.Join(root, "p", "p.math"), "package p\n\ntheorem T() 1 == 1 { rfl \n")
 	ds := c.diagnostics(uri)
 	if len(ds) == 0 || ds[0].Severity != severityError {
 		t.Errorf("diagnostics of a syntax error:\n%s", messages(ds))
@@ -162,10 +162,10 @@ func TestSyntaxErrorDiagnostics(t *testing.T) {
 }
 
 func TestTimeLimit(t *testing.T) {
-	root := writeModule(t, map[string]string{"goproof.mod": "module example.com/t\n"})
+	root := writeModule(t, map[string]string{"mathkick.mod": "module example.com/t\n"})
 	c := newClient(t, Options{Timeout: 500 * time.Millisecond})
 	c.initialize()
-	uri := c.open(filepath.Join(root, "p", "p.gp"), `package p
+	uri := c.open(filepath.Join(root, "p", "p.math"), `package p
 
 func count(n Nat) Nat {
 	switch n {
@@ -187,11 +187,11 @@ func count(n Nat) Nat {
 // TestCancel checks that an edit cancels a long check: the result is
 // that of the last edit, well before the time limit.
 func TestCancel(t *testing.T) {
-	root := writeModule(t, map[string]string{"goproof.mod": "module example.com/t\n"})
+	root := writeModule(t, map[string]string{"mathkick.mod": "module example.com/t\n"})
 	c := newClient(t, Options{Timeout: time.Minute})
 	c.initialize()
 	slow := "package p\n\nfunc count(n Nat) Nat {\n\tswitch n {\n\tcase 0:     0\n\tcase k + 1: count(k)\n\t}\n}\n\n#eval count(1000000000)\n"
-	uri := c.open(filepath.Join(root, "p", "p.gp"), slow)
+	uri := c.open(filepath.Join(root, "p", "p.math"), slow)
 	time.Sleep(300 * time.Millisecond) // the check has started
 	start := time.Now()
 	c.change(uri, 2, "package p\n\ntheorem T() 1 == 2 { rfl }\n")
@@ -210,9 +210,9 @@ var marker = regexp.MustCompile(`// (ERROR|WARNING|NOTE) "(.*)"`)
 
 // TestErrorFiles opens each file of examples/testdata/errors in a
 // server, and matches its diagnostics against the marks, as
-// cmd/goproof's TestErrorCheck does with goproof check.
+// cmd/mkick's TestErrorCheck does with mkick prove.
 func TestErrorFiles(t *testing.T) {
-	names, err := filepath.Glob("../examples/testdata/errors/*.gp")
+	names, err := filepath.Glob("../examples/testdata/errors/*.math")
 	if err != nil || len(names) == 0 {
 		t.Fatal(names, err)
 	}

@@ -3,13 +3,13 @@ package elab
 import (
 	"math/big"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // linarith (§7.8) refutes linear facts over a linearly ordered field.
 // Each fact is 0 <= e or 0 < e, with its proof from a hypothesis or the
-// negated target (linarith.gp); Fourier–Motzkin elimination, over the
+// negated target (linarith.math); Fourier–Motzkin elimination, over the
 // field, finds non-negative multiples of them whose sum is a constant c
 // that contradicts them. The proof sums the multiples (NumMulNonneg,
 // AddNonneg, …), ring proves that the sum is c, and NotNonnegNeg,

@@ -11,10 +11,10 @@ import (
 
 var update = flag.Bool("update", false, "update golden files")
 
-// TestGolden parses testdata/*.gp and compares the AST dumps, with
+// TestGolden parses testdata/*.math and compares the AST dumps, with
 // positions, with testdata/*.golden.
 func TestGolden(t *testing.T) {
-	files, _ := filepath.Glob("testdata/*.gp")
+	files, _ := filepath.Glob("testdata/*.math")
 	if len(files) == 0 {
 		t.Fatal("no golden tests")
 	}
@@ -30,7 +30,7 @@ func TestGolden(t *testing.T) {
 		}
 		var b bytes.Buffer
 		Dump(&b, fset, f)
-		golden := strings.TrimSuffix(name, ".gp") + ".golden"
+		golden := strings.TrimSuffix(name, ".math") + ".golden"
 		if *update {
 			if err := os.WriteFile(golden, b.Bytes(), 0o644); err != nil {
 				t.Fatal(err)

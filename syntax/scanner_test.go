@@ -15,7 +15,7 @@ type scanned struct {
 // scanAll returns the tokens of src, and its errors as "offset: message".
 func scanAll(src string, mode Mode) ([]scanned, []string) {
 	fset := NewFileSet()
-	f := fset.AddFile("x.gp", []byte(src))
+	f := fset.AddFile("x.math", []byte(src))
 	var errs []string
 	var s Scanner
 	s.Init(f, func(e *Error) {

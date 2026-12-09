@@ -11,7 +11,7 @@ import (
 
 // parseExamples parses every file of a directory, and reports errors.
 func parseExamples(t *testing.T, dir string) {
-	files, err := filepath.Glob(filepath.Join(dir, "*.gp"))
+	files, err := filepath.Glob(filepath.Join(dir, "*.math"))
 	if err != nil || len(files) == 0 {
 		t.Fatalf("no files in %s: %v", dir, err)
 	}
@@ -35,7 +35,7 @@ func TestParseExamples(t *testing.T) {
 func parseSrc(t *testing.T, src string) *SourceFile {
 	t.Helper()
 	fset := NewFileSet()
-	f, errs := ParseFile(fset, "x.gp", []byte(src))
+	f, errs := ParseFile(fset, "x.math", []byte(src))
 	for _, e := range errs {
 		t.Errorf("%s: %s", fset.Position(e.Pos), e.Msg)
 	}
@@ -231,7 +231,7 @@ func TestDeclErrors(t *testing.T) {
 	}
 	for _, tt := range tests {
 		fset := NewFileSet()
-		_, errs := ParseFile(fset, "x.gp", []byte(tt.src))
+		_, errs := ParseFile(fset, "x.math", []byte(tt.src))
 		var got []string
 		for _, e := range errs {
 			p := fset.Position(e.Pos)
@@ -248,7 +248,7 @@ func TestRecovery(t *testing.T) {
 	// the next declaration.
 	src := "package p\nfunc a() Nat { 1 +* 2 }\nfunc b() Nat { 0755 + 1.5 }\nfunc c() Nat { 0 }\n"
 	fset := NewFileSet()
-	f, errs := ParseFile(fset, "x.gp", []byte(src))
+	f, errs := ParseFile(fset, "x.math", []byte(src))
 	if len(errs) != 2 || fset.Position(errs[0].Pos).Line != 2 || fset.Position(errs[1].Pos).Line != 3 {
 		t.Errorf("errors: %v", errs)
 	}
@@ -266,10 +266,10 @@ func TestRecovery(t *testing.T) {
 // TestCleanErrorFiles checks that the files of examples/testdata/errors whose
 // errors belong to later milestones have no syntax errors.
 func TestCleanErrorFiles(t *testing.T) {
-	files, _ := filepath.Glob("../examples/testdata/errors/*.gp")
+	files, _ := filepath.Glob("../examples/testdata/errors/*.math")
 	for _, name := range files {
 		switch filepath.Base(name) {
-		case "lexical.gp", "syntax.gp":
+		case "lexical.math", "syntax.math":
 			continue
 		}
 		fset := NewFileSet()
@@ -289,8 +289,8 @@ func TestCleanErrorFiles(t *testing.T) {
 // TestParserTotal parses mutated examples: the parser must not panic, and
 // must terminate.
 func TestParserTotal(t *testing.T) {
-	files, _ := filepath.Glob("../examples/*.gp")
-	errFiles, _ := filepath.Glob("../examples/testdata/errors/*.gp")
+	files, _ := filepath.Glob("../examples/*.math")
+	errFiles, _ := filepath.Glob("../examples/testdata/errors/*.math")
 	files = append(files, errFiles...)
 	inserts := []string{"(", ")", "{", "}", "[", "]", ",", ":", ":=", "func", "case", "default",
 		"\n", "'", "\"", "`", "/*", "//", "#check", "@simp", "proof", "if", "else", "switch",
@@ -341,7 +341,7 @@ func TestDeepNesting(t *testing.T) {
 		"package p\ntheorem t() P { " + strings.Repeat("{ ", 100000) + " }",
 		"package p\nfunc f() Nat { switch x { case " + strings.Repeat("{", 100000) + " } }",
 	} {
-		_, errs := ParseFile(NewFileSet(), "x.gp", []byte(src))
+		_, errs := ParseFile(NewFileSet(), "x.math", []byte(src))
 		if len(errs) != 1 || errs[0].Msg != "nesting too deep" {
 			t.Errorf("%.40q: got %v", src, errs)
 		}

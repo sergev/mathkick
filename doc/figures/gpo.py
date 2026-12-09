@@ -13,7 +13,7 @@ def main():
                            "imports' paths and keys"]):
         f.box(30, 45 + i * 50, 200, 40, GRAY, s, 10)
     f.curve(232, 150, 265, 150, 265, 65, 298, 65)
-    f.text(600, 30, "<hash of path>.gpo   (encoding/gob)", 10.5, weight="bold")
+    f.text(600, 30, "<hash of path>.matho   (encoding/gob)", 10.5, weight="bold")
     rows = [
         (GRAY, "Version, Key", "rejected unless both match"),
         (GREEN, "Records", "replayed through the kernel"),

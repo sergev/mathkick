@@ -4,8 +4,8 @@ import (
 	"slices"
 	"strconv"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Nested inductive types (§6.7.2). A nested occurrence is an application

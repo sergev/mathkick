@@ -4,17 +4,17 @@ import (
 	"time"
 
 	"bytes"
-	"goproof/limit"
 	"io"
 	"maps"
+	"mathkick/limit"
 	"os"
 	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
 
-	"goproof/diag"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/syntax"
 )
 
 // FuzzCheck checks that the elaborator never panics, that the kernel
@@ -24,7 +24,7 @@ import (
 // function compiled by recursion has its unfolding equation (§8.6).
 func FuzzCheck(f *testing.F) {
 	var names []string
-	for _, pattern := range []string{"testdata/*.gp", "../examples/*.gp", "../examples/exercises/*.gp", "../examples/testdata/errors/*.gp", "../std/*/*.gp"} {
+	for _, pattern := range []string{"testdata/*.math", "../examples/*.math", "../examples/exercises/*.math", "../examples/testdata/errors/*.math", "../std/*/*.math"} {
 		more, _ := filepath.Glob(pattern)
 		names = append(names, more...)
 	}
@@ -37,12 +37,12 @@ func FuzzCheck(f *testing.F) {
 	}
 	f.Fuzz(func(t *testing.T, src []byte) {
 		fset, env, prelude := sharedPrelude(t)
-		file, errs := syntax.ParseFile(fset, "fuzz.gp", src)
+		file, errs := syntax.ParseFile(fset, "fuzz.math", src)
 		if len(errs) > 0 {
 			return
 		}
 		diags := diag.NewList(fset)
-		// The guard of goproof check: a program may make the kernel reduce
+		// The guard of mkick prove: a program may make the kernel reduce
 		// without end, as a call that only an absurd hypothesis justifies.
 		guard := limit.New(512 << 20)
 		guard.Timeout = 10 * time.Second

@@ -1,6 +1,6 @@
 package elab
 
-import "goproof/syntax"
+import "mathkick/syntax"
 
 // lookalikes warns about different identifiers declared in the package
 // that have the same skeleton (spec §4.4.1, rule 2): top-level names,

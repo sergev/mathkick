@@ -8,8 +8,8 @@ import (
 	"strconv"
 	"strings"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // example describes a value that a case tree path stands for: a local

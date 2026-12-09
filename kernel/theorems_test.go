@@ -124,7 +124,7 @@ func natInd(motive func(n *Expr) *Expr, base *Expr, step func(k, ih *Expr) *Expr
 		n)
 }
 
-// TestAddComm proves commutativity of addition (examples/nat.gp).
+// TestAddComm proves commutativity of addition (examples/nat.math).
 func TestAddComm(t *testing.T) {
 	env := theoremEnv(t)
 	addCommProofs(t, env)
@@ -180,7 +180,7 @@ func addCommProofs(t testing.TB, env *Env) {
 }
 
 // TestReverseReverse proves that reversing a list twice gives the list
-// back (examples/list.gp), for lists of natural numbers.
+// back (examples/list.math), for lists of natural numbers.
 func TestReverseReverse(t *testing.T) {
 	env := theoremEnv(t)
 	must(t, env.AddInductive([]string{"u"}, 1, []IndType{listType(LParam("u"))}))
@@ -288,7 +288,7 @@ func TestReverseReverse(t *testing.T) {
 }
 
 // TestParity proves isEven(n) == true → Even(n) and isOdd(n) == true →
-// Odd(n) by one induction (examples/parity.gp). The mutual recursion of
+// Odd(n) by one induction (examples/parity.math). The mutual recursion of
 // isEven and isOdd is compiled to one recursion computing both, as the
 // elaborator will do.
 func TestParity(t *testing.T) {

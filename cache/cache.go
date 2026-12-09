@@ -10,13 +10,13 @@ import (
 	"path/filepath"
 	"slices"
 
-	"goproof/elab"
-	"goproof/kernel"
+	"mathkick/elab"
+	"mathkick/kernel"
 )
 
 // Version changes whenever the format of entries, or what the elaborator
 // stores in a view, changes: entries of another version are not used.
-const Version = "goproof-cache-9"
+const Version = "mathkick-cache-10"
 
 // Entry is a checked package: its kernel declarations, the elaborator's
 // view of it, and the output of its directives.
@@ -58,23 +58,23 @@ func slicesSorted[V any](m map[string]V) []string {
 	return keys
 }
 
-// Dir returns the cache directory: $GOPROOFCACHE, or goproof in the
+// Dir returns the cache directory: $MATHKICKCACHE, or mathkick in the
 // user's cache directory.
 func Dir() (string, error) {
-	if d := os.Getenv("GOPROOFCACHE"); d != "" {
+	if d := os.Getenv("MATHKICKCACHE"); d != "" {
 		return d, nil
 	}
 	d, err := os.UserCacheDir()
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(d, "goproof"), nil
+	return filepath.Join(d, "mathkick"), nil
 }
 
 // file returns the file of the package path in dir.
 func file(dir, path string) string {
 	h := sha256.Sum256([]byte(path))
-	return filepath.Join(dir, hex.EncodeToString(h[:12])+".gpo")
+	return filepath.Join(dir, hex.EncodeToString(h[:12])+".matho")
 }
 
 // The encoded form of an entry.
@@ -182,7 +182,7 @@ func Store(dir, path string, e *Entry) error {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
-	f, err := os.CreateTemp(dir, "tmp-*.gpo")
+	f, err := os.CreateTemp(dir, "tmp-*.matho")
 	if err != nil {
 		return err
 	}

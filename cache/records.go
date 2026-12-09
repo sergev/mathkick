@@ -10,7 +10,7 @@ import (
 	"fmt"
 	"math/big"
 
-	"goproof/kernel"
+	"mathkick/kernel"
 )
 
 // The encoded form of records. Terms and levels are shared: each distinct

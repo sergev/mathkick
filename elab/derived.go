@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"slices"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Derived constants of inductive types (spec §8.4), built from T.Rec as

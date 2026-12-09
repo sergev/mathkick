@@ -4,8 +4,8 @@ import (
 	"slices"
 	"strconv"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Metavariables. A term metavariable is a free variable that the

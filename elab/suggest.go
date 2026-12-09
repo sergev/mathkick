@@ -4,7 +4,7 @@ import (
 	"maps"
 	"slices"
 
-	"goproof/syntax"
+	"mathkick/syntax"
 )
 
 // Suggestions for unknown names (Appendix B): "did you mean y?".

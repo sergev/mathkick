@@ -7,8 +7,8 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Switch compilation (spec §5.11), after Lean's match compiler. Each

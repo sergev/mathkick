@@ -12,14 +12,14 @@ import (
 	"sync"
 	"time"
 
-	"goproof/cache"
-	"goproof/diag"
-	"goproof/elab"
-	"goproof/kernel"
-	"goproof/limit"
-	"goproof/module"
-	"goproof/std"
-	"goproof/syntax"
+	"mathkick/cache"
+	"mathkick/diag"
+	"mathkick/elab"
+	"mathkick/kernel"
+	"mathkick/limit"
+	"mathkick/module"
+	"mathkick/std"
+	"mathkick/syntax"
 )
 
 // debounce is the pause after a change before a check starts, so that
@@ -244,7 +244,7 @@ func targetKey(path string) string {
 }
 
 // alone reports whether a file is checked as a package of its own: one
-// in a testdata directory, which goproof check skips and whose files
+// in a testdata directory, which mkick prove skips and whose files
 // errorcheck_test.go checks one by one.
 func alone(path string) bool {
 	return slices.Contains(strings.Split(filepath.ToSlash(filepath.Dir(path)), "/"), "testdata")
@@ -533,7 +533,7 @@ func (w *workspace) publish(path string, checked []*module.Package, diags *diag.
 		if !ok {
 			loc = Location{URI: docURI}
 		}
-		ld := Diagnostic{Range: loc.Range, Severity: severity(d.Severity), Source: "goproof", Message: d.Msg}
+		ld := Diagnostic{Range: loc.Range, Severity: severity(d.Severity), Source: "mathkick", Message: d.Msg}
 		for _, n := range d.Notes {
 			nloc, ok := w.location(n.Pos, enc)
 			if !ok {
@@ -577,7 +577,7 @@ func severity(s diag.Severity) int {
 }
 
 // fileURI returns the URI of a file of the file set: a path, or a file
-// of the standard library as "std/list/perm.gp", which is on disk only
+// of the standard library as "std/list/perm.math", which is on disk only
 // in a standard library directory.
 func (w *workspace) fileURI(name string) string {
 	if filepath.IsAbs(name) {

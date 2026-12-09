@@ -159,11 +159,11 @@ func TestSession(t *testing.T) {
 		t.Fatalf("initialize: %s %v", m.Result, m.Error)
 	}
 	caps := init.Capabilities
-	if caps.PositionEncoding != encUTF16 || !caps.TextDocumentSync.OpenClose || caps.TextDocumentSync.Change != 1 || init.ServerInfo.Name != "goproof" {
+	if caps.PositionEncoding != encUTF16 || !caps.TextDocumentSync.OpenClose || caps.TextDocumentSync.Change != 1 || init.ServerInfo.Name != "mathkick" {
 		t.Errorf("initialize result: %s", m.Result)
 	}
-	uri := "file:///tmp/a.gp"
-	c.notify("textDocument/didOpen", map[string]any{"textDocument": map[string]any{"uri": uri, "languageId": "goproof", "version": 1, "text": "package a\n"}})
+	uri := "file:///tmp/a.math"
+	c.notify("textDocument/didOpen", map[string]any{"textDocument": map[string]any{"uri": uri, "languageId": "mathkick", "version": 1, "text": "package a\n"}})
 	c.notify("textDocument/didChange", map[string]any{
 		"textDocument":   map[string]any{"uri": uri, "version": 2},
 		"contentChanges": []any{map[string]any{"text": "package b\n"}},
@@ -189,7 +189,7 @@ func TestSession(t *testing.T) {
 
 func TestDocumentStore(t *testing.T) {
 	s := NewServer(strings.NewReader(""), io.Discard, Options{})
-	uri := "file:///tmp/a.gp"
+	uri := "file:///tmp/a.math"
 	call := func(method string, params any) {
 		t.Helper()
 		body, _ := json.Marshal(params)
@@ -206,7 +206,7 @@ func TestDocumentStore(t *testing.T) {
 		},
 	})
 	d := s.document(uri)
-	if d == nil || d.Text != "package bc\n// 😀\n" || d.Version != 2 || d.Path != "/tmp/a.gp" {
+	if d == nil || d.Text != "package bc\n// 😀\n" || d.Version != 2 || d.Path != "/tmp/a.math" {
 		t.Fatalf("document after changes: %+v", d)
 	}
 	call("textDocument/didClose", map[string]any{"textDocument": map[string]any{"uri": uri}})

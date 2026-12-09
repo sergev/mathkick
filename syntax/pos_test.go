@@ -8,9 +8,9 @@ import (
 
 func TestPositions(t *testing.T) {
 	fset := NewFileSet()
-	a := fset.AddFile("a.gp", []byte("package p\nfunc αβ(x Nat) Nat { x }\n\n\tℕ 𝔤"))
-	b := fset.AddFile("b.gp", []byte(bom+"package q\nx"))
-	empty := fset.AddFile("e.gp", nil)
+	a := fset.AddFile("a.math", []byte("package p\nfunc αβ(x Nat) Nat { x }\n\n\tℕ 𝔤"))
+	b := fset.AddFile("b.math", []byte(bom+"package q\nx"))
+	empty := fset.AddFile("e.math", nil)
 
 	tests := []struct {
 		f         *File
@@ -63,9 +63,9 @@ func TestPositionString(t *testing.T) {
 		p    Position
 		want string
 	}{
-		{Position{"a.gp", 0, 3, 7}, "a.gp:3:7"},
+		{Position{"a.math", 0, 3, 7}, "a.math:3:7"},
 		{Position{"", 0, 3, 7}, "3:7"},
-		{Position{"a.gp", 0, 0, 0}, "a.gp"},
+		{Position{"a.math", 0, 0, 0}, "a.math"},
 		{Position{}, "-"},
 	} {
 		if got := tt.p.String(); got != tt.want {
@@ -76,7 +76,7 @@ func TestPositionString(t *testing.T) {
 
 func TestLines(t *testing.T) {
 	fset := NewFileSet()
-	f := fset.AddFile("a.gp", []byte(bom+"one\r\ntwo\n\nlast"))
+	f := fset.AddFile("a.math", []byte(bom+"one\r\ntwo\n\nlast"))
 	want := []string{"one", "two", "", "last"}
 	if f.LineCount() != len(want) {
 		t.Fatalf("got %d lines, want %d", f.LineCount(), len(want))
@@ -92,7 +92,7 @@ func TestLines(t *testing.T) {
 }
 
 func TestReadFile(t *testing.T) {
-	name := filepath.Join(t.TempDir(), "a.gp")
+	name := filepath.Join(t.TempDir(), "a.math")
 	if err := os.WriteFile(name, []byte("package p\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}

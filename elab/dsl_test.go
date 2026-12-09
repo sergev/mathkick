@@ -3,7 +3,7 @@ package elab
 import (
 	"testing"
 
-	k "goproof/kernel"
+	k "mathkick/kernel"
 )
 
 // Term builders for tests, as in the kernel's tests.

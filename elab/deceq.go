@@ -1,9 +1,9 @@
 package elab
 
 import (
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Decidable equality of structures (§6.7.3). After a structure S is

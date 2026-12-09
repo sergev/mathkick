@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"slices"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Checking a package again (doc/Editor.md §5). The declarations are

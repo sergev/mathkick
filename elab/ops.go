@@ -3,8 +3,8 @@ package elab
 import (
 	"math/big"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 func preludeConst(name string, ls ...*kernel.Level) *kernel.Expr {

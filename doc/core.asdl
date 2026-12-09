@@ -21,7 +21,7 @@ module Core {
     -- SetInterrupt(f func() error) sets a function that the checker calls
     -- every 4096 steps of whnfCore, whnf, isDefEq, and full reduction, in commands and queries
     -- alike. When it returns an error, the command or query fails with an
-    -- Error carrying its message. It is how goproof check enforces its
+    -- Error carrying its message. It is how mkick prove enforces its
     -- memory limit. It is not recorded: replays run under the interrupt
     -- in effect.
 
@@ -137,7 +137,7 @@ module Core {
            | BoolAnswer(bool value)             -- IsDefEq
            | Failed(Error error)
 
-    -- Records: what the cache stores in a .gpo entry (doc/Kernel.md §8–9),
+    -- Records: what the cache stores in a .matho entry (doc/Kernel.md §8–9),
     -- and what an export file holds (doc/Export.md)
 
     -- The arguments of one Add command, or a built-in, in the order of the

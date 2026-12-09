@@ -1,13 +1,13 @@
 {
-  "name": "goproof",
-  "displayName": "Goproof",
-  "description": "Goproof proofs: diagnostics, the proof state, hover, go to definition, completion, and formatting, through goproof lsp.",
+  "name": "mathkick",
+  "displayName": "Mathkick",
+  "description": "Mathkick proofs: diagnostics, the proof state, hover, go to definition, completion, and formatting, through mkick lsp.",
   "version": "0.17.0",
-  "publisher": "goproof",
+  "publisher": "mathkick",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sergev/goproof"
+    "url": "https://github.com/sergev/mathkick"
   },
   "engines": {
     "vscode": "^1.91.0"
@@ -18,52 +18,52 @@
   "contributes": {
     "languages": [
       {
-        "id": "goproof",
-        "aliases": ["Goproof", "goproof"],
-        "extensions": [".gp"],
+        "id": "mathkick",
+        "aliases": ["Mathkick", "mathkick"],
+        "extensions": [".math"],
         "configuration": "./language-configuration.json"
       }
     ],
     "grammars": [
       {
-        "language": "goproof",
-        "scopeName": "source.goproof",
-        "path": "./syntaxes/goproof.tmLanguage.json"
+        "language": "mathkick",
+        "scopeName": "source.mathkick",
+        "path": "./syntaxes/mathkick.tmLanguage.json"
       }
     ],
     "commands": [
       {
-        "command": "goproof.showGoals",
-        "title": "Goproof: Show Goals"
+        "command": "mathkick.showGoals",
+        "title": "Mathkick: Show Goals"
       },
       {
-        "command": "goproof.restartServer",
-        "title": "Goproof: Restart Language Server"
+        "command": "mathkick.restartServer",
+        "title": "Mathkick: Restart Language Server"
       }
     ],
     "configuration": {
-      "title": "Goproof",
+      "title": "Mathkick",
       "properties": {
-        "goproof.path": {
+        "mathkick.path": {
           "type": "string",
-          "default": "goproof",
-          "description": "The goproof command, by name on PATH or as a path."
+          "default": "mkick",
+          "description": "The mkick command, by name on PATH or as a path."
         },
-        "goproof.serverArgs": {
+        "mathkick.serverArgs": {
           "type": "array",
           "items": { "type": "string" },
           "default": [],
-          "description": "Options of goproof lsp, as -maxmem=2GiB or -timeout=30s."
+          "description": "Options of mkick lsp, as -maxmem=2GiB or -timeout=30s."
         },
-        "goproof.showGoalsOnOpen": {
+        "mathkick.showGoalsOnOpen": {
           "type": "boolean",
           "default": true,
-          "description": "Open the goal panel with the first Goproof file."
+          "description": "Open the goal panel with the first Mathkick file."
         }
       }
     },
     "configurationDefaults": {
-      "[goproof]": {
+      "[mathkick]": {
         "editor.formatOnSave": true,
         "editor.insertSpaces": false,
         "editor.tabSize": 4

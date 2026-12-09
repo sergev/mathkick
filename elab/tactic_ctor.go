@@ -4,8 +4,8 @@ import (
 	"math/big"
 	"slices"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // snapshot is a proof state to go back to.

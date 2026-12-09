@@ -6,14 +6,14 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // ring (§7.8) proves an equation in a commutative semiring or ring by
 // reflection: both sides become the prelude's RingExprs over atoms, and
 // RingCheckSound (in a semiring) or RingCheckRSound (in a ring) makes
-// the kernel's comparison of their normal forms a proof (ring.gp). The
+// the kernel's comparison of their normal forms a proof (ring.math). The
 // normal forms are first compared here, to report a failure with them.
 
 // ringRun is the state of one ring.

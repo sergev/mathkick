@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/diag"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/syntax"
 )
 
 func TestParseModFile(t *testing.T) {
@@ -58,7 +58,7 @@ func TestLoadOrder(t *testing.T) {
 	if got := strings.Join(paths, " "); got != "example.com/m/c example.com/m/b std/eq example.com/m/a" {
 		t.Errorf("order %s", got)
 	}
-	if q := l.Package("std/eq"); q == nil || len(q.Files) == 0 || q.Files[0].Filename != "std/eq/eq.gp" {
+	if q := l.Package("std/eq"); q == nil || len(q.Files) == 0 || q.Files[0].Filename != "std/eq/eq.math" {
 		t.Errorf("std/eq: %+v", q)
 	}
 }
@@ -124,12 +124,12 @@ func TestOverlay(t *testing.T) {
 	stdDir := abs("../std")
 	l.StdDir = stdDir
 	l.Overlay = map[string][]byte{
-		// An open document replaces a.gp: it imports c, not b.
-		abs("testdata/m/a/a.gp"): []byte("package a\n\nimport (\n\t\"example.com/m/c\"\n\t\"std/eq\"\n)\n"),
+		// An open document replaces a.math: it imports c, not b.
+		abs("testdata/m/a/a.math"): []byte("package a\n\nimport (\n\t\"example.com/m/c\"\n\t\"std/eq\"\n)\n"),
 		// A new document, not on disk, joins the package c.
-		abs("testdata/m/c/new.gp"): []byte("package c\n\nfunc New() Nat { 1 }\n"),
+		abs("testdata/m/c/new.math"): []byte("package c\n\nfunc New() Nat { 1 }\n"),
 		// A document of the standard library on disk.
-		filepath.Join(stdDir, "eq", "eq.gp"): []byte("package eq\n"),
+		filepath.Join(stdDir, "eq", "eq.math"): []byte("package eq\n"),
 	}
 	p := l.LoadDir("testdata/m/a")
 	for _, d := range diags.Diagnostics() {
@@ -143,11 +143,11 @@ func TestOverlay(t *testing.T) {
 		t.Errorf("order with an overlay: %s", got)
 	}
 	c := l.Package("example.com/m/c")
-	if c == nil || len(c.Files) != 2 || filepath.Base(c.Files[1].Filename) != "new.gp" {
+	if c == nil || len(c.Files) != 2 || filepath.Base(c.Files[1].Filename) != "new.math" {
 		t.Errorf("package c with a new document: %+v", c)
 	}
 	eq := l.Package("std/eq")
-	if eq == nil || len(eq.Files) != 1 || len(eq.Files[0].Decls) != 0 || eq.Files[0].Filename != "std/eq/eq.gp" {
+	if eq == nil || len(eq.Files) != 1 || len(eq.Files[0].Decls) != 0 || eq.Files[0].Filename != "std/eq/eq.math" {
 		t.Errorf("std/eq with an overlay: %+v", eq)
 	}
 }

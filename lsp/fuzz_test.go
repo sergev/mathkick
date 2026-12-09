@@ -21,8 +21,8 @@ func frame(bodies ...string) string {
 // reader or in a handler, and must write only well-formed messages.
 func FuzzLSP(f *testing.F) {
 	initialize := `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"capabilities":{}}}`
-	open := `{"jsonrpc":"2.0","method":"textDocument/didOpen","params":{"textDocument":{"uri":"file:///a.gp","version":1,"text":"package a\né😀\n"}}}`
-	change := `{"jsonrpc":"2.0","method":"textDocument/didChange","params":{"textDocument":{"uri":"file:///a.gp","version":2},"contentChanges":[{"range":{"start":{"line":1,"character":1},"end":{"line":1,"character":2}},"text":"x"}]}}`
+	open := `{"jsonrpc":"2.0","method":"textDocument/didOpen","params":{"textDocument":{"uri":"file:///a.math","version":1,"text":"package a\né😀\n"}}}`
+	change := `{"jsonrpc":"2.0","method":"textDocument/didChange","params":{"textDocument":{"uri":"file:///a.math","version":2},"contentChanges":[{"range":{"start":{"line":1,"character":1},"end":{"line":1,"character":2}},"text":"x"}]}}`
 	shutdown := `{"jsonrpc":"2.0","id":2,"method":"shutdown"}`
 	f.Add(frame(initialize, open, change, shutdown, `{"jsonrpc":"2.0","method":"exit"}`))
 	f.Add(frame(initialize, `{"jsonrpc":"2.0","id":"x","method":"nope","params":[]}`))

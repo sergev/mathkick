@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/diag"
-	k "goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	k "mathkick/kernel"
+	"mathkick/syntax"
 )
 
 func lit(n uint64) *k.Expr { return k.NatLitU(n) }

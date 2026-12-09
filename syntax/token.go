@@ -89,7 +89,7 @@ const (
 	SWITCH
 	TYPE
 	VAR
-	// Goproof's keywords.
+	// Mathkick's keywords.
 	AXIOM
 	DECREASING
 	EXISTS

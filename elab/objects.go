@@ -1,6 +1,6 @@
 package elab
 
-import "goproof/kernel"
+import "mathkick/kernel"
 
 // declareKernel adds the kernel declaration n to scope: a top-level object,
 // or a member of the namespace of its prefix, which must already be there.

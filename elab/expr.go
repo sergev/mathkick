@@ -1,9 +1,9 @@
 package elab
 
 import (
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // elab elaborates the terms of one declaration.

@@ -4,7 +4,7 @@ import (
 	"math/big"
 	"slices"
 
-	"goproof/kernel"
+	"mathkick/kernel"
 )
 
 // The linear normal form of simp on Nat and Int (§7.8): a sum of

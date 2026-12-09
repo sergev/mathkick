@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"goproof/syntax"
+	"mathkick/syntax"
 )
 
 // Severity is the kind of a diagnostic.

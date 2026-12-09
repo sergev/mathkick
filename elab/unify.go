@@ -3,9 +3,9 @@ package elab
 import (
 	"math/big"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 var bigOne = big.NewInt(1)

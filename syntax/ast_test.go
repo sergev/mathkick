@@ -148,7 +148,7 @@ func TestDump(t *testing.T) {
 
 func TestDumpPositions(t *testing.T) {
 	fset := NewFileSet()
-	f := fset.AddFile("a.gp", []byte("x + y"))
+	f := fset.AddFile("a.math", []byte("x + y"))
 	e := &Binary{
 		Span:  Span{f.Pos(0), f.Pos(5)},
 		Op:    Add,

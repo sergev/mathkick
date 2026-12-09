@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 func TestOrder(t *testing.T) {
@@ -20,7 +20,7 @@ func d(x T) Nat { 0 }
 axiom e() Prop
 `
 	fset := syntax.NewFileSet()
-	f, errs := syntax.ParseFile(fset, "x.gp", []byte(src))
+	f, errs := syntax.ParseFile(fset, "x.math", []byte(src))
 	if len(errs) > 0 {
 		t.Fatal(errs[0].Msg)
 	}

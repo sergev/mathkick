@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"slices"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // rewriter replaces the recursive calls in the body of a recursive

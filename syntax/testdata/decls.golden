@@ -1,5 +1,5 @@
 SourceFile @1:1-72:1
-  Filename: "testdata/decls.gp"
+  Filename: "testdata/decls.math"
   Doc: CommentGroup @1:1-1:51
     List:
       - Comment @1:1-1:51

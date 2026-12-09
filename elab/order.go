@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/syntax"
+	"mathkick/syntax"
 )
 
 // group is a strongly connected set of declarations (§6.2).

@@ -1,4 +1,4 @@
-// Package syntax is the frontend of Goproof: source positions, the lexer,
+// Package syntax is the frontend of Mathkick: source positions, the lexer,
 // the AST, and the parser (doc/Language_Specification.md, §3–§7). The AST is described in
 // doc/ast.asdl.
 //

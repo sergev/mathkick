@@ -1,4 +1,4 @@
--- Abstract syntax of Goproof source files (*.gp), following the EBNF of
+-- Abstract syntax of Mathkick source files (*.math), following the EBNF of
 -- doc/Language_Specification.md, whose section numbers are cited below.
 -- Tokens, layout, comments, parentheses, and the spelling of operators
 -- and literals are abstracted away.

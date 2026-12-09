@@ -6,11 +6,11 @@ import "embed"
 
 // Prelude holds the files of the package std/prelude.
 //
-//go:embed prelude/*.gp
+//go:embed prelude/*.math
 var Prelude embed.FS
 
 // FS holds the standard library: a directory per package, as "list" for
 // the package std/list.
 //
-//go:embed */*.gp
+//go:embed */*.math
 var FS embed.FS

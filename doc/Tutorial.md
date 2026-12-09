@@ -1,52 +1,52 @@
-# Goproof Tutorial
+# Mathkick Tutorial
 
-This tutorial is a first introduction to Goproof for Go programmers. Step by step, it writes functions, states facts about them, and proves those facts. The first example is small: doubling a number. The second is bigger: a tiny compiler for arithmetic expressions, proved correct. No knowledge of logic or proof assistants is assumed. Unfamiliar words are explained in [Terminology.md](Terminology.md), and every detail of the language is in [Language_Specification.md](Language_Specification.md) ("the spec").
+This tutorial is a first introduction to Mathkick for Go programmers. Step by step, it writes functions, states facts about them, and proves those facts. The first example is small: doubling a number. The second is bigger: a tiny compiler for arithmetic expressions, proved correct. No knowledge of logic or proof assistants is assumed. Unfamiliar words are explained in [Terminology.md](Terminology.md), and every detail of the language is in [Language_Specification.md](Language_Specification.md) ("the spec").
 
-Every example in this tutorial is checked by Goproof's tests, so you can copy it and it will work.
+Every example in this tutorial is checked by Mathkick's tests, so you can copy it and it will work.
 
-## 1. What Goproof is
+## 1. What Mathkick is
 
-In Go, you write a function and test it on a few inputs. A test can show a bug, but never its absence. In Goproof, you write a function and *prove* a property for *all* inputs. The checker verifies the proof, and if it accepts it, the property holds.
+In Go, you write a function and test it on a few inputs. A test can show a bug, but never its absence. In Mathkick, you write a function and *prove* a property for *all* inputs. The checker verifies the proof, and if it accepts it, the property holds.
 
 Three ideas make this work:
 
-- **Functions are mathematical.** A Goproof function has no side effects, no loops, and always terminates. It computes by recursion and `switch`.
+- **Functions are mathematical.** A Mathkick function has no side effects, no loops, and always terminates. It computes by recursion and `switch`.
 - **Statements are types.** `double(n) == n + n` is a type, called a *proposition*. A *proof* of it is a value of that type.
-- **Proofs are built by tactics.** You rarely write proof values by hand. Instead, a `theorem` contains *tactics*, commands like `induction` or `rewrite`, that build the proof step by step, while Goproof shows you what remains to prove.
+- **Proofs are built by tactics.** You rarely write proof values by hand. Instead, a `theorem` contains *tactics*, commands like `induction` or `rewrite`, that build the proof step by step, while Mathkick shows you what remains to prove.
 
-A small trusted *kernel* checks every definition and proof. The rest of Goproof only helps you write them:
+A small trusted *kernel* checks every definition and proof. The rest of Mathkick only helps you write them:
 
 ![From source file to checked proof. Only the kernel is trusted.](figures/tut_workflow.svg)
 
 ## 2. Getting started
 
-Goproof needs Go 1.24 or later. In the Goproof source tree, install the command:
+Mathkick needs Go 1.24 or later. In the Mathkick source tree, install the command:
 
 ```sh
-go install ./cmd/goproof
+go install ./cmd/mkick
 ```
 
-Like a Go program, a Goproof project is a *module*: a directory with a file `goproof.mod`. Each subdirectory is a *package*, and source files end in `.gp`.
+Like a Go program, a Mathkick project is a *module*: a directory with a file `mathkick.mod`. Each subdirectory is a *package*, and source files end in `.math`.
 
 ```sh
 mkdir hello && cd hello
-echo "module example.com/hello" > goproof.mod
+echo "module example.com/hello" > mathkick.mod
 ```
 
 Two commands do the work:
 
 ```sh
-goproof check .       # check the package in this directory
-goproof fmt -w .      # format the files, like gofmt
+mkick prove .       # check the package in this directory
+mkick fmt -w .      # format the files, like gofmt
 ```
 
-`goproof check` prints nothing but the output of directives such as `#eval` when everything is correct. Otherwise it prints errors, like the Go compiler: file, line, column, and message. For an unfinished proof, it also shows what is left to prove (§4.4). A package that checks is cached, so the next check is fast.
+`mkick prove` prints nothing but the output of directives such as `#eval` when everything is correct. Otherwise it prints errors, like the Go compiler: file, line, column, and message. For an unfinished proof, it also shows what is left to prove (§4.4). A package that checks is cached, so the next check is fast.
 
-An editor makes proofs much easier to write, because it shows the goals at the cursor as you type. For VS Code, build the extension with `make vscode` in the source tree, which needs npm, and install it with `code --install-extension vscode/goproof-*.vsix`. A panel beside the editor then shows the goals before and after the tactic at the cursor, errors appear as you type, and hovering over a name shows its type. Other editors can use the language server, `goproof lsp`, directly ([Editor.md](Editor.md)).
+An editor makes proofs much easier to write, because it shows the goals at the cursor as you type. For VS Code, build the extension with `make vscode` in the source tree, which needs npm, and install it with `code --install-extension vscode/mathkick-*.vsix`. A panel beside the editor then shows the goals before and after the tactic at the cursor, errors appear as you type, and hovering over a name shows its type. Other editors can use the language server, `mkick lsp`, directly ([Editor.md](Editor.md)).
 
 ## 3. First steps
 
-Put this in `hello/first.gp`:
+Put this in `hello/first.math`:
 
 ```go
 package hello
@@ -65,7 +65,7 @@ Things to notice:
 
 - **`Nat`** is the type of natural numbers: 0, 1, 2, and so on, without limit. There are no negative numbers in `Nat`, and `3 - 5` is `0`. For negative numbers there is `Int`.
 - **A function body is an expression.** There is no `return`: the body `{ n * n }` is the result. `if` is an expression too, and needs an `else`.
-- **Directives** start with `#`. `#eval` computes a value, `#check` prints a type, and `#reduce` simplifies a term as far as possible. They print when the package is checked. A computation can be too large for the machine: when the checker's memory nears its limit, 4GiB unless `goproof check -maxmem=size` says otherwise, the check stops with an error, `memory limit exceeded`. A computation that only runs long is stopped by `goproof check -timeout=10s`, with an error `time limit exceeded`.
+- **Directives** start with `#`. `#eval` computes a value, `#check` prints a type, and `#reduce` simplifies a term as far as possible. They print when the package is checked. A computation can be too large for the machine: when the checker's memory nears its limit, 4GiB unless `mkick prove -maxmem=size` says otherwise, the check stops with an error, `memory limit exceeded`. A computation that only runs long is stopped by `mkick prove -timeout=10s`, with an error `time limit exceeded`.
 
 ## 4. Example 1: doubling
 
@@ -82,7 +82,7 @@ func double(n Nat) Nat {
 }
 ```
 
-`double(3)` is `Succ(Succ(double(2)))`, and so on down to `double(0)`. The recursive call is on `k`, a part of `n`, so the recursion always ends. Goproof checks this: a function that might loop forever is rejected. Every case must be covered too, or the `switch` is an error.
+`double(3)` is `Succ(Succ(double(2)))`, and so on down to `double(0)`. The recursive call is on `k`, a part of `n`, so the recursion always ends. Mathkick checks this: a function that might loop forever is rejected. Every case must be covered too, or the `switch` is an error.
 
 ### 4.2 A first theorem
 
@@ -124,7 +124,7 @@ A proof by *induction* on `n` proves two things:
 
 Together they cover every number: 0 by the base case, then 1 from 0, 2 from 1, and so on. It is the proof-world twin of the recursive function.
 
-At each point of a proof, Goproof keeps a list of *goals*. A goal is what is left to prove, together with the *hypotheses* that may be used. Here is how the tactics transform the goals:
+At each point of a proof, Mathkick keeps a list of *goals*. A goal is what is left to prove, together with the *hypotheses* that may be used. Here is how the tactics transform the goals:
 
 ![The goals of DoubleAdd. Each tactic transforms the first goal, until none is left.](figures/tut_goals.svg)
 
@@ -155,20 +155,20 @@ theorem DoubleAdd(n Nat) double(n) == n + n {
 }
 ```
 
-Goproof reports the error, followed by the goal at that point, with its hypotheses and its target after `|-`:
+Mathkick reports the error, followed by the goal at that point, with its hypotheses and its target after `|-`:
 
 ```text
-first.gp:13:20: error: rfl: double(Nat.Succ(k)) and Nat.Succ(k) + Nat.Succ(k) are not definitionally equal
-first.gp:13:20: note: k Nat
-first.gp:13:20: note: ih double(k) == k + k
-first.gp:13:20: note: |- double(Nat.Succ(k)) == Nat.Succ(k) + Nat.Succ(k)
+first.math:13:20: error: rfl: double(Nat.Succ(k)) and Nat.Succ(k) + Nat.Succ(k) are not definitionally equal
+first.math:13:20: note: k Nat
+first.math:13:20: note: ih double(k) == k + k
+first.math:13:20: note: |- double(Nat.Succ(k)) == Nat.Succ(k) + Nat.Succ(k)
 ```
 
-In an editor with the extension, the goal panel shows the same goals as you move the cursor through the proof. Without one, to see the goals at any point of a proof that works, write `trace` there: it prints them in the same form, as a note, and changes nothing. A forgotten case is reported too ("missing case Succ"). And when you do not know a proof yet, write `sorry`: it closes any goal, and Goproof warns "declaration uses sorry", so the hole is not forgotten.
+In an editor with the extension, the goal panel shows the same goals as you move the cursor through the proof. Without one, to see the goals at any point of a proof that works, write `trace` there: it prints them in the same form, as a note, and changes nothing. A forgotten case is reported too ("missing case Succ"). And when you do not know a proof yet, write `sorry`: it closes any goal, and Mathkick warns "declaration uses sorry", so the hole is not forgotten.
 
 ### 4.5 Letting the machine work
 
-Arithmetic proofs are tedious, so Goproof has automation. `omega` proves linear facts about `Nat` and `Int` from the hypotheses: `+`, `-`, comparisons, and multiplication by constants. With `unfold`, which replaces a function by its definition, the step becomes:
+Arithmetic proofs are tedious, so Mathkick has automation. `omega` proves linear facts about `Nat` and `Int` from the hypotheses: `+`, `-`, comparisons, and multiplication by constants. With `unfold`, which replaces a function by its definition, the step becomes:
 
 <!-- continue -->
 ```go
@@ -244,7 +244,7 @@ The bigger example builds, in a few steps, the core of a compiler for arithmetic
 
 ### 6.1 Expressions as a type
 
-An expression is a number, a variable, a sum, or a product. In Go this would be an interface with four struct types. In Goproof it is one *inductive type*, with four constructors:
+An expression is a number, a variable, a sum, or a product. In Go this would be an interface with four struct types. In Mathkick it is one *inductive type*, with four constructors:
 
 ```go
 package calc
@@ -666,7 +666,7 @@ theorem Hinted(n Nat) 0 < n + 1 && True { auto }
 theorem Twice(x, y Nat, h x == y) x + 1 + 1 == y + 2 { simp * }
 ```
 
-When one of them fails, `goproof check -v` shows what it tried: the steps of `auto`, the rewrites of `simp`, and the cases of `omega`.
+When one of them fails, `mkick prove -v` shows what it tried: the steps of `auto`, the rewrites of `simp`, and the cases of `omega`.
 
 `simp` also knows that different constructors are never equal, and that equal constructors have equal fields. With `at h`, it simplifies a hypothesis instead of the goal:
 
@@ -684,28 +684,28 @@ Try automation first. When it fails, split the goal by hand with `cases`, `induc
 
 ## 9. Checking a proof again
 
-`goproof check` gives every declaration to a small trusted kernel, but the kernel runs inside a large program. To check a proof with the kernel alone, export it and give the file to `gpverify`, a separate program that contains only the kernel and a reader of the file:
+`mkick prove` gives every declaration to a small trusted kernel, but the kernel runs inside a large program. To check a proof with the kernel alone, export it and give the file to `mverify`, a separate program that contains only the kernel and a reader of the file:
 
 ```
-$ goproof export -o seq.gpx .
-$ gpverify seq.gpx
-seq.gpx: ok, 997 records
+$ mkick export -o seq.mathx .
+$ mverify seq.mathx
+seq.mathx: ok, 997 records
 ```
 
-The export holds the kernel's declarations of the package and of everything it imports, prelude included, and nothing else: no source code, and no tactics. `gpverify` checks each declaration again, in order. With `-axioms`, it lists the axioms a theorem depends on, and with `-show`, it prints the theorem's statement as the kernel sees it:
+The export holds the kernel's declarations of the package and of everything it imports, prelude included, and nothing else: no source code, and no tactics. `mverify` checks each declaration again, in order. With `-axioms`, it lists the axioms a theorem depends on, and with `-show`, it prints the theorem's statement as the kernel sees it:
 
 ```
-$ gpverify -axioms -show seq.gpx '"seq".DoubleTwo'
-seq.gpx: ok, 997 records
+$ mverify -axioms -show seq.mathx '"seq".DoubleTwo'
+seq.mathx: ok, 997 records
 "seq".DoubleTwo: none
 theorem "seq".DoubleTwo : Eq[1] Nat ("seq".Double 2) 4
 ```
 
-To ship a proof to someone who does not want to read it, write the statements alone, with `sorry` as their proofs, and export them too. `gpverify -expect statements.gpx seq.gpx` then checks that `seq.gpx` proves those statements, about the same definitions. [Export.md](Export.md) describes the format and the commands.
+To ship a proof to someone who does not want to read it, write the statements alone, with `sorry` as their proofs, and export them too. `mverify -expect statements.mathx seq.mathx` then checks that `seq.mathx` proves those statements, about the same definitions. [Export.md](Export.md) describes the format and the commands.
 
 ## 10. Where next
 
-You have seen the core of Goproof: inductive types, recursive functions, `switch`, theorems, induction, rewriting, generalizing, structures, interfaces, and automation. To go further:
+You have seen the core of Mathkick: inductive types, recursive functions, `switch`, theorems, induction, rewriting, generalizing, structures, interfaces, and automation. To go further:
 
 - **The examples** in [`examples/`](../examples/) cover every tactic and more of the language.
 - **The spec**, [Language_Specification.md](Language_Specification.md), defines everything precisely. Chapter 7 lists all tactics.

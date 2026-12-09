@@ -4,13 +4,13 @@ import (
 	"fmt"
 	"strings"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Deriving (§6.10). @derive(C, …) on a type T declares an instance T.C
-// of each class. The elaborator writes it as Goproof source, parses it,
+// of each class. The elaborator writes it as Mathkick source, parses it,
 // and elaborates it as the user's code, right after T is added, so the
 // kernel checks it as any other declaration:
 //

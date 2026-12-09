@@ -1,8 +1,8 @@
 package elab
 
 import (
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // registerSimps adds the @simp theorems of a checked group to the

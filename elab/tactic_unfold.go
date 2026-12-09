@@ -3,8 +3,8 @@ package elab
 import (
 	"strconv"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // unfold runs unfold (§7.4): each name in order, on the target or on the

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/syntax"
+	"mathkick/syntax"
 )
 
 // dump returns the AST of src without positions, and its comments.
@@ -58,11 +58,11 @@ func check(t *testing.T, name string, src []byte) []byte {
 }
 
 func sources(t *testing.T) []string {
-	files, _ := filepath.Glob("../examples/*.gp")
-	errFiles, _ := filepath.Glob("../examples/testdata/errors/*.gp")
+	files, _ := filepath.Glob("../examples/*.math")
+	errFiles, _ := filepath.Glob("../examples/testdata/errors/*.math")
 	for _, f := range errFiles {
 		switch filepath.Base(f) {
-		case "lexical.gp", "syntax.gp":
+		case "lexical.math", "syntax.math":
 		default:
 			files = append(files, f)
 		}
@@ -113,7 +113,7 @@ func TestFormat(t *testing.T) {
 		{"package p\nfunc f() Nat { 0xFF + 1_000 }\n", "package p\nfunc f() Nat { 0xFF + 1_000 }\n"},
 	}
 	for _, tt := range tests {
-		out := check(t, "x.gp", []byte(tt.src))
+		out := check(t, "x.math", []byte(tt.src))
 		if string(out) != tt.want {
 			t.Errorf("%q:\ngot\n%s\nwant\n%s", tt.src, out, tt.want)
 		}
@@ -121,7 +121,7 @@ func TestFormat(t *testing.T) {
 }
 
 func TestFormatErrors(t *testing.T) {
-	if _, err := Source("x.gp", []byte("package p\nfunc f( {")); err == nil {
+	if _, err := Source("x.math", []byte("package p\nfunc f( {")); err == nil {
 		t.Error("formatted a file with syntax errors")
 	}
 }

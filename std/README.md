@@ -1,6 +1,6 @@
 # The standard library
 
-The standard library is written in Goproof and embedded in the checker (`std.go`). The language specification lists its packages (§9) and the prelude's names (§6.13). This guide says where a definition or lemma goes, how to name it, and how to test it.
+The standard library is written in Mathkick and embedded in the checker (`std.go`). The language specification lists its packages (§9) and the prelude's names (§6.13). This guide says where a definition or lemma goes, how to name it, and how to test it.
 
 ## Prelude or package
 
@@ -61,6 +61,6 @@ A new axiom needs a reason in this table, and an entry in `allowed` in `std_test
 ## Testing
 
 - `go test ./std` checks each package with its imports: no errors, no `sorry`, and no axioms but those `allowed` lists.
-- `goproof check std/...` checks the whole library, as `make check` does.
+- `mkick prove std/...` checks the whole library, as `make check` does.
 - Each package has examples that use its main lemmas, in `examples/` or `elab/testdata/`, so that a change in a statement shows up where it is used.
-- Format with `goproof fmt`; `make lint` checks that `std` is formatted.
+- Format with `mkick fmt`; `make lint` checks that `std` is formatted.

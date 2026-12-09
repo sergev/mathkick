@@ -9,11 +9,11 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/limit"
+	"mathkick/limit"
 )
 
 func TestFormatting(t *testing.T) {
-	root := writeModule(t, map[string]string{"goproof.mod": "module example.com/t\n"})
+	root := writeModule(t, map[string]string{"mathkick.mod": "module example.com/t\n"})
 	c := newClient(t, Options{})
 	c.initialize()
 	format := func(uri string) json.RawMessage {
@@ -24,7 +24,7 @@ func TestFormatting(t *testing.T) {
 		}
 		return m.Result
 	}
-	uri := c.open(filepath.Join(root, "p", "p.gp"), "package p\n\nfunc  F() Nat {1}\n")
+	uri := c.open(filepath.Join(root, "p", "p.math"), "package p\n\nfunc  F() Nat {1}\n")
 	var edits []struct {
 		Range   Range
 		NewText string
@@ -59,10 +59,10 @@ theorem T(xs List[Nat], h xs.Length() > 0) nat.Dvd(1, xs.Length()) {
 	exact nat.OneDvd(xs.Length())
 }
 `
-	root := writeModule(t, map[string]string{"goproof.mod": "module example.com/t\n"})
+	root := writeModule(t, map[string]string{"mathkick.mod": "module example.com/t\n"})
 	c := newClient(t, Options{})
 	c.initialize()
-	path := filepath.Join(root, "p", "p.gp")
+	path := filepath.Join(root, "p", "p.math")
 	uri := c.open(path, text)
 	if ds := c.diagnostics(uri); len(ds) != 0 {
 		t.Fatalf("diagnostics:\n%s", messages(ds))
@@ -136,7 +136,7 @@ theorem T(xs List[Nat], h xs.Length() > 0) nat.Dvd(1, xs.Length()) {
 // TestCompletionExercises completes inside a proof of the exercises: the
 // hypotheses, and after a dot typed on a hypothesis, the list methods.
 func TestCompletionExercises(t *testing.T) {
-	path, _ := filepath.Abs("../examples/exercises/lists.gp")
+	path, _ := filepath.Abs("../examples/exercises/lists.math")
 	src, err := os.ReadFile(path)
 	if err != nil {
 		t.Fatal(err)

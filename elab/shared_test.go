@@ -4,8 +4,8 @@ import (
 	"sync"
 	"testing"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // The prelude, loaded once for the tests that check a package on it: each

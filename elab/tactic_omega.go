@@ -6,14 +6,14 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // omega (§7.8) refutes the hypotheses and the negated target, as linear
 // facts over the integers, by the Omega test (omega_search.go). The
 // certificate it finds is checked by the prelude's CheckSound
-// (omega.gp), whose Check the kernel evaluates.
+// (omega.math), whose Check the kernel evaluates.
 
 // oterm mirrors the prelude's Term.
 type oterm struct {

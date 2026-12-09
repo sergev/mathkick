@@ -8,7 +8,7 @@ from svg import Figure, LARGE, BLUE, GREEN, YELLOW, GRAY, GREY, RED
 
 def main():
     f = Figure(940, 330, LARGE)
-    f.box(20, 60, 110, 60, GRAY, "source\n.gp files", 10.5)
+    f.box(20, 60, 110, 60, GRAY, "source\n.math files", 10.5)
     f.box(170, 60, 140, 60, BLUE, "syntax\nscanner, parser", 10.5)
     f.box(350, 40, 200, 100, BLUE, "elab\nelaborator, instances,\nrecursion, tactics", 10.5)
     f.box(620, 60, 120, 60, GREEN, "kernel", 12, weight="bold")
@@ -23,7 +23,7 @@ def main():
     f.rect(605, 10, 325, 140, stroke=RED, width=1.5, dash="6,4", rx=6)
     f.text(767, 40, "trusted: checks every declaration", 10, fill=RED)
     # The cache.
-    f.box(350, 220, 200, 60, YELLOW, "cache\n.gpo entries", 10.5)
+    f.box(350, 220, 200, 60, YELLOW, "cache\n.matho entries", 10.5)
     f.curve(855, 120, 855, 250, 700, 250, 552, 250, dash="5,4")
     f.text(700, 240, "store", 9.5, fill=GREY)
     f.curve(550, 230, 600, 200, 650, 170, 670, 122)

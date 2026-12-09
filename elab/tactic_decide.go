@@ -4,8 +4,8 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // decidable returns an instance of Decidable[p], for p or, if it has none,

@@ -1,4 +1,4 @@
-// Package format prints Goproof source in its canonical style, as gofmt
+// Package format prints Mathkick source in its canonical style, as gofmt
 // does for Go (doc/Language_Specification.md, §4.6). The style has no options.
 package format
 
@@ -9,7 +9,7 @@ import (
 	"strings"
 	"text/tabwriter"
 
-	"goproof/syntax"
+	"mathkick/syntax"
 )
 
 // Source formats a source file. It fails if the file has syntax errors.

@@ -5,7 +5,7 @@
 
 from svg import Figure, LARGE, BLUE, GREEN, YELLOW, GRAY, GREY, RED
 
-COLS = [("goproof check", 80, GRAY), ("cache", 250, YELLOW), ("elab", 430, BLUE),
+COLS = [("mkick prove", 80, GRAY), ("cache", 250, YELLOW), ("elab", 430, BLUE),
         ("TypeChecker", 640, GREEN), ("Env", 840, GREEN)]
 
 
@@ -31,27 +31,27 @@ def main():
         y[0] += 26
 
     section("first run: cache miss")
-    msg("goproof check", "cache", "Load(path, key)")
-    msg("cache", "goproof check", "nil: no entry", ret=True)
-    msg("goproof check", "elab", "Check(files)")
+    msg("mkick prove", "cache", "Load(path, key)")
+    msg("cache", "mkick prove", "nil: no entry", ret=True)
+    msg("mkick prove", "elab", "Check(files)")
     msg("elab", "Env", "AddDefinition(double, λn. Nat.Add n n)")
     msg("Env", "elab", "nil; recorded", ret=True)
     msg("elab", "TypeChecker", "rfl: IsDefEq(double 2, 4)")
     msg("TypeChecker", "elab", "true: δ unfolds double, 2 + 2 computed", ret=True)
     msg("elab", "Env", "AddTheorem(DoubleTwo, Eq.Refl …)")
     msg("Env", "elab", "nil: checked again, recorded", ret=True)
-    msg("elab", "goproof check", "Package, no diagnostics", ret=True)
-    msg("goproof check", "Env", "Records()[start:]")
-    msg("Env", "goproof check", "2 records", ret=True)
-    msg("goproof check", "cache", "Store(entry)")
+    msg("elab", "mkick prove", "Package, no diagnostics", ret=True)
+    msg("mkick prove", "Env", "Records()[start:]")
+    msg("Env", "mkick prove", "2 records", ret=True)
+    msg("mkick prove", "cache", "Store(entry)")
     section("second run: cache hit")
-    msg("goproof check", "cache", "Load(path, key)")
-    msg("cache", "goproof check", "entry: records, view", ret=True)
-    msg("goproof check", "Env", "Replay(double)")
-    msg("Env", "goproof check", "nil: checked again", ret=True)
-    msg("goproof check", "Env", "Replay(DoubleTwo)")
-    msg("Env", "goproof check", "nil: checked again", ret=True)
-    msg("goproof check", "elab", "Restore(view)")
+    msg("mkick prove", "cache", "Load(path, key)")
+    msg("cache", "mkick prove", "entry: records, view", ret=True)
+    msg("mkick prove", "Env", "Replay(double)")
+    msg("Env", "mkick prove", "nil: checked again", ret=True)
+    msg("mkick prove", "Env", "Replay(DoubleTwo)")
+    msg("Env", "mkick prove", "nil: checked again", ret=True)
+    msg("mkick prove", "elab", "Restore(view)")
     f.write()
 
 

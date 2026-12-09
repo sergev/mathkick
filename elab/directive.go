@@ -8,8 +8,8 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // directives runs the directives of the package, in file order, after

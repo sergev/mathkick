@@ -9,8 +9,8 @@ import (
 // FuzzParse checks that the parser never panics, and that every node of an
 // accepted file has a valid, ordered position range.
 func FuzzParse(f *testing.F) {
-	files, _ := filepath.Glob("../examples/*.gp")
-	more, _ := filepath.Glob("testdata/*.gp")
+	files, _ := filepath.Glob("../examples/*.math")
+	more, _ := filepath.Glob("testdata/*.math")
 	for _, name := range append(files, more...) {
 		if src, err := os.ReadFile(name); err == nil {
 			f.Add(src)
@@ -18,7 +18,7 @@ func FuzzParse(f *testing.F) {
 	}
 	f.Fuzz(func(t *testing.T, src []byte) {
 		fset := NewFileSet()
-		file, errs := ParseFile(fset, "fuzz.gp", src)
+		file, errs := ParseFile(fset, "fuzz.math", src)
 		for _, e := range errs {
 			if !e.Pos.IsValid() {
 				t.Fatalf("error without position: %s", e.Msg)

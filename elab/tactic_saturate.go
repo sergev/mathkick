@@ -6,8 +6,8 @@ import (
 	"slices"
 	"sort"
 
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // saturate (§7.8) reasons forward. Its facts, the hypotheses and what

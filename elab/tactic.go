@@ -5,9 +5,9 @@ import (
 	"slices"
 	"strings"
 
-	"goproof/diag"
-	"goproof/kernel"
-	"goproof/syntax"
+	"mathkick/diag"
+	"mathkick/kernel"
+	"mathkick/syntax"
 )
 
 // Tactic proofs (§7). The proof state is a list of goals. A goal is a

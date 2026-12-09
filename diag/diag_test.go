@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/syntax"
+	"mathkick/syntax"
 )
 
 var update = flag.Bool("update", false, "update golden files")
@@ -36,8 +36,8 @@ func sample() *List {
 	fset := syntax.NewFileSet()
 	bsrc := "package p\n\ntheorem T(a, b Nat, h a == b) b == a {\n\texact h\n}\n"
 	asrc := "package p\n\nfunc nаt(x Nat) Nat { x }   // ℕ\nfunc f() Nat { 1.5 }"
-	b := fset.AddFile("proof.gp", []byte(bsrc))
-	a := fset.AddFile("a.gp", []byte(asrc))
+	b := fset.AddFile("proof.math", []byte(bsrc))
+	a := fset.AddFile("a.math", []byte(asrc))
 	at := func(f *syntax.File, src, s string) syntax.Pos { return f.Pos(strings.Index(src, s)) }
 	l := NewList(fset)
 	h := at(b, bsrc, "h\n")
@@ -70,7 +70,7 @@ func TestCount(t *testing.T) {
 		t.Errorf("got %d errors, %d warnings", l.ErrorCount(), l.Count(Warning))
 	}
 	fset := syntax.NewFileSet()
-	f := fset.AddFile("x.gp", []byte("abc"))
+	f := fset.AddFile("x.math", []byte("abc"))
 	l = NewList(fset)
 	l.AddSyntax([]*syntax.Error{{Pos: f.Pos(1), Msg: "bad"}})
 	if d := l.Diagnostics(); len(d) != 1 || d[0].Severity != Error || d[0].Msg != "bad" {

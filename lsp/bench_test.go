@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"goproof/limit"
+	"mathkick/limit"
 )
 
 // BenchmarkEdit measures a check after an edit, from the check before:
@@ -16,7 +16,7 @@ import (
 // the first function, which others use. Each iteration alternates between
 // the edited and the original text.
 func BenchmarkEdit(b *testing.B) {
-	for _, name := range []string{"../std/order/order.gp", "../std/nat/dvd.gp", "../examples/exercises/lists.gp"} {
+	for _, name := range []string{"../std/order/order.math", "../std/nat/dvd.math", "../examples/exercises/lists.math"} {
 		path, _ := filepath.Abs(name)
 		src, err := os.ReadFile(path)
 		if err != nil {
