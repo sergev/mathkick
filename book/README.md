@@ -27,7 +27,7 @@ Like the original, the book is licensed under the [Apache License 2.0](LICENSE).
 
 ## Building
 
-`make` in this directory builds `theorem_proving_in_mathkick.pdf`. It needs [pandoc](https://pandoc.org) and [typst](https://typst.app).
+`make` in this directory builds `Theorem_Proving_In_Mathkick.pdf`. It needs [pandoc](https://pandoc.org) and [typst](https://typst.app).
 
 Every example is checked by a test, together with the output shown in its comments:
 

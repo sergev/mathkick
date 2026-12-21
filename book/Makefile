@@ -5,7 +5,7 @@ PANDOC ?= pandoc
 
 # The book is one PDF, of the chapters in order. The styles are those of
 # the documents in doc/.
-BOOK     = theorem_proving_in_mathkick.pdf
+BOOK     = Theorem_Proving_In_Mathkick.pdf
 CHAPTERS = $(sort $(wildcard [0-9][0-9]_*.md))
 STYLES   = ../doc/style.typ book.typ
 FILTERS  = ../doc/pipes.lua links.lua
