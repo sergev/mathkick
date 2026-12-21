@@ -699,13 +699,17 @@ On the natural numbers and the integers, `simp` puts sums into a normal form: it
 
 You can also give `simp` the commutativity of an operation as a rule. It may seem that this is problematic, in that repeated application of it causes looping. But the simplifier detects identities that permute their arguments, and uses a technique known as *ordered rewriting*. This means that the system maintains an internal ordering of terms, and only applies the identity if doing so decreases the order.
 
+If an operation `f` is commutative and associative, give `simp` these two facts, together with *left commutativity*, which states `f(x, f(y, z)) == f(y, f(x, z))`. Then two expressions that are equivalent up to associativity and commutativity are rewritten to the same canonical form. The library has the three facts for the multiplication of natural numbers:
+
 ```go
-theorem Comm(f func(Nat, Nat) Nat, comm forall(x, y Nat) f(x, y) == f(y, x), x, y Nat) f(x, y) + 1 == 1 + f(y, x) {
-	simp comm
+theorem Ac(w, x, y, z Nat, p func(Nat) Prop, h p(x * y * z * w)) p(w * (z * (y * x))) {
+	simp Nat.MulComm, Nat.MulAssoc, Nat.MulLeftComm
+	simp Nat.MulComm, Nat.MulAssoc, Nat.MulLeftComm at h
+	exact h
 }
 ```
 
-For identities that need the commutativity and associativity of multiplication, use the tactic `ring` instead, which is described [below](#automation).
+For numbers, the tactic `ring`, which is described [below](#automation), also proves equations that mix products and sums.
 
 As in this example, you can give `simp` a list of facts to use, including general lemmas, local hypotheses, definitions to unfold, and compound expressions. They are added to the collection of identities that are used to simplify a term.
 
@@ -733,6 +737,12 @@ theorem Prop1(hp p) p && q <-> q { simp * }
 theorem Prop2(hp p) p || q { simp * }
 
 theorem Prop3(hp p, hq q) p && (q || r) { simp * }
+```
+
+In an implication, the simplifier rewrites both sides, and proves a conclusion that is one of the premises:
+
+```go
+theorem Premise(y Nat) forall(x Nat) x == 0 -> x + y == y { simp }
 ```
 
 One thing that makes the simplifier especially useful is that its capabilities can grow as a library develops. For example, suppose we define a list operation that symmetrizes its input by appending its reversal. Then for any list `xs`, `MkSymm(xs).Reverse()` is equal to `MkSymm(xs)`, which can easily be proved by unfolding the definition. We can then use this theorem to prove new results:

@@ -62,3 +62,16 @@ func useChoice() Nat { Choice[Nat](Nonempty.Intro[Nat](0)) }
 #eval True.Intro     // ERROR "cannot evaluate a proof"
 #eval Nat            // ERROR "cannot evaluate a type"
 #unknown             // ERROR "unknown directive #unknown"
+
+// An instance that does not exist is an error, unless its class has an
+// unsolved argument.
+#check -2                                   // ERROR "cannot find an instance of Neg\[Nat\]"
+#check func(A Type) { func(x A) { x + x } } // ERROR "cannot find an instance of Add\[A\]"
+#check Inhabited.Default()
+#check Int(-2)
+
+// A variable hides the declaration of its name (§6.4).
+var trans Nat
+
+#check trans
+#print trans // ERROR "#print needs the name of a declaration"

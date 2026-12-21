@@ -29,3 +29,6 @@ type Vec[A Type](n Nat) Type {
 Twice depends on no axioms
 Sorry depends on axioms: SorryAx
 useChoice depends on axioms: Choice
+Inhabited.Default : ?A
+-2 : Int
+trans : Nat

@@ -1,6 +1,7 @@
 package elab
 
 import (
+	"cmp"
 	"fmt"
 	"slices"
 	"strings"
@@ -47,6 +48,8 @@ type simpRun struct {
 	memo  map[*kernel.Expr]simpResult
 	log   []simpStep // with -v: the rewrites made
 	used  *simpUsage // for simp?, or nil
+
+	premises []*kernel.Expr // the proofs that under put in scope
 }
 
 // use records that the rule r rewrote something, for simp?.
@@ -424,7 +427,23 @@ func (s *simpRun) prop(p *kernel.Expr) (*kernel.Expr, *kernel.Expr) {
 	if u, h := s.decided(cur); h != nil {
 		proof, cur = iffTrans(p, cur, u, proof, h), u
 	}
+	if u, h := s.premise(cur); h != nil {
+		proof, cur = iffTrans(p, cur, u, proof, h), u
+	}
 	return cur, proof
+}
+
+// premise rewrites p to True if it is a premise of an implication that it
+// is in, as the second p of p -> q -> p.
+func (s *simpRun) premise(p *kernel.Expr) (*kernel.Expr, *kernel.Expr) {
+	for _, h := range s.premises {
+		if kernel.Equal(h.Type(), p) {
+			u := preludeConst("True")
+			s.step("premise", p, u)
+			return u, kernel.App(preludeConst("IffTrueIntro"), p, h)
+		}
+	}
+	return p, nil
 }
 
 // discharge proves the hypotheses among the parameters of a rule that
@@ -462,13 +481,22 @@ func (s *simpRun) discharge(params []*kernel.Expr) bool {
 }
 
 // ordersLinear reports whether the linear normal form orders the terms
-// of t, so that permutation rules leave it alone.
+// of t, so that permutation rules leave it alone. A product without a
+// literal factor is an atom to the normal form (reify).
 func (s *simpRun) ordersLinear(t *kernel.Expr) bool {
 	if _, ok := s.e.c.env.Lookup(kernel.MkName(preludePath, "Term", "NormEq")); !ok {
 		return false
 	}
 	kind := s.linArith(s.e.inferType(s.pos, t))
-	return kind != "" && isLinearHead(t, kind)
+	if kind == "" || !isLinearHead(t, kind) {
+		return false
+	}
+	f, args := kernel.AppArgs(t)
+	if isPrelude(f, "Nat.Mul") || shortName(f) == "Mul.mul" {
+		n := len(args)
+		return intValue(args[n-2]) != nil || intValue(args[n-1]) != nil
+	}
+	return true
 }
 
 // permutation reports whether an equation only permutes its parameters,
@@ -492,14 +520,57 @@ func (s *simpRun) permutation(lhs, rhs *kernel.Expr) bool {
 	return !kernel.Equal(lhs, rhs) && shape(lhs, rhs)
 }
 
-// termLess is a total order of terms, by size, then by their printing,
-// under which a permutation rule must decrease.
-func termLess(e *elab, a, b *kernel.Expr) bool {
-	sa, sb := termSize(a), termSize(b)
-	if sa != sb {
-		return sa < sb
+// termLess is an order of terms, under which a permutation rule must
+// decrease: by size, then by their parts, from left to right. So
+// f(x, f(y, z)) is less than f(f(y, z), x) and than f(f(x, y), z), and
+// commutativity does not undo associativity; and a term decreases when a
+// part of it does, so such rewrites end.
+func termLess(e *elab, a, b *kernel.Expr) bool { return termCompare(e, a, b) < 0 }
+
+// termCompare compares two terms by the order of termLess. Locals of the
+// same name are not told apart.
+func termCompare(e *elab, a, b *kernel.Expr) int {
+	if a == b {
+		return 0
 	}
-	return e.str(a) < e.str(b)
+	if c := cmp.Compare(termSize(a), termSize(b)); c != 0 {
+		return c
+	}
+	if a.Kind() != b.Kind() {
+		return cmp.Compare(termRank(a), termRank(b))
+	}
+	switch a.Kind() {
+	case kernel.KApp:
+		f, xs := kernel.AppArgs(a)
+		g, ys := kernel.AppArgs(b)
+		if c := cmp.Or(termCompare(e, f, g), cmp.Compare(len(xs), len(ys))); c != 0 {
+			return c
+		}
+		return slices.CompareFunc(xs, ys, func(x, y *kernel.Expr) int { return termCompare(e, x, y) })
+	case kernel.KLam, kernel.KPi:
+		return cmp.Or(termCompare(e, a.Type(), b.Type()), termCompare(e, a.Body(), b.Body()))
+	case kernel.KLet:
+		return cmp.Or(termCompare(e, a.Type(), b.Type()), termCompare(e, a.Value(), b.Value()), termCompare(e, a.Body(), b.Body()))
+	case kernel.KProj:
+		return cmp.Or(cmp.Compare(a.Index(), b.Index()), termCompare(e, a.Arg(), b.Arg()))
+	case kernel.KNatLit:
+		return a.Nat().Cmp(b.Nat())
+	case kernel.KBVar:
+		return cmp.Compare(a.Index(), b.Index())
+	}
+	return cmp.Compare(e.str(a), e.str(b))
+}
+
+// termRank orders terms of different kinds and the same size: literals
+// first.
+func termRank(t *kernel.Expr) int {
+	switch t.Kind() {
+	case kernel.KNatLit, kernel.KStrLit:
+		return 0
+	case kernel.KFVar, kernel.KConst:
+		return 1
+	}
+	return 2 + int(t.Kind())
 }
 
 func termSize(t *kernel.Expr) int {
@@ -666,17 +737,19 @@ func (s *simpRun) propCongr(p *kernel.Expr) (*kernel.Expr, *kernel.Expr) {
 // simplify further with it.
 func (s *simpRun) under(x *kernel.Expr, f func()) {
 	e := s.e
-	saved, memo := e.scope, s.memo
+	saved, memo, premises := e.scope, s.memo, s.premises
 	e.scope = append(slices.Clone(e.scope), binding{name: x.Name(), fvar: x})
 	if e.isProp(&syntax.Name{}, x.Type()) {
 		s.memo = map[*kernel.Expr]simpResult{}
+		s.premises = append(slices.Clone(premises), x)
 	}
-	defer func() { e.scope, s.memo = saved, memo }()
+	defer func() { e.scope, s.memo, s.premises = saved, memo, premises }()
 	f()
 }
 
 // implication rewrites a -> b: b with the rewritten a as a hypothesis,
-// by ImpCongrCtx, unless the result would mention it.
+// by ImpCongrCtx, unless the result would mention it. If b becomes True,
+// so does the implication, by ImpTrue.
 func (s *simpRun) implication(p *kernel.Expr) (*kernel.Expr, *kernel.Expr) {
 	e := s.e
 	a, b := p.Type(), p.Body()
@@ -697,7 +770,11 @@ func (s *simpRun) implication(p *kernel.Expr) (*kernel.Expr, *kernel.Expr) {
 		ha = kernel.App(preludeConst("IffRefl"), a)
 	}
 	q := kernel.Pi(p.Name(), p.Info(), a2, b2)
-	return q, kernel.App(preludeConst("ImpCongrCtx"), a, b, a2, b2, ha, e.lamOver([]*kernel.Expr{hx}, hb))
+	h := kernel.App(preludeConst("ImpCongrCtx"), a, b, a2, b2, ha, e.lamOver([]*kernel.Expr{hx}, hb))
+	if _, ok := e.c.env.Lookup(kernel.MkName(preludePath, "ImpTrue")); ok && isPrelude(b2, "True") {
+		return b2, iffTrans(p, q, b2, h, kernel.App(preludeConst("ImpTrue"), a2))
+	}
+	return q, h
 }
 
 // forall rewrites the body of forall(x A) p(x), by ForallCongr.

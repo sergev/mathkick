@@ -62,6 +62,13 @@ func (e *elab) directive(d *syntax.Directive) {
 		t, ty := e.elab(d.Arg, nil)
 		e.resume(true)
 		e.solvePostponed()
+		// Report the instances that do not exist. One whose class has
+		// unsolved arguments is an argument like the others.
+		e.synthInstances(false)
+		e.instProblems = slices.DeleteFunc(e.instProblems, func(p instProblem) bool {
+			return e.hasMeta(e.instantiate(p.m.Type()))
+		})
+		e.synthInstances(true)
 		if e.failed {
 			panic(bailout{})
 		}
@@ -109,10 +116,14 @@ func (e *elab) directive(d *syntax.Directive) {
 }
 
 // declName returns the object that x names, if x is the bare name of a
-// declaration, or of a member of a type's namespace.
+// declaration, or of a member of a type's namespace. A variable hides the
+// declaration of its name (§6.4).
 func (e *elab) declName(x syntax.Expr) *Object {
 	switch x := x.(type) {
 	case *syntax.Name:
+		if e.local(x.Name) != nil {
+			return nil
+		}
 		return e.c.lookup(x.Name)
 	case *syntax.Select:
 		if n, ok := e.isImportName(x.X); ok {

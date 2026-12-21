@@ -31,10 +31,7 @@ theorem connectives(a Prop, h a) (a && True) || False {
 
 theorem bools(b Bool) and(b, true) == b && (False || True) { simp }
 
-theorem implication(a Prop) (True -> a) -> a {
-	simp
-	exact func(x a) { x }
-}
+theorem implication(a Prop) (True -> a) -> a { simp }
 
 theorem negation(n Nat) !(add(n, Zero) == n) <-> False { simp }
 
@@ -135,3 +132,22 @@ theorem TwiceDef(n Nat) twice(n) == n + n { rfl }
 
 // Equivalences with True and False.
 theorem IffTrueFalse(p Prop, hp p) (p <-> True) && ((1 == 2) <-> False) { simp hp }
+
+// Ordered rewriting: with left commutativity, commutativity and
+// associativity give one form, and do not undo each other.
+theorem Canonical(
+	f func(Nat, Nat) Nat,
+	c forall(x, y Nat) f(x, y) == f(y, x),
+	a forall(x, y, z Nat) f(f(x, y), z) == f(x, f(y, z)),
+	l forall(x, y, z Nat) f(x, f(y, z)) == f(y, f(x, z)),
+	w, x, y, z Nat,
+) f(f(x, y), f(z, w)) == f(f(w, z), f(y, x)) {
+	simp c, a, l
+}
+
+// A premise proves the conclusion, with no rules.
+theorem Same(p Prop) p -> p { simp only }
+theorem First(p, q Prop) p -> q -> p { simp }
+theorem Both(p, q, r Prop) p -> q -> r -> q && p { simp }
+theorem SameEq(y Nat) forall(x Nat) x == 0 -> x + y == y { simp }
+theorem UnderForall(p Prop) p -> forall(x Nat) x == x && p { simp }

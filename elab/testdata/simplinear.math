@@ -34,5 +34,17 @@ theorem CancelLe(a, b Int, h a <= b) a + 1 + b <= b + b + 1 {
 // Commutativity does not loop against the normal form.
 theorem Comm(a, b, c Nat, h1 a == b + 1, h2 c == 1 + b) a == c { simp h1, h2, Nat.AddComm }
 
+// A product of atoms is an atom of the normal form, which commutativity
+// orders; a product with a literal is not.
+theorem MulComm(x, y Nat) x * y == y * x { simp Nat.MulComm }
+theorem MulCommInt(i, j, k Int) i*j - k == j*i - k { simp Int.MulComm }
+theorem MulInSum(x, y, z Nat) (x+y)*z + 1 == 1 + z*(y+x) { simp Nat.MulComm }
+theorem MulCanonical(w, x, y, z Nat) w * x * (y*z) == z * (y*(x*w)) {
+	simp Nat.MulComm, Nat.MulAssoc, Nat.MulLeftComm
+}
+theorem MulLiterals(x, y Nat) x * 2 * y * 3 == 6 * (y*x) {
+	simp Nat.MulComm, Nat.MulAssoc, Nat.MulLeftComm
+}
+
 #axioms Collect
 #axioms IntCollect
