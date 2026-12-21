@@ -1,5 +1,3 @@
-package examples
-
 // Addition and multiplication on Nat, defined by structural recursion on
 // the second argument, as in Peano arithmetic.
 

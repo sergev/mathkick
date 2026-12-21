@@ -1,5 +1,3 @@
-package p
-
 // The rest of the arguments, f(a, ...) (§5.4), and of a destructuring,
 // a, ... := v (§7.3).
 

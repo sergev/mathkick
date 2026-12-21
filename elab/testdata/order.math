@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // Recursion that does not terminate.
 func f(n Nat) Nat { f(n) } // ERROR "cannot prove termination of f"
 

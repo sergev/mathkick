@@ -1,5 +1,4 @@
 // Package list defines functions on lists, and proves facts about them.
-package list
 
 import "std/fin"
 

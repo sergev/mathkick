@@ -1,5 +1,3 @@
-package p
-
 // Well-founded recursion with decreasing clauses (§6.9).
 
 func half(n Nat) Nat decreasing n {

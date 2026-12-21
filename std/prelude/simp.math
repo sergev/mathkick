@@ -1,5 +1,3 @@
-package prelude
-
 // The basic laws of the default simp set (spec §7.8).
 
 var (

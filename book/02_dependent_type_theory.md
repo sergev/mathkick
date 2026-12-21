@@ -369,7 +369,7 @@ A variable stays in scope until the end of the file, and is not visible in the o
 
 ## Namespaces and packages
 
-Definitions are grouped in *packages*, as in Go. A package is a directory of files that start with the same `package` clause. Another package can use its exported names, those that start with a capital letter, after importing it:
+Definitions are grouped in *packages*, as in Go. A package is a directory of files, and is named after the directory. Another package can use its exported names, those that start with a capital letter, after importing it:
 
 ```go
 import "std/list"

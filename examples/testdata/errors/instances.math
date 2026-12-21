@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 type Pointed[A Type] interface {
 	point A
 }

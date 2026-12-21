@@ -1,5 +1,4 @@
 // Package eq proves facts about equality, beyond the prelude's.
-package eq
 
 var (
 	[u, v, w Level]

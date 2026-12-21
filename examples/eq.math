@@ -1,5 +1,3 @@
-package examples
-
 var [A, B Type]
 var [a, b, c A]
 

@@ -246,8 +246,6 @@ The elaborator's metavariables are free variables that it owns. The kernel sees 
 Take a package with one function and one theorem:
 
 ```go
-package seq
-
 func double(n Nat) Nat { n + n }
 
 theorem DoubleTwo() double(2) == 4 { rfl }

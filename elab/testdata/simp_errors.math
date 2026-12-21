@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // simp (§7.8).
 theorem noProgress(n, m Nat) n == m + 1 {
 	simp // ERROR "simp made no progress"

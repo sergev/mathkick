@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // §6.10: the left side of a @simp theorem may not be a parameter.
 @simp // ERROR "@simp anything: its left side is a parameter"
 theorem anything(p Prop, h p) p { exact h }

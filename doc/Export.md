@@ -117,11 +117,9 @@ The export of `std/...` and the examples, about 2,000 records, is 2.6 MB in 116,
 
 ### 3.6 An example
 
-Take a package `two` with two declarations:
+Take a package `two`, a directory of that name outside a module, with two declarations:
 
 ```go
-package two
-
 func Double(n Nat) Nat { n + n }
 
 theorem DoubleTwo() Double(2) == 4 { rfl }

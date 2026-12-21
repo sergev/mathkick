@@ -1,5 +1,3 @@
-package systeme
-
 // The inference rules used. Lean's conjunctions of hypotheses are
 // separate parameters. The rules that conclude facts are @forward, for
 // saturate; the constructions, which conclude exists, are not.

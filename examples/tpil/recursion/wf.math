@@ -1,6 +1,5 @@
 // Theorem Proving in Lean 4, "Induction and Recursion": well-founded
 // recursion, and mutual and nested recursion.
-package recursion
 
 // Well-founded recursion by hand: WellFounded.Fix over Nat's <.
 

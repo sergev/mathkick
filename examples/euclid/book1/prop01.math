@@ -1,6 +1,5 @@
 // Package book1 is Book I of Euclid's Elements, after Elements/Book1 of
 // Elements-of-Euclid, in the axioms of System E.
-package book1
 
 import . "euclid/systeme"
 

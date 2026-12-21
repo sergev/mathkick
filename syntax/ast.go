@@ -23,19 +23,16 @@ func (s Span) End() Pos { return s.To }
 
 // A Package is the files of a package, in order of their names.
 type Package struct {
-	Name  string
 	Files []*SourceFile
 }
 
 // A SourceFile is a parsed file. Comments holds every comment of the file
 // in source order, including doc comments, which are also attached to the
-// nodes they document.
+// nodes they document. Doc documents the package (§4.1).
 type SourceFile struct {
 	Span
 	Filename string
 	Doc      *CommentGroup
-	Package  Pos // the keyword
-	Name     *Ident
 	Imports  []*ImportDecl
 	Decls    []Decl
 	Comments []*CommentGroup

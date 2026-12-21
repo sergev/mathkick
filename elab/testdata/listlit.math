@@ -1,5 +1,3 @@
-package listlit
-
 // List literals (§5.9).
 
 type Color inductive {

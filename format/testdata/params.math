@@ -1,5 +1,4 @@
 // Comments in parameter lists stay in them.
-package params
 
 theorem Empty(// none
 ) 0 == 0 { rfl }

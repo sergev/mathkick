@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // §8.4: a proof of an existential cannot be taken apart to compute data.
 func witness(h exists(n Nat) n > 0) Nat {
 	n, _ := h // ERROR "Prop"

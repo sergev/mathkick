@@ -1,5 +1,3 @@
-package prelude
-
 // The classes behind operators and numerals (spec §5.7, §5.8). On Nat,
 // the operators are the built-in functions directly; these instances
 // are defined as them, so the two agree.

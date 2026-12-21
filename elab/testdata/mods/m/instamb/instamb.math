@@ -1,7 +1,5 @@
 // errorcheck
 
-package instamb
-
 import (
 	"example.com/m/cls"
 	"example.com/m/insta"

@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // §6.9: recursion that never decreases.
 func loop(n Nat) Nat {
 	loop(n) // ERROR "termination"

@@ -1,5 +1,4 @@
 // Theorem Proving in Lean 4, "Propositions and Proofs", exercises.
-package props
 
 import "std/classical"
 

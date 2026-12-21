@@ -1,0 +1,3 @@
+// errorcheck
+
+import "example.com/m/my-lemmas" // ERROR "needs a name: my-lemmas is not an identifier"

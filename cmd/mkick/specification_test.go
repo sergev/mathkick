@@ -27,14 +27,12 @@ var documents = []string{
 // their directives must also be what the directives print.
 const chapters = "../../book/[0-9][0-9]_*.md"
 
-// A specBlock is a ```go block of a document, with the package
-// clause added if it has none.
+// A specBlock is a ```go block of a document.
 type specBlock struct {
-	line   int    // of the opening fence
-	mode   string // "", "fragment", "errors", or "continue"
-	src    string
-	offset int      // lines added before the block's first line
-	parts  []string // the fenced blocks it is made of
+	line  int    // of the opening fence
+	mode  string // "", "fragment", "errors", or "continue"
+	src   string
+	parts []string // the fenced blocks it is made of
 }
 
 var blockMode = regexp.MustCompile(`^<!-- (fragment|errors|continue) -->$`)
@@ -76,10 +74,6 @@ func specBlocks(t *testing.T, doc string) []*specBlock {
 			continue
 		}
 		b := &specBlock{line: start + 1, mode: mode, src: src, parts: []string{src}}
-		if !strings.HasPrefix(strings.TrimSpace(src), "package ") && !strings.Contains(src, "\npackage ") {
-			b.src = "package spec\n\n" + src
-			b.offset = 2
-		}
 		blocks = append(blocks, b)
 		last = b
 	}
@@ -161,16 +155,15 @@ func checkDocument(t *testing.T, doc string, pc *preludeCache, output bool) {
 		}
 		where := fmt.Sprintf("%s:%d", doc, b.line)
 		for _, p := range b.parts {
-			src := "package spec\n\n" + p
-			if out, err := gpformat.Source("spec.math", []byte(src)); err == nil && string(out) != src {
-				t.Errorf("%s: not formatted; want:\n%s", where, strings.TrimPrefix(string(out), "package spec\n\n"))
+			if out, err := gpformat.Source("spec.math", []byte(p)); err == nil && string(out) != p {
+				t.Errorf("%s: not formatted; want:\n%s", where, out)
 			}
 		}
 		var out bytes.Buffer
 		var fset *syntax.FileSet
 		list := (*diag.List)(nil)
 		file := "spec.math"
-		if strings.Contains(b.src, "\nimport ") {
+		if strings.Contains("\n"+b.src, "\nimport ") {
 			// Imports need the loader.
 			dir := t.TempDir()
 			file = filepath.Join(dir, "spec.math")
@@ -227,7 +220,7 @@ func checkDocument(t *testing.T, doc string, pc *preludeCache, output bool) {
 			line := fset.Position(d.Pos).Line
 			got[line] = append(got[line], d)
 		}
-		mdLine := func(line int) int { return b.line + line - b.offset }
+		mdLine := func(line int) int { return b.line + line }
 		for line, w := range want {
 			found := false
 			for _, d := range got[line] {

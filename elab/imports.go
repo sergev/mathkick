@@ -55,6 +55,12 @@ func (c *checker) collectImports(f *syntax.SourceFile) {
 					continue // for its instances only (§6.8), which are candidates
 				}
 				is.name = n.Name.Name
+			default:
+				if !syntax.IsIdent(is.name) {
+					c.errorf(s.PathPos, "import of %q needs a name: %s is not an identifier", s.Path, is.name).
+						Notef(s.PathPos, "write it as: import name %s", s.PathText)
+					continue
+				}
 			}
 			if is.name != "" {
 				if prev := fs.byName[is.name]; prev != nil {

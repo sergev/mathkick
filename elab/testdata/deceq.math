@@ -1,6 +1,5 @@
 // Decidable equality: lists, built-in types, and the instances derived
 // for structures (§6.7.3).
-package deceq
 
 type Point struct {
 	x, y Nat

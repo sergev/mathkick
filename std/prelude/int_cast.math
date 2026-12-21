@@ -1,5 +1,3 @@
-package prelude
-
 // Natural numbers as integers: Int.OfNat preserves +, *, and the order
 // definitionally or by these laws, and - where it does not truncate.
 

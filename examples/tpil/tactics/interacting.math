@@ -1,6 +1,5 @@
 // Theorem Proving in Lean 4, chapters "The Conversion Tactic Mode" and
 // "Interacting with Lean": their goals, without conv and sections.
-package tactics
 
 // Conv: rewriting at a chosen position. Mathkick has no conv mode, so a
 // rule given its arguments picks the subterm.

@@ -1,5 +1,3 @@
-package p
-
 // Functions, theorems, axioms, and aliases, explicit as M4 needs.
 
 func double(n Nat) Nat { Nat.Add(n, n) }

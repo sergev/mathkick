@@ -1,5 +1,3 @@
-package p
-
 // induction x using r (§7.5).
 
 // Strong induction on Nat, as an eliminator.

@@ -195,7 +195,7 @@ func checkPaths(fset *syntax.FileSet, paths []string, opts checkOptions, stdout 
 		}
 		var buf bytes.Buffer
 		start, errs := len(env.Records()), diags.Len()
-		pkg := elab.Check(fset, p.Files, env, &elab.Config{Path: p.Path, Universe: prelude, Imports: imports, Out: &buf, Interrupt: interrupt, Begin: begin, Time: timeDecl, Verbose: opts.verbose}, diags)
+		pkg := elab.Check(fset, p.Files, env, &elab.Config{Path: p.KernelPath(), Universe: prelude, Imports: imports, Out: &buf, Interrupt: interrupt, Begin: begin, Time: timeDecl, Verbose: opts.verbose}, diags)
 		out.Write(buf.Bytes())
 		if pkg.Interrupted {
 			pkg = nil // its importers see no package, as for one that failed to load

@@ -1,5 +1,3 @@
-package examples
-
 // Vectors: lists whose length is part of the type. The parameter A is the
 // same for all constructors; the index n varies.
 type Vec[A Type] inductive(n Nat) {

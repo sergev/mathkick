@@ -1,5 +1,3 @@
-package p
-
 // subst and injection (§7.4).
 
 // h : t == v: v is replaced by t.

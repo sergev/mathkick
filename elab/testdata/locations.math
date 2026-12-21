@@ -1,5 +1,3 @@
-package p
-
 // Locations: at h, |-, and at * (§7.8).
 
 func double(n Nat) Nat { n + n }

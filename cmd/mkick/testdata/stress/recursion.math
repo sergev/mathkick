@@ -1,6 +1,5 @@
 // Package stress is a benchmark of checking: deep recursion, large
 // decide and omega goals, and long simp chains (cmd/mkick/bench_test.go).
-package stress
 
 // Structural recursion, unary, with the kernel's literal arithmetic.
 func sum(n Nat) Nat {

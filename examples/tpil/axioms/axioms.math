@@ -1,7 +1,6 @@
 // Theorem Proving in Lean 4, chapter "Axioms and Computation". The axioms
 // are those of the standard library: Propext (std/logic), Quot.Sound
 // (built in), and Choice (std/classical).
-package axioms
 
 import (
 	"std/classical"

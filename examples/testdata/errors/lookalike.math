@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // §4.4.1: an identifier that mixes Cyrillic with Latin letters.
 func nаt(x Nat) Nat { x } // WARNING "mixes Cyrillic"
 

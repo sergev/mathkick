@@ -163,10 +163,10 @@ func TestSession(t *testing.T) {
 		t.Errorf("initialize result: %s", m.Result)
 	}
 	uri := "file:///tmp/a.math"
-	c.notify("textDocument/didOpen", map[string]any{"textDocument": map[string]any{"uri": uri, "languageId": "mathkick", "version": 1, "text": "package a\n"}})
+	c.notify("textDocument/didOpen", map[string]any{"textDocument": map[string]any{"uri": uri, "languageId": "mathkick", "version": 1, "text": "// text a\n"}})
 	c.notify("textDocument/didChange", map[string]any{
 		"textDocument":   map[string]any{"uri": uri, "version": 2},
-		"contentChanges": []any{map[string]any{"text": "package b\n"}},
+		"contentChanges": []any{map[string]any{"text": "// text b\n"}},
 	})
 	c.notify("textDocument/didChange", map[string]any{
 		"textDocument": map[string]any{"uri": uri, "version": 3},
@@ -197,7 +197,7 @@ func TestDocumentStore(t *testing.T) {
 			t.Fatalf("%s: %v", method, err)
 		}
 	}
-	call("textDocument/didOpen", map[string]any{"textDocument": map[string]any{"uri": uri, "version": 1, "text": "package a\n"}})
+	call("textDocument/didOpen", map[string]any{"textDocument": map[string]any{"uri": uri, "version": 1, "text": "// text a\n"}})
 	call("textDocument/didChange", map[string]any{
 		"textDocument": map[string]any{"uri": uri, "version": 2},
 		"contentChanges": []any{
@@ -206,7 +206,7 @@ func TestDocumentStore(t *testing.T) {
 		},
 	})
 	d := s.document(uri)
-	if d == nil || d.Text != "package bc\n// 😀\n" || d.Version != 2 || d.Path != "/tmp/a.math" {
+	if d == nil || d.Text != "// text bc\n// 😀\n" || d.Version != 2 || d.Path != "/tmp/a.math" {
 		t.Fatalf("document after changes: %+v", d)
 	}
 	call("textDocument/didClose", map[string]any{"textDocument": map[string]any{"uri": uri}})

@@ -1,5 +1,3 @@
-package prelude
-
 // Division and remainder: n == d * (n / d) + n % d, and n % d < d for
 // d > 0. Nat.DivAux and Nat.ModAux subtract d while it fits, with n + 1
 // steps of fuel (§5.7).

@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 theorem notTrue(a Nat) a < a {
 	omega // ERROR "omega could not prove the goal from the facts"
 }

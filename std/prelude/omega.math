@@ -1,5 +1,3 @@
-package prelude
-
 // The reflected linear arithmetic behind the tactic omega (spec §7.8).
 // The tactic states its facts as terms over atoms, whose Denote is the
 // user's expression definitionally, turns them into linear combinations

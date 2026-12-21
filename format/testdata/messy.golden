@@ -1,6 +1,5 @@
 // Messy input: odd spacing, Unicode, comments everywhere.
 
-package messy
 import "std/nat"
 
 // f does things.

@@ -1,6 +1,5 @@
 // Package prod proves facts about pairs and dependent pairs, and defines
 // Swap and Map on pairs.
-package prod
 
 var (
 	[u, v, w, w2 Level]

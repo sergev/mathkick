@@ -8,4 +8,3 @@
 //	sets.math     the distributive and De Morgan laws, set-builder notation (std/set)
 //	orders.math   min, max, trichotomy, and calc (std/order)
 //	simp.math     goals of each package that simp closes alone
-package exercises

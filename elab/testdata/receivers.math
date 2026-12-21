@@ -1,5 +1,3 @@
-package p
-
 // Receivers written with the operators that denote prelude types (§6.5).
 var (
 	[u Level]

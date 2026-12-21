@@ -46,7 +46,7 @@ func TestNestedOccurrences(t *testing.T) {
 		{"type T inductive { Mk(o Prod[T, U], u U) }\ntype U inductive { Mk(xs List[T]) }", "Prod[T, U]; List[T]"},
 	} {
 		got = nil
-		checkString(t, "package p\n\n"+tc.src+"\n")
+		checkString(t, ""+tc.src+"\n")
 		if !strings.Contains(strings.Join(got, "|"), tc.want) {
 			t.Errorf("%s: got %q, want %q", tc.src, got, tc.want)
 		}
@@ -62,7 +62,7 @@ func TestNestedErrors(t *testing.T) {
 		{"type T inductive { Mk(h Exists[T, func(t T) { True }]) }", "Exists eliminates only into Prop"},
 		{"type T inductive(B Type) { Mk : T(List[T(Nat)]) }", "in an index of T"},
 	} {
-		ds := checkString(t, "package p\n\n"+tc.src+"\n")
+		ds := checkString(t, ""+tc.src+"\n")
 		var msgs []string
 		for _, d := range ds {
 			msgs = append(msgs, d.Msg)

@@ -1,5 +1,3 @@
-package p
-
 // Structural recursion (§6.9).
 
 func add(m, n Nat) Nat {

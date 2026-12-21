@@ -1,5 +1,3 @@
-package p
-
 // The prelude's well-founded recursion (§6.9) needs no axioms.
 #axioms NatLtWf
 #axioms LexWf

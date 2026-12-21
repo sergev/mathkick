@@ -34,8 +34,8 @@ func golden(t *testing.T, name string, got []byte) {
 // sample builds diagnostics out of order, over two files.
 func sample() *List {
 	fset := syntax.NewFileSet()
-	bsrc := "package p\n\ntheorem T(a, b Nat, h a == b) b == a {\n\texact h\n}\n"
-	asrc := "package p\n\nfunc nаt(x Nat) Nat { x }   // ℕ\nfunc f() Nat { 1.5 }"
+	bsrc := "theorem T(a, b Nat, h a == b) b == a {\n\texact h\n}\n"
+	asrc := "func nаt(x Nat) Nat { x }   // ℕ\nfunc f() Nat { 1.5 }"
 	b := fset.AddFile("proof.math", []byte(bsrc))
 	a := fset.AddFile("a.math", []byte(asrc))
 	at := func(f *syntax.File, src, s string) syntax.Pos { return f.Pos(strings.Index(src, s)) }

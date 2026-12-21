@@ -91,6 +91,26 @@ type Package struct {
 	Dir     string // its directory, or for the standard library, "std/<name>"
 	Files   []*syntax.SourceFile
 	Imports []Import // in the order of the files, each path once
+
+	name string // the name that stands for a missing Path in the kernel
+}
+
+// NoName is the name of a package without an import path, if its
+// directory does not give it one.
+const NoName = "main"
+
+// KernelPath returns the package's path in kernel names (§8.9): its import
+// path, or outside a module, the name of its directory. Files named one by
+// one have the same path in every directory, so that their exports can be
+// compared.
+func (p *Package) KernelPath() string {
+	switch {
+	case p.Path != "":
+		return p.Path
+	case p.name != "":
+		return p.name
+	}
+	return NoName
 }
 
 // Import is an import of a package.
@@ -125,7 +145,7 @@ const StdPrefix = "std/"
 // ImportPath returns the import path of the package in dir: in the
 // module, the module path and dir relative to the root; in a standard
 // library directory on disk, as std/nat, "std/nat". Otherwise it is "",
-// and the package name serves (§8.9).
+// and KernelPath gives a name (§8.9).
 func (l *Loader) ImportPath(dir string) string {
 	abs, err := filepath.Abs(dir)
 	if err != nil {
@@ -187,6 +207,9 @@ func (l *Loader) LoadDir(dir string) *Package {
 		return nil
 	}
 	p := &Package{Path: ip, Dir: dir}
+	if abs, err := filepath.Abs(dir); err == nil && syntax.IsIdent(filepath.Base(abs)) {
+		p.name = filepath.Base(abs)
+	}
 	for _, name := range names {
 		src, err := l.readFile(name)
 		if err != nil {

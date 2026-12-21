@@ -1,5 +1,3 @@
-package instover
-
 import (
 	"example.com/m/cls"
 	"example.com/m/insta"

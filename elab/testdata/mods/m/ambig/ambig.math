@@ -1,7 +1,5 @@
 // errorcheck
 
-package ambig
-
 import (
 	"example.com/m/lib"
 	"example.com/m/lib2"

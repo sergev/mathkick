@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // Redeclarations, at package level and in a type's namespace.
 axiom A() Prop
 axiom A() Prop // ERROR "A redeclared in this package"

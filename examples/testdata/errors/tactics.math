@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 var [P, Q Prop]
 
 type Even inductive(n Nat) Prop {

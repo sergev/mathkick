@@ -1,5 +1,3 @@
-package exercises
-
 import "std/nat"
 
 // Gauss: twice the sum of 0, …, n is n(n + 1).

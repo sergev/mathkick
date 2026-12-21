@@ -2,7 +2,6 @@
 // arithmetic and order, and their laws: Rat is a Field and a
 // LinearOrderedField of the prelude, so that ring and linarith work on it
 // (spec §9).
-package rat
 
 import "std/nat"
 

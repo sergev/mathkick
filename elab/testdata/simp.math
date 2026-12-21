@@ -1,5 +1,3 @@
-package p
-
 // simp (§7.8).
 
 func add(m, n Nat) Nat {

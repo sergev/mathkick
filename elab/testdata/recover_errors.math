@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // Independent errors in one declaration are all reported.
 func two() Nat {
 	Nat.Add(

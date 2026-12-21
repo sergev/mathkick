@@ -1,5 +1,3 @@
-package simpuse
-
 import "example.com/m/simpmid"
 
 @simp

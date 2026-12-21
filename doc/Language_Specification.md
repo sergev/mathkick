@@ -72,7 +72,7 @@ hex_digit     = "0" … "9" | "A" … "F" | "a" … "f" .
 
 Comments are Go's. A *line comment* runs from `//` to the end of the line. A *general comment* runs from `/*` to the first `*/`, and does not nest. A general comment without newlines acts as a space; any other comment acts as a newline.
 
-A *doc comment* is the comment group directly before a top-level declaration, with no blank line between. It documents that declaration. A comment group directly before the `package` clause documents the package.
+A *doc comment* is the comment group directly before a top-level declaration, with no blank line between. It documents that declaration. The package is documented by a comment group that starts with the word `Package`, before the first import or declaration of a file, unless it is the doc comment of a declaration.
 
 ### 4.2 Tokens
 
@@ -129,7 +129,7 @@ Warnings cannot be suppressed; rename the identifier instead.
 
 ### 4.5 Keywords
 
-All 25 keywords of Go are reserved, though some have no meaning in Mathkick. Using one of those is a syntax error.
+All 25 keywords of Go are reserved, though some have no meaning in Mathkick. Using one of those is a syntax error; `package` is one of them (§6.1).
 
 ```
 break        default      func         interface    select
@@ -730,8 +730,7 @@ A package is a list of top-level declarations. Each adds names to the package, a
 ### 6.1 Packages and source files
 
 ```
-SourceFile    = PackageClause ";" { ImportDecl ";" } { TopLevelDecl ";" } .
-PackageClause = "package" identifier .
+SourceFile    = { ImportDecl ";" } { TopLevelDecl ";" } .
 ImportDecl    = "import" ( ImportSpec | "(" { ImportSpec ";" } ")" ) .
 ImportSpec    = [ identifier | "." ] ImportPath .
 ImportPath    = string_lit .
@@ -739,12 +738,12 @@ TopLevelDecl  = { Attribute [ ";" ] } Declaration | Directive .
 Declaration   = VarDecl | FuncDecl | TheoremDecl | AxiomDecl | TypeDecl | InstanceDecl .
 ```
 
-Packages and imports work as in Go:
+Packages and imports work as in Go, except that a file has no package clause:
 
-- **Packages.** A package is a directory of `.math` files with the same package clause. Package names are lowercase by convention.
-- **Modules.** A *module* is a directory tree with a file `mathkick.mod` at its root. The file holds one line, `module <path>`, possibly followed by `//` comments; the path must not start with `std`. A package's import path is the module path followed by the package's directory relative to the root: in module `example.com/proofs`, the directory `algebra/group` is the package `"example.com/proofs/algebra/group"`. There are no versions, and nothing is downloaded. Outside a module, a package may import only the standard library, and its import path is its name.
+- **Packages.** A package is a directory of `.math` files. Its name is the last element of its import path, so usually the name of the directory: `"std/list"` is the package `list`. Package names are lowercase by convention.
+- **Modules.** A *module* is a directory tree with a file `mathkick.mod` at its root. The file holds one line, `module <path>`, possibly followed by `//` comments; the path must not start with `std`. A package's import path is the module path followed by the package's directory relative to the root: in module `example.com/proofs`, the directory `algebra/group` is the package `"example.com/proofs/algebra/group"`. There are no versions, and nothing is downloaded. Outside a module, a package may import only the standard library, and cannot be imported.
 - **Import paths.** Paths that start with `std/` name the standard library, which the checker carries with it (§9). Other paths name packages of the current module.
-- **Import names.** An import declares the package's name in the file's scope, or the given alias: `import l "std/list"`. With `.`, the exported names of the package are declared in the file's scope directly. With `_`, the package is imported only for its instances and methods.
+- **Import names.** An import declares the package's name in the file's scope, or the given alias: `import l "std/list"`. The alias is required if the package's name is not an identifier, as for `"example.com/my-lemmas"`. With `.`, the exported names of the package are declared in the file's scope directly. With `_`, the package is imported only for its instances and methods.
 - **The prelude.** Every package sees the prelude, `std/prelude`, which cannot be imported (§6.13).
 - **Errors.** An import cycle is an error at the import that closes it. So are an unused import and an import of a missing package.
 
@@ -1309,7 +1308,7 @@ func half(n Nat) Nat {
 ### 6.12 Grammar summary
 
 ```
-SourceFile    = PackageClause ";" { ImportDecl ";" } { TopLevelDecl ";" } .
+SourceFile    = { ImportDecl ";" } { TopLevelDecl ";" } .
 TopLevelDecl  = { Attribute [ ";" ] } Declaration | Directive .
 Declaration   = VarDecl | FuncDecl | TheoremDecl | AxiomDecl | TypeDecl | InstanceDecl .
 
@@ -1384,10 +1383,10 @@ The proof state is a list of *goals*. A goal has a *local context*, the variable
 Goals are displayed one hypothesis per line, name and type, a let-bound one with its value after `=`, then the target after `|-`. In a diagnostic, each line is a note:
 
 ```
-proof.math:13:20: error: rfl: add(0, Nat.Succ(k)) and Nat.Succ(k) are not definitionally equal
-proof.math:13:20: note: k Nat
-proof.math:13:20: note: ih add(0, k) == k
-proof.math:13:20: note: |- add(0, Nat.Succ(k)) == Nat.Succ(k)
+proof.math:11:20: error: rfl: add(0, Nat.Succ(k)) and Nat.Succ(k) are not definitionally equal
+proof.math:11:20: note: k Nat
+proof.math:11:20: note: ih add(0, k) == k
+proof.math:11:20: note: |- add(0, Nat.Succ(k)) == Nat.Succ(k)
 ```
 
 ### 7.2 Tactic blocks
@@ -2171,6 +2170,8 @@ Every declaration has a qualified kernel name: the import path of its package, i
 "example.com/m".add.Eq2           an equation of a recursive function
 ```
 
+A package without an import path takes the name of its directory instead, if that is an identifier, and otherwise `main`. Files named on the command line form the package `main`, wherever they are, so that `mverify -expect` can compare them.
+
 Methods of one type declared in different packages never clash in the kernel; only selectors can be ambiguous (§6.5). Name resolution, order, and visibility are enforced by the elaborator; the kernel ignores visibility.
 
 ## 9. The standard library
@@ -2213,8 +2214,7 @@ Lemmas about a type are methods on it (§6.5). The prelude uses no axioms but `Q
 The complete syntax, collected from the chapters above. Lexical tokens are defined in §4.
 
 ```
-SourceFile     = PackageClause ";" { ImportDecl ";" } { TopLevelDecl ";" } .
-PackageClause  = "package" identifier .
+SourceFile     = { ImportDecl ";" } { TopLevelDecl ";" } .
 ImportDecl     = "import" ( ImportSpec | "(" { ImportSpec ";" } ")" ) .
 ImportSpec     = [ identifier | "." ] ImportPath .
 ImportPath     = string_lit .
@@ -2367,12 +2367,12 @@ The abstract syntax is in `doc/grammar.asdl`, the checker's AST in `doc/ast.asdl
 The checker reports errors, warnings, and notes in the style of GCC, on standard error. The output of directives goes to standard output.
 
 ```
-proof.math:13:20: error: rfl: add(0, Nat.Succ(k)) and Nat.Succ(k) are not definitionally equal
-   13 | 	case Succ(k, ih): rfl
+proof.math:11:20: error: rfl: add(0, Nat.Succ(k)) and Nat.Succ(k) are not definitionally equal
+   11 | 	case Succ(k, ih): rfl
       | 	                  ^
-proof.math:13:20: note: k Nat
-proof.math:13:20: note: ih add(0, k) == k
-proof.math:13:20: note: |- add(0, Nat.Succ(k)) == Nat.Succ(k)
+proof.math:11:20: note: k Nat
+proof.math:11:20: note: ih add(0, k) == k
+proof.math:11:20: note: |- add(0, Nat.Succ(k)) == Nat.Succ(k)
 ```
 
 - **Header.** `file:line:column: severity: message`. Lines and columns start at 1; columns count code points. The severity is `error`, `warning`, or `note`.
@@ -2402,6 +2402,7 @@ The examples in `examples/testdata/errors/` show the diagnostics for each kind o
 
 **From Go.** Mathkick keeps Go's lexical structure, package system, declaration syntax, and formatting. It differs where proofs require:
 
+- Files have no `package` clause: a package is named after its directory (§6.1).
 - Terms and types share one syntax, and functions are curried values (§5).
 - Bracket parameters are implicit arguments, and interfaces are type classes with laws, satisfied only by declared instances (§6.7.4, §6.8).
 - Every expression has a value: `if` needs `else`, a block ends with its value, and there is no `return`, loop, or assignment.

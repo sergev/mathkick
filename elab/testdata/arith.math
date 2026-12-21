@@ -1,5 +1,3 @@
-package p
-
 // The laws of division and of the casts to Int, in the prelude (§6.13).
 
 theorem divMod(n Nat) 3*(n/3) + n%3 == n { exact n.DivAddMod(3) }

@@ -1,6 +1,5 @@
 // Package subtype defines the values of a type that satisfy a predicate,
 // and proves facts about them.
-package subtype
 
 var (
 	[u Level]

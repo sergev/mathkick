@@ -404,7 +404,7 @@ func (w *workspace) elaborate(l *module.Loader, p *module.Package, diags *diag.L
 			imports[imp.Path] = checked[imp.Path]
 			list = append(list, checked[imp.Path])
 		}
-		return &elab.Config{Path: q.Path, Universe: w.prelude, Imports: imports, Out: out, Interrupt: guard.Check, Begin: guard.Begin}, list
+		return &elab.Config{Path: q.KernelPath(), Universe: w.prelude, Imports: imports, Out: out, Interrupt: guard.Check, Begin: guard.Begin}, list
 	}
 	w.env.SetInterrupt(guard.Check)
 	var more []*module.Package

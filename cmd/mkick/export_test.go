@@ -18,10 +18,10 @@ func exportModule(t *testing.T) string {
 	root := t.TempDir()
 	files := map[string]string{
 		"mathkick.mod": "module example.com/x\n",
-		"a/a.math":     "package a\n\nfunc Double(n Nat) Nat { n + n }\n\ntheorem DoubleTwo() Double(2) == 4 { rfl }\n",
-		"b/b.math":     "package b\n\nimport \"example.com/x/a\"\n\ntheorem One() a.Double(1) == 2 { rfl }\n\n#eval a.Double(3)\n",
-		"s/s.math":     "package s\n\ntheorem Hard(n Nat) n == n + 0 { sorry }\n",
-		"e/e.math":     "package e\n\ntheorem Wrong() 1 == 2 { rfl }\n",
+		"a/a.math":     "func Double(n Nat) Nat { n + n }\n\ntheorem DoubleTwo() Double(2) == 4 { rfl }\n",
+		"b/b.math":     "import \"example.com/x/a\"\n\ntheorem One() a.Double(1) == 2 { rfl }\n\n#eval a.Double(3)\n",
+		"s/s.math":     "theorem Hard(n Nat) n == n + 0 { sorry }\n",
+		"e/e.math":     "theorem Wrong() 1 == 2 { rfl }\n",
 	}
 	for name, src := range files {
 		p := filepath.Join(root, name)
@@ -60,6 +60,26 @@ func replayExport(t *testing.T, data []byte) *kernel.Env {
 		}
 	}
 	return env
+}
+
+// TestExportFiles checks that the export of a file does not depend on its
+// directory, so that mverify -expect can compare two of them.
+func TestExportFiles(t *testing.T) {
+	root := t.TempDir()
+	var data [2][]byte
+	for i, dir := range []string{"ref", "solution"} {
+		file := filepath.Join(root, dir, "a.math")
+		os.Mkdir(filepath.Dir(file), 0o755)
+		os.WriteFile(file, []byte("theorem T() 1 == 1 { rfl }\n"), 0o644)
+		out := filepath.Join(root, dir+".mathx")
+		if code, _, stderr := runExport("-o", out, file); code != 0 {
+			t.Fatalf("exit %d: %s", code, stderr)
+		}
+		data[i], _ = os.ReadFile(out)
+	}
+	if !bytes.Equal(data[0], data[1]) || !bytes.Contains(data[0], []byte(`name "main" "T"`)) {
+		t.Error("the exports of a file in two directories differ, or do not name its package main")
+	}
 }
 
 func TestExport(t *testing.T) {

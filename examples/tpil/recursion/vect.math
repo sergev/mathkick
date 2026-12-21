@@ -1,6 +1,5 @@
 // Theorem Proving in Lean 4, "Induction and Recursion": dependent pattern
 // matching.
-package recursion
 
 type Vect[A Type] inductive(n Nat) {
 	Nil                      : Vect[A](0)

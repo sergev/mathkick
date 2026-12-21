@@ -1,5 +1,3 @@
-package exercises
-
 import "std/list"
 
 // Insertion sort returns a sorted permutation of its input.

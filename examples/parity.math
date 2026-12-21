@@ -1,5 +1,3 @@
-package examples
-
 // Mutually recursive functions: no keyword is needed, the cycle is found
 // by the checker.
 

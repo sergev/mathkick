@@ -1,5 +1,7 @@
 package syntax
 
+import "strings"
+
 // Source files and declarations (spec §6).
 
 // ParseFile parses a source file. It returns the AST, which is never nil,
@@ -15,18 +17,16 @@ func Parse(f *File) (*SourceFile, []*Error) { return parseFile(f) }
 func parseFile(f *File) (sf *SourceFile, errs []*Error) {
 	var p parser
 	sf = &SourceFile{Filename: f.Name(), Span: Span{f.Pos(0), f.Pos(f.Size())}}
-	p.protect(func() { p.init(f) }, func(Pos) {})
-
-	// The package clause.
 	p.protect(func() {
-		sf.Doc = p.leadComment
-		sf.Package = p.pos
-		if p.tok != PACKAGE {
-			p.errorf(p.pos, "unexpected %s, expected package clause", p.tokDesc())
+		p.init(f)
+		sf.Doc = p.packageDoc()
+	}, func(Pos) {})
+
+	// Go's package clause, a likely mistake, is an error of its own.
+	p.protect(func() {
+		if p.tok == PACKAGE {
+			p.errorf(p.pos, "a file has no package clause: its directory is the package")
 		}
-		p.next()
-		sf.Name = p.ident()
-		p.endDecl()
 	}, func(Pos) {})
 
 	// Imports, then declarations.
@@ -50,6 +50,19 @@ func parseFile(f *File) (sf *SourceFile, errs []*Error) {
 	}
 	sf.Comments = p.comments
 	return sf, p.errors
+}
+
+// packageDoc returns the comment that documents the package, if the
+// current token is the first: the first group before it that starts with
+// "Package ", unless it documents a declaration (§4.1).
+func (p *parser) packageDoc() *CommentGroup {
+	for _, g := range p.comments {
+		text := strings.TrimLeft(strings.TrimLeft(g.List[0].Text, "/*"), " \t\r\n")
+		if strings.HasPrefix(text, "Package ") && (g != p.leadComment || p.tok == IMPORT || p.tok == EOF) {
+			return g
+		}
+	}
+	return nil
 }
 
 // protect runs parse. After a syntax error, it skips to the next

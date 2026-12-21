@@ -1,6 +1,5 @@
 // Package classical declares the axiom of choice, and proves excluded
 // middle from it (spec §8.7).
-package classical
 
 import "std/logic"
 

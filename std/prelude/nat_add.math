@@ -1,5 +1,3 @@
-package prelude
-
 // Addition (§5.7) recurses on its second argument.
 @simp
 theorem (n Nat) AddZero() n + 0 == n { rfl }

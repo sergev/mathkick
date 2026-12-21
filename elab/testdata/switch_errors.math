@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 func pred(n Nat) Nat {
 	switch n { // ERROR "missing case (Zero|0)"
 	case Succ(k): k

@@ -1,5 +1,4 @@
 // Theorem Proving in Lean 4, chapter "Quantifiers and Equality".
-package quant
 
 import (
 	"std/classical"

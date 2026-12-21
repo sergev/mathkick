@@ -1,5 +1,4 @@
 // Package decls covers every kind of declaration.
-package decls
 
 import "std/nat"
 import (

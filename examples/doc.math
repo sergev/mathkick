@@ -17,4 +17,3 @@
 //	datatypes.math options, sums, subtypes, Fin, Booleans, pairs, and strings
 //	order.math    orders, generic lemmas, and calc on a user order (std/order)
 //	tactics.math  every tactic and combinator of the spec (doc/Language_Specification.md, §7)
-package examples

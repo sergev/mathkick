@@ -1,6 +1,5 @@
 // Package set defines sets as predicates, and proves their laws. Set
 // equality needs extensionality, so it uses the axioms of std/logic.
-package set
 
 import "std/logic"
 

@@ -1,5 +1,3 @@
-package evaluation
-
 // Evaluation in bounded time: the kernel caches the values that BRecOn
 // shares, and well-founded recursion unfolds WfGen's lazy accessibility
 // proofs, not the measure's own.

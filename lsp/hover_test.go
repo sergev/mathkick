@@ -27,9 +27,7 @@ func at(t *testing.T, text, after, marker string, delta int) Position {
 }
 
 func TestHoverDefinition(t *testing.T) {
-	bText := `package b
-
-// Two is two.
+	bText := `// Two is two.
 func Two() Nat { 2 }
 
 // Point is a point.
@@ -44,9 +42,7 @@ type Colored struct {
 	C Nat
 }
 `
-	aText := `package a
-
-import "example.com/t/b"
+	aText := `import "example.com/t/b"
 
 var [n Nat]
 
@@ -101,12 +97,12 @@ theorem W(f func(Nat) Nat, h 1 == 2) f(1) == f(2) { exact CongrArg(f, h) }
 		file          string   // of the definition, or "" for none
 		line          int      // its line, from 0
 	}{
-		{"theorem T", "Double", []string{"function example.com/t/a.Double", "Nat -> Nat", "Double doubles."}, "a/a.math", 7},
-		{"theorem T", "Two", []string{"function example.com/t/b.Two", "Two is two."}, "b/b.math", 3},
-		{"theorem U", "b.Colored", []string{"type example.com/t/b.Colored"}, "b/b.math", 12},
+		{"theorem T", "Double", []string{"function example.com/t/a.Double", "Nat -> Nat", "Double doubles."}, "a/a.math", 5},
+		{"theorem T", "Two", []string{"function example.com/t/b.Two", "Two is two."}, "b/b.math", 1},
+		{"theorem U", "b.Colored", []string{"type example.com/t/b.Colored"}, "b/b.math", 10},
 		{"theorem U", "p.X ", []string{"p b.Colored"}, "", 0},
-		{"theorem U", ".X", []string{"field", "Nat", "X is the abscissa."}, "b/b.math", 8},
-		{"theorem V", "n +", []string{"variable n Nat"}, "a/a.math", 4},
+		{"theorem U", ".X", []string{"field", "Nat", "X is the abscissa."}, "b/b.math", 6},
+		{"theorem V", "n +", []string{"variable n Nat"}, "a/a.math", 2},
 		{"theorem W", "CongrArg", []string{"theorem CongrArg"}, "std", 0},
 		{"theorem V", "omega", []string{"Before:", "|- n + 0 == n", "After: no goals"}, "", 0},
 		{"theorem T", "== 4", []string{"Prop"}, "", 0},
@@ -163,7 +159,7 @@ theorem W(f func(Nat) Nat, h 1 == 2) f(1) == f(2) { exact CongrArg(f, h) }
 	if ds := c.diagnostics(uri); len(ds) != 0 {
 		t.Fatalf("diagnostics:\n%s", messages(ds))
 	}
-	if l := definition(at(t, aText, "theorem T", "Two", 1)); l.URI != pathURI(filepath.Join(root, "b", "b.math")) || l.Range.Start.Line != 3 {
+	if l := definition(at(t, aText, "theorem T", "Two", 1)); l.URI != pathURI(filepath.Join(root, "b", "b.math")) || l.Range.Start.Line != 1 {
 		t.Errorf("definition in a package from the cache: %+v", l)
 	}
 	if h := hover(at(t, aText, "theorem T", "Two", 1)); !strings.Contains(h, "Two is two.") {

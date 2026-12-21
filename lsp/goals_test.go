@@ -43,9 +43,7 @@ func (c *client) goalsAtOffset(uri, text string, off int) *goalsResult {
 }
 
 func TestGoals(t *testing.T) {
-	text := `package p
-
-theorem A(p, q Prop, hp p, hq q) p && q {
+	text := `theorem A(p, q Prop, hp p, hq q) p && q {
 	constructor
 	exact hp
 
@@ -82,7 +80,7 @@ theorem D(p Prop, hp p) p {
 	if r == nil || len(r.Before) != 1 || last(r.Before) != "|- p && q" || len(r.After) != 2 || last(r.After) != "|- q" {
 		t.Fatalf("in constructor: %+v", r)
 	}
-	if r.Range.Start != (Position{3, 1}) || r.Range.End != (Position{3, 12}) {
+	if r.Range.Start != (Position{1, 1}) || r.Range.End != (Position{1, 12}) {
 		t.Errorf("range of constructor: %+v", r.Range)
 	}
 	if !strings.Contains(r.Before[0], "hp p\n") {
@@ -90,7 +88,7 @@ theorem D(p Prop, hp p) p {
 	}
 	// Between two tactics: the state after the one before.
 	r = c.goalsAt(uri, text, "exact hp\n\n", len("exact hp\n"))
-	if r == nil || len(r.After) != 1 || last(r.After) != "|- q" || r.Range.Start.Line != 4 {
+	if r == nil || len(r.After) != 1 || last(r.After) != "|- q" || r.Range.Start.Line != 2 {
 		t.Errorf("between tactics: %+v", r)
 	}
 	// At the start of the block: the block's goals.
@@ -114,7 +112,7 @@ theorem D(p Prop, hp p) p {
 		t.Errorf("in an empty case: %+v", r)
 	}
 	// Outside proofs.
-	for _, marker := range []string{"package", "theorem B"} {
+	for _, marker := range []string{"theorem B"} {
 		if r := c.goalsAt(uri, text, marker, 1); r != nil {
 			t.Errorf("at %s: %+v", marker, r)
 		}

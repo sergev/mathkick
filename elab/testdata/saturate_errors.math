@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 axiom Pt() Type
 
 axiom (p Pt) Red() Prop

@@ -3,7 +3,6 @@
 // book1 use, after SystemE of Elements-of-Euclid, ported from LeanEuclid
 // (MIT). The sorts, relations, and inference rules are axioms; each rule
 // keeps its Lean name in a comment.
-package systeme
 
 // The primitive sorts.
 

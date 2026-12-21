@@ -1,5 +1,3 @@
-package p
-
 // Tactic blocks (§7).
 
 var [P, Q Prop]

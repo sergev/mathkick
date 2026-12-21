@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // §5.7: comparisons do not associate.
 func chain(a, b, c Nat) Prop {
     a == b == c                               // ERROR "do not associate"

@@ -1,5 +1,3 @@
-package p
-
 // Destructuring (§5.10): several names with one value take it apart.
 
 func sum(p Prod[Nat, Nat]) Nat {

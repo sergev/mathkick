@@ -1,5 +1,4 @@
 // Package option defines optional values, and proves facts about them.
-package option
 
 var (
 	[u, v, w Level]

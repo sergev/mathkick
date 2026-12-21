@@ -1,5 +1,3 @@
-package prelude
-
 // Function extensionality, from the soundness of quotients (spec §8.7):
 // functions that agree everywhere are equal. It is checked after the
 // rest of the prelude, once the kernel has added quotients, and is the

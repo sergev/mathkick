@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 theorem notEqual(a, b Int) (a + b)^2 == a^2 + b^2 {
 	ring // ERROR "ring could not prove the equation: its sides are\n  a\^2 \+ 2\*a\*b \+ b\^2\nand\n  a\^2 \+ b\^2"
 }

@@ -1,5 +1,3 @@
-package align
-
 type Vec[A Type] inductive(n Nat) {
 	Nil                     : Vec[A](0)
 	Cons(x A, xs Vec[A](n)) : Vec[A](n + 1)

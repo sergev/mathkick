@@ -1,6 +1,5 @@
 // Theorem Proving in Lean 4, "Induction and Recursion": pattern matching
 // and structural recursion.
-package recursion
 
 // Pattern matching.
 

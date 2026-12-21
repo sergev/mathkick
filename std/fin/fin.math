@@ -1,6 +1,5 @@
 // Package fin defines the natural numbers below a bound, and proves facts
 // about them.
-package fin
 
 var [n Nat]
 

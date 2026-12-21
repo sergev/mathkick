@@ -1,5 +1,3 @@
-package p
-
 // Integers (§6.13), with the functions that stand in for their operators.
 
 #eval Int.OfNat(3).Sub(Int.OfNat(5))

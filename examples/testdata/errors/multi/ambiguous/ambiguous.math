@@ -1,7 +1,5 @@
 // errorcheck
 
-package ambiguous
-
 import (
 	"example.com/errors/lib"
 	"example.com/errors/lib2"

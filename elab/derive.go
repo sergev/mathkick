@@ -119,7 +119,7 @@ func (c *checker) deriveClass(di *declInfo, class string, pos syntax.Pos) {
 	switch class {
 	case "DecidableEq":
 		var errs []*diag.Diagnostic
-		if c.deriveRun(di, pos, info.decEqSource(c.pkg.Name), &errs) {
+		if c.deriveRun(di, pos, info.decEqSource(), &errs) {
 			return
 		}
 		d := c.errorf(pos, "@derive(DecidableEq): cannot derive DecidableEq[%s]", obj.Name)
@@ -134,7 +134,7 @@ func (c *checker) deriveClass(di *declInfo, class string, pos syntax.Pos) {
 		for _, ct := range info.ctors {
 			for _, insts := range []bool{false, true} {
 				var errs []*diag.Diagnostic
-				if c.deriveRun(di, pos, info.inhabitedSource(c.pkg.Name, ct, insts), &errs) {
+				if c.deriveRun(di, pos, info.inhabitedSource(ct, insts), &errs) {
 					return
 				}
 			}
@@ -234,11 +234,10 @@ func (info *deriveInfo) instances(class string) []string {
 }
 
 // decEqSource is the source of T.DecEq and T.DecidableEq.
-func (info *deriveInfo) decEqSource(pkg string) string {
+func (info *deriveInfo) decEqSource() string {
 	var b strings.Builder
 	insts := info.instances("DecidableEq")
 	params, typ := info.header(insts)
-	fmt.Fprintf(&b, "package %s\n\n", pkg)
 	fmt.Fprintf(&b, "func (a %s) DecEq%s(b %s) Decidable[a == b] {\n\tswitch a, b {\n", typ, params, typ)
 	pat := func(ct deriveCtor, v string) string {
 		if ct.fields == 0 {
@@ -291,7 +290,7 @@ func (info *deriveInfo) decEqSource(pkg string) string {
 
 // inhabitedSource is the source of T.Inhabited by the constructor ct, with
 // instances of the type parameters if insts.
-func (info *deriveInfo) inhabitedSource(pkg string, ct deriveCtor, insts bool) string {
+func (info *deriveInfo) inhabitedSource(ct deriveCtor, insts bool) string {
 	var extra []string
 	if insts {
 		extra = info.instances("Inhabited")
@@ -301,7 +300,7 @@ func (info *deriveInfo) inhabitedSource(pkg string, ct deriveCtor, insts bool) s
 	if ct.fields > 0 {
 		v += "(" + strings.TrimSuffix(strings.Repeat("Default, ", ct.fields), ", ") + ")"
 	}
-	return fmt.Sprintf("package %s\n\ninstance Inhabited%s Inhabited[%s] {Default: %s}\n", pkg, params, typ, v)
+	return fmt.Sprintf("instance Inhabited%s Inhabited[%s] {Default: %s}\n", params, typ, v)
 }
 
 // deriveRun parses src and elaborates its declarations as members of the

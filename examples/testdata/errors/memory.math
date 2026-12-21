@@ -1,7 +1,5 @@
 // errorcheck -maxmem=128MiB
 
-package p
-
 // §6.1: a check that exceeds the memory limit fails, and the rest of the
 // package is not checked.
 

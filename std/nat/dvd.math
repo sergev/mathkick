@@ -1,6 +1,5 @@
 // Package nat proves facts about natural numbers beyond the prelude's:
 // divisibility, the greatest common divisor, primes, and powers.
-package nat
 
 // Multiplication is monotone.
 theorem (k Nat) MulLeMulLeft(n, m Nat, h n <= m) k * n <= k * m {

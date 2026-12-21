@@ -1,5 +1,3 @@
-package p
-
 // Implicit arguments left to inference (M5).
 
 func id[u Level, A Sort(u)](x A) A { x }

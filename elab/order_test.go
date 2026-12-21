@@ -10,8 +10,7 @@ import (
 )
 
 func TestOrder(t *testing.T) {
-	src := `package p
-func a() Nat { b(c) }
+	src := `func a() Nat { b(c) }
 func b(n Nat) Nat { n }
 type T inductive { Mk(u U) }
 func c() Nat { 0 }
@@ -26,7 +25,6 @@ axiom e() Prop
 	}
 	c := &checker{fset: fset, files: []*syntax.SourceFile{f}, env: kernel.NewEnv(), conf: &Config{}, diags: diag.NewList(fset)}
 	c.pkg = &Package{Scope: map[string]*Object{}}
-	c.packageClause()
 	c.collect()
 	var got []string
 	for _, g := range c.order() {

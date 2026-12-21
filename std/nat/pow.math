@@ -1,5 +1,3 @@
-package nat
-
 // Powers: a^0 is 1, and a^(n+1) is a^n * a.
 @simp
 theorem (a Nat) PowZero() a^0 == 1 { rfl }

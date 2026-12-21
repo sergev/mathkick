@@ -1,5 +1,3 @@
-package stress
-
 func divides(d, n Nat) Bool { decide(n % d == 0) }
 
 // No divisor of n from d up to 1.

@@ -13,12 +13,12 @@ module AST {
 
     -- Packages and files (§6.1)
 
-    Package = (string name, SourceFile* files)
+    Package = (SourceFile* files)
 
     -- comments holds every comment of the file in source order, including
-    -- the doc comments that are also attached to nodes.
-    SourceFile = (string filename, CommentGroup? doc, Pos package, Ident name,
-                  ImportDecl* imports, Decl* decls, CommentGroup* comments)
+    -- the doc comments that are also attached to nodes. doc documents the
+    -- package (§4.1).
+    SourceFile = (string filename, CommentGroup? doc, ImportDecl* imports, Decl* decls, CommentGroup* comments)
                  attributes (Pos pos, Pos end)
 
     ImportDecl = (ImportSpec* specs, bool grouped)  -- import ( … )

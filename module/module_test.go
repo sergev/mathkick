@@ -63,6 +63,28 @@ func TestLoadOrder(t *testing.T) {
 	}
 }
 
+// TestKernelPath checks the names of packages in the kernel.
+func TestKernelPath(t *testing.T) {
+	l, _ := loader(t)
+	if p := l.LoadDir("testdata/m/a"); p.KernelPath() != "example.com/m/a" {
+		t.Errorf("in a module: %q", p.KernelPath())
+	}
+	l.Module = nil
+	root := t.TempDir()
+	for dir, want := range map[string]string{"proofs": "proofs", "my-proofs": "main", "func": "main"} {
+		dir = filepath.Join(root, dir)
+		file := filepath.Join(dir, "a.math")
+		os.Mkdir(dir, 0o755)
+		os.WriteFile(file, nil, 0o644)
+		if p := l.LoadDir(dir); p.Path != "" || p.KernelPath() != want {
+			t.Errorf("%s: path %q, kernel path %q", dir, p.Path, p.KernelPath())
+		}
+		if p := l.LoadFiles([]string{file}); p.Path != "" || p.KernelPath() != "main" {
+			t.Errorf("%s: path %q, kernel path %q", file, p.Path, p.KernelPath())
+		}
+	}
+}
+
 func TestLoadErrors(t *testing.T) {
 	l, diags := loader(t)
 	l.LoadDir("testdata/m/x")
@@ -125,11 +147,11 @@ func TestOverlay(t *testing.T) {
 	l.StdDir = stdDir
 	l.Overlay = map[string][]byte{
 		// An open document replaces a.math: it imports c, not b.
-		abs("testdata/m/a/a.math"): []byte("package a\n\nimport (\n\t\"example.com/m/c\"\n\t\"std/eq\"\n)\n"),
+		abs("testdata/m/a/a.math"): []byte("import (\n\t\"example.com/m/c\"\n\t\"std/eq\"\n)\n"),
 		// A new document, not on disk, joins the package c.
-		abs("testdata/m/c/new.math"): []byte("package c\n\nfunc New() Nat { 1 }\n"),
+		abs("testdata/m/c/new.math"): []byte("func New() Nat { 1 }\n"),
 		// A document of the standard library on disk.
-		filepath.Join(stdDir, "eq", "eq.math"): []byte("package eq\n"),
+		filepath.Join(stdDir, "eq", "eq.math"): []byte("// Package eq.\n"),
 	}
 	p := l.LoadDir("testdata/m/a")
 	for _, d := range diags.Diagnostics() {

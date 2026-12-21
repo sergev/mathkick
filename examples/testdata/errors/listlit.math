@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // §5.9: the elements of a list literal have no keys.
 func keyed() List[Nat] { List[Nat]{x: 1} } // ERROR "a list literal has no keys"
 

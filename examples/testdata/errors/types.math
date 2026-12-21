@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // §7.4: a proof term of the wrong type.
 theorem wrongTerm(a, b Nat, h a == b) b == a {
 	exact h // ERROR "type mismatch"

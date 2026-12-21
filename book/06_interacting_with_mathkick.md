@@ -36,11 +36,11 @@ func f(x Nat) Nat { x + "a" } // ERROR "type mismatch"
 The second error looks as follows:
 
 ```
-example.math:7:25: error: type mismatch
-    7 | func f(x Nat) Nat { x + "a" }
+example.math:5:25: error: type mismatch
+    5 | func f(x Nat) Nat { x + "a" }
       |                         ^
-example.math:7:25: note: expected Nat
-example.math:7:25: note: found    String
+example.math:5:25: note: expected Nat
+example.math:5:25: note: found    String
 ```
 
 A package that is accepted without any message is cached, so checking it again is fast. A computation may need more time or memory than you have. The options `-timeout` and `-maxmem` limit both, and `-v` makes automated tactics tell what they tried.

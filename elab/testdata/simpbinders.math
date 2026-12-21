@@ -1,5 +1,3 @@
-package p
-
 // simp under binders (§7.8): forall and exists with no axiom, function
 // literals through Funext.
 

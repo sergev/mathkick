@@ -38,7 +38,7 @@ func TestMaxMem(t *testing.T) {
 	runtime.GC()
 	file := "../../examples/testdata/errors/memory_eval.math"
 	code, _, stderr := runCmd(t, "", "prove", "-cache=false", "-color=never", "-maxmem=128MiB", file)
-	if code != 1 || !strings.Contains(stderr, "memory_eval.math:20:1: error: memory limit exceeded (128MiB)\n") {
+	if code != 1 || !strings.Contains(stderr, "memory_eval.math:18:1: error: memory limit exceeded (128MiB)\n") {
 		t.Errorf("prove -maxmem: exit %d\n%s", code, stderr)
 	}
 	if code, _, _ := runCmd(t, "", "prove", "-maxmem=lots", file); code != 2 {

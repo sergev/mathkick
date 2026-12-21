@@ -1,5 +1,3 @@
-package list
-
 var (
 	[u, v, w Level]
 	[A Type(u)]

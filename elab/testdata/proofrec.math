@@ -1,5 +1,3 @@
-package p
-
 // Recursion on proofs of inductive predicates (§6.9).
 
 type Even inductive(n Nat) Prop {

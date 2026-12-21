@@ -1,5 +1,3 @@
-package p
-
 // Operators, literals, selectors, and composite literals (§5.7–§5.9).
 
 func two() Nat { 1 + 1 }

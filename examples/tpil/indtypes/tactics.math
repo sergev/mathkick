@@ -1,6 +1,5 @@
 // Theorem Proving in Lean 4, "Inductive Types": tactics for inductive
 // types, inductive families, and mutual and nested types.
-package indtypes
 
 import "std/classical"
 

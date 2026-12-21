@@ -1,5 +1,3 @@
-package nat
-
 // The greatest common divisor, by Euclid's algorithm.
 func Gcd(a, b Nat) Nat decreasing b {
 	if h := b == 0 { a } else { Gcd(b, a%b) }

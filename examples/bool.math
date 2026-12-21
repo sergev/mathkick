@@ -1,5 +1,3 @@
-package examples
-
 func negb(b Bool) Bool {
 	switch b {
 	case true:  false

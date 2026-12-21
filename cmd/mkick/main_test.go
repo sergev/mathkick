@@ -21,7 +21,7 @@ func TestCheck(t *testing.T) {
 		t.Errorf("prove decls.math: exit %d\n%s%s", code, stdout, stderr)
 	}
 	code, _, stderr := runCmd(t, "", "prove", "-color=never", "../../examples/testdata/errors/lexical.math")
-	if code != 1 || !strings.Contains(stderr, "lexical.math:6:10: error: letter U+6570 '数' not allowed in identifiers\n") {
+	if code != 1 || !strings.Contains(stderr, "lexical.math:4:10: error: letter U+6570 '数' not allowed in identifiers\n") {
 		t.Errorf("prove lexical.math: exit %d\n%s", code, stderr)
 	}
 	code, _, stderr = runCmd(t, "", "prove", "-color=always", "../../examples/testdata/errors/lexical.math")
@@ -38,14 +38,18 @@ func TestCheck(t *testing.T) {
 	}
 	// trace prints the proof state as notes, and the check succeeds.
 	code, _, stderr = runCmd(t, "", "prove", "-cache=false", "-color=never", "testdata/trace.math")
-	wantTrace := "testdata/trace.math:4:2: note: trace: 1 goal\n" +
-		"    4 | \ttrace\n" +
+	wantTrace := "testdata/trace.math:2:2: note: trace: 1 goal\n" +
+		"    2 | \ttrace\n" +
 		"      | \t^\n" +
-		"testdata/trace.math:4:2: note: n Nat\n" +
-		"testdata/trace.math:4:2: note: h 0 < n\n" +
-		"testdata/trace.math:4:2: note: |- n != 0\n"
+		"testdata/trace.math:2:2: note: n Nat\n" +
+		"testdata/trace.math:2:2: note: h 0 < n\n" +
+		"testdata/trace.math:2:2: note: |- n != 0\n"
 	if code != 0 || stderr != wantTrace {
 		t.Errorf("prove trace.math: exit %d\n%s", code, stderr)
+	}
+	// Go's package clause is an error.
+	if code, _, stderr := runCmd(t, "", "prove", "-cache=false", "-color=never", "testdata/clause.math"); code != 1 || strings.Count(stderr, "error:") != 1 || !strings.Contains(stderr, "clause.math:1:1: error: a file has no package clause") {
+		t.Errorf("prove clause.math: exit %d\n%s", code, stderr)
 	}
 	// Unknown names get suggestions.
 	_, _, stderr = runCmd(t, "", "prove", "-cache=false", "-color=never", "../../examples/testdata/errors/names.math")
@@ -56,12 +60,12 @@ func TestCheck(t *testing.T) {
 	}
 	// -v shows what auto, simp, and omega tried.
 	verboseNotes := []string{
-		"verbose.math:4:2: note: depth 5: |- a -> c: tried assumption, rfl, contradiction, intro\n",
-		"verbose.math:4:2: note:   depth 4: |- c: tried assumption, rfl, contradiction, omega, apply f, simp\n",
-		"verbose.math:8:2: note: h1: a ~> b\n",
-		"verbose.math:8:2: note: … 4981 more rewrites …\n",
-		"verbose.math:12:2: note: case right of x < y || y < x: y < x\n",
-		"verbose.math:12:2: note: fact: -1*x + y + 1 >= 0\n",
+		"verbose.math:2:2: note: depth 5: |- a -> c: tried assumption, rfl, contradiction, intro\n",
+		"verbose.math:2:2: note:   depth 4: |- c: tried assumption, rfl, contradiction, omega, apply f, simp\n",
+		"verbose.math:6:2: note: h1: a ~> b\n",
+		"verbose.math:6:2: note: … 4981 more rewrites …\n",
+		"verbose.math:10:2: note: case right of x < y || y < x: y < x\n",
+		"verbose.math:10:2: note: fact: -1*x + y + 1 >= 0\n",
 	}
 	for _, v := range []bool{false, true} {
 		args := []string{"prove", "-cache=false", "-color=never", "testdata/verbose.math"}
@@ -87,32 +91,32 @@ func TestCheck(t *testing.T) {
 }
 
 func TestFmt(t *testing.T) {
-	code, stdout, _ := runCmd(t, "package p\nfunc f( x Nat ) Nat {x+1}\n", "fmt")
-	if code != 0 || stdout != "package p\nfunc f(x Nat) Nat { x + 1 }\n" {
+	code, stdout, _ := runCmd(t, "func f( x Nat ) Nat {x+1}\n", "fmt")
+	if code != 0 || stdout != "func f(x Nat) Nat { x + 1 }\n" {
 		t.Errorf("fmt stdin: exit %d\n%s", code, stdout)
 	}
-	if code, _, stderr := runCmd(t, "package p\nfunc f( {", "fmt"); code != 1 || stderr == "" {
+	if code, _, stderr := runCmd(t, "func f( {", "fmt"); code != 1 || stderr == "" {
 		t.Errorf("fmt syntax error: exit %d", code)
 	}
 
 	dir := t.TempDir()
 	messy := filepath.Join(dir, "a.math")
 	clean := filepath.Join(dir, "b.math")
-	os.WriteFile(messy, []byte("package p\nfunc f( x Nat ) Nat {x+1}\nfunc g() Nat { 1 }\n"), 0o644)
-	os.WriteFile(clean, []byte("package p\n"), 0o644)
+	os.WriteFile(messy, []byte("func f( x Nat ) Nat {x+1}\nfunc g() Nat { 1 }\n"), 0o644)
+	os.WriteFile(clean, []byte("func h() Nat { 1 }\n"), 0o644)
 
 	if code, stdout, _ := runCmd(t, "", "fmt", "-l", dir); code != 0 || stdout != messy+"\n" {
 		t.Errorf("fmt -l: exit %d\n%s", code, stdout)
 	}
 	code, stdout, _ = runCmd(t, "", "fmt", "-d", messy)
-	want := "@@ -1,3 +1,3 @@\n package p\n-func f( x Nat ) Nat {x+1}\n+func f(x Nat) Nat { x + 1 }\n func g() Nat { 1 }\n"
+	want := "@@ -1,2 +1,2 @@\n-func f( x Nat ) Nat {x+1}\n+func f(x Nat) Nat { x + 1 }\n func g() Nat { 1 }\n"
 	if code != 0 || !strings.HasSuffix(stdout, want) {
 		t.Errorf("fmt -d: exit %d\n%s", code, stdout)
 	}
 	if code, _, _ := runCmd(t, "", "fmt", "-w", dir); code != 0 {
 		t.Errorf("fmt -w: exit %d", code)
 	}
-	if src, _ := os.ReadFile(messy); string(src) != "package p\nfunc f(x Nat) Nat { x + 1 }\nfunc g() Nat { 1 }\n" {
+	if src, _ := os.ReadFile(messy); string(src) != "func f(x Nat) Nat { x + 1 }\nfunc g() Nat { 1 }\n" {
 		t.Errorf("fmt -w wrote:\n%s", src)
 	}
 	if code, stdout, _ := runCmd(t, "", "fmt", "-l", dir); code != 0 || stdout != "" {
@@ -125,7 +129,7 @@ func TestFmt(t *testing.T) {
 	// A walk skips testdata below its root, but not a root named so.
 	broken := filepath.Join(dir, "testdata", "broken.math")
 	os.Mkdir(filepath.Dir(broken), 0o755)
-	os.WriteFile(broken, []byte("package p\nfunc f( {"), 0o644)
+	os.WriteFile(broken, []byte("func f( {"), 0o644)
 	if code, stdout, stderr := runCmd(t, "", "fmt", "-l", dir); code != 0 || stdout != "" || stderr != "" {
 		t.Errorf("fmt -l with testdata: exit %d\n%s%s", code, stdout, stderr)
 	}

@@ -1,5 +1,3 @@
-package order
-
 // Generic lemmas about preorders.
 theorem LeOfEq[A Preorder](a, b A, h a == b) a <= b {
 	rewrite h

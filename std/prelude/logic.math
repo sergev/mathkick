@@ -1,7 +1,6 @@
 // Package prelude declares the names that every package sees (spec
 // §6.13). The kernel declares Nat, Bool, and the operations on Nat; they
 // are in scope here.
-package prelude
 
 // The true proposition.
 type True inductive Prop {

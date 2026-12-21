@@ -234,6 +234,14 @@ func Lookup(word string) Token {
 	return IDENT
 }
 
+// IsIdent reports whether s is an identifier, and not a keyword or "_".
+func IsIdent(s string) bool {
+	var sc Scanner
+	sc.Init(NewFileSet().AddFile("", []byte(s)), nil, 0)
+	_, tok, lit := sc.Scan()
+	return tok == IDENT && lit == s && s != "_" && sc.ErrorCount == 0
+}
+
 // aliases are the Unicode spellings of tokens (§4.6).
 var aliases = map[rune]Token{
 	'→': ARROW,

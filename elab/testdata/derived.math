@@ -1,5 +1,3 @@
-package p
-
 // The derived constants of inductive types (spec §8.4).
 
 type Vec[A Type] inductive(n Nat) {

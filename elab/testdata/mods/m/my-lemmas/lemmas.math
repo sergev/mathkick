@@ -1,0 +1,5 @@
+// The directory's name is not an identifier.
+
+theorem One() 1 == 1 { rfl }
+
+theorem (n Nat) Mine() n == n { rfl }

@@ -1,5 +1,3 @@
-package p
-
 // simp * and the linear normal form of simp (§7.8).
 
 // Hypotheses that rewrite each other: h2 rewrites b in the target, h1 a.

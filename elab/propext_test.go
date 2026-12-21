@@ -12,9 +12,7 @@ import (
 // TestRewriteIff rewrites with an equivalence in a package that declares
 // Propext as std/logic does (§7.4).
 func TestRewriteIff(t *testing.T) {
-	src := `package logic
-
-axiom Propext[a, b Prop](h a <-> b) a == b
+	src := `axiom Propext[a, b Prop](h a <-> b) a == b
 
 var [P, Q Prop]
 

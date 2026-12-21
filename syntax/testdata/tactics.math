@@ -1,5 +1,3 @@
-package tactics
-
 theorem T(n Nat) P(n) {
 	intro x, {y, hy}
 	h := Lemma(x)

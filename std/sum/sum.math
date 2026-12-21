@@ -1,6 +1,5 @@
 // Package sum defines the disjoint union of two types, and proves facts
 // about it.
-package sum
 
 var (
 	[u, v, w Level]

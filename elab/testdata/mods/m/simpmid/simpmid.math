@@ -1,5 +1,3 @@
-package simpmid
-
 import "example.com/m/simplib"
 
 @simp

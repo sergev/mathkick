@@ -1,5 +1,3 @@
-package p
-
 // if through Ite and Dite, with Decidable instances (§5.11, §8.5).
 
 func max(m, n Nat) Nat {

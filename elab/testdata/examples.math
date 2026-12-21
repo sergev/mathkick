@@ -1,5 +1,3 @@
-package p
-
 // Parts of examples/, as M5 checks them: with eliminators instead of
 // switch and tactics. Implicit arguments are inferred, except the motives
 // of eliminators, which are given, and a few kept explicit on purpose.

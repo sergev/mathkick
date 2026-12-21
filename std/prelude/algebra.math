@@ -1,5 +1,3 @@
-package prelude
-
 // The algebraic classes of ring and linarith (spec §6.13, §7.8), over the
 // classes of operators and numerals, so that their laws are stated, and
 // used, with the operators users write.

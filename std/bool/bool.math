@@ -1,6 +1,5 @@
 // Package bool proves facts about Booleans: the laws of not, and, or, and
 // decide. The prelude has the units and zeros of and and or, and NotNot.
-package bool
 
 var [p Prop]
 

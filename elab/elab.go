@@ -4,8 +4,10 @@
 package elab
 
 import (
+	"cmp"
 	"io"
 	"maps"
+	"path"
 	"time"
 
 	"mathkick/diag"
@@ -16,7 +18,7 @@ import (
 // Config configures the check of a package.
 type Config struct {
 	// Path is the import path of the package, used in kernel names
-	// (§8.9). Until M9, it defaults to the package name.
+	// (§8.9), "main" if empty. Its last element is the package's name.
 	Path string
 	// Universe is the package whose names every package sees (§6.13):
 	// the prelude. It is nil when checking the prelude itself.
@@ -170,7 +172,9 @@ func Check(fset *syntax.FileSet, files []*syntax.SourceFile, env *kernel.Env, co
 			c.pkg.imports = append(c.pkg.imports, p)
 		}
 	}
-	if !c.packageClause() {
+	c.pkg.Path = cmp.Or(conf.Path, "main")
+	c.pkg.Name = path.Base(c.pkg.Path)
+	if len(files) == 0 {
 		return c.pkg
 	}
 	c.printer = Printer{Env: env, Pkg: c.pkg.Path, Nested: c.pkg.Nested}
@@ -237,28 +241,6 @@ func (c *checker) warningf(pos syntax.Pos, format string, args ...any) *diag.Dia
 // unsupported reports a feature of a later milestone.
 func (c *checker) unsupported(pos syntax.Pos, what, milestone string) {
 	c.errorf(pos, "%s not supported yet (%s)", what, milestone)
-}
-
-// packageClause checks that all files belong to one package, and sets
-// its name and path.
-func (c *checker) packageClause() bool {
-	if len(c.files) == 0 {
-		return false
-	}
-	name := c.files[0].Name.Name
-	ok := true
-	for _, f := range c.files[1:] {
-		if f.Name.Name != name {
-			c.errorf(f.Name.Pos(), "package %s; expected package %s", f.Name.Name, name)
-			ok = false
-		}
-	}
-	c.pkg.Name = name
-	c.pkg.Path = c.conf.Path
-	if c.pkg.Path == "" {
-		c.pkg.Path = name
-	}
-	return ok
 }
 
 // object returns the object of a kernel name of the package or the

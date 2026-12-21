@@ -1,6 +1,5 @@
 // Package strings defines functions on characters and strings, through
 // their code points and lists of characters, and proves facts about them.
-package strings
 
 import "std/list"
 

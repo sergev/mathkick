@@ -19,4 +19,4 @@ Like the original, this book is licensed under the [Apache License, Version 2.0]
 
 No knowledge of logic or proof assistants is assumed. If you know Go, the syntax will look familiar; if you want a faster start, read the [tutorial](../doc/Tutorial.md) first. Words you do not know are explained in [Terminology](../doc/Terminology.md), and every detail of the language is in the [Language Specification](../doc/Language_Specification.md).
 
-Every example is checked by Mathkick's tests. An example is a whole file without its `package` clause, unless the text says that it continues the previous one. A comment after a directive, as in `#eval 2 + 2 // 4`, shows what the directive prints.
+Every example is checked by Mathkick's tests. An example is a whole file, unless the text says that it continues the previous one. A comment after a directive, as in `#eval 2 + 2 // 4`, shows what the directive prints.

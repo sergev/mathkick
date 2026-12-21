@@ -179,11 +179,11 @@ func tacStr(t Tactic) string {
 
 func parseTactics(src string) ([]Tactic, string) {
 	fset := NewFileSet()
-	f, errs := ParseFile(fset, "x.math", []byte("package p\ntheorem T() P {\n"+src+"\n}\n"))
+	f, errs := ParseFile(fset, "x.math", []byte("theorem T() P {\n"+src+"\n}\n"))
 	var msgs []string
 	for _, e := range errs {
 		p := fset.Position(e.Pos)
-		msgs = append(msgs, fmt.Sprintf("%d:%d: %s", p.Line-2, p.Column, e.Msg))
+		msgs = append(msgs, fmt.Sprintf("%d:%d: %s", p.Line-1, p.Column, e.Msg))
 	}
 	if len(msgs) > 0 {
 		return nil, strings.Join(msgs, "; ")
@@ -330,7 +330,7 @@ func TestTacticNames(t *testing.T) {
 		t.Errorf("TacticNames is not sorted")
 	}
 	parse := func(name string) []*Error {
-		_, errs := ParseFile(NewFileSet(), "t.math", []byte("package p\n\ntheorem T() True {\n\t"+name+"\n}\n"))
+		_, errs := ParseFile(NewFileSet(), "t.math", []byte("theorem T() True {\n\t"+name+"\n}\n"))
 		return errs
 	}
 	unknown := func(errs []*Error) bool {

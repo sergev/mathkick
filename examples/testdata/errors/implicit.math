@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 type Box[A Type] inductive {
 	Empty
 	Full(x A)

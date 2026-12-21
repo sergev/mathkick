@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // Directives (§6.11). Their output is in directives.out.
 
 func double(n Nat) Nat { n + n }

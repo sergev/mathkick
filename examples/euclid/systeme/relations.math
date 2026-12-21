@@ -1,5 +1,3 @@
-package systeme
-
 // The diagrammatic relations, as methods on the sorts: c.OnLine(L) is
 // Lean's c.onLine L.
 

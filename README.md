@@ -6,11 +6,9 @@ Mathkick is a proof assistant with the look and feel of Go. You use it to write 
 
 It is inspired by [Lean](https://lean-lang.org) and is based on dependent type theory, specifically a variant of the Calculus of Inductive Constructions. Propositions are types, and a proof is a term of that type. A small trusted kernel checks every proof, so a bug elsewhere in the tool cannot make a false theorem pass.
 
-Mathkick's syntax follows Go. Code is organized in packages and uses `func`, `type`, `struct`, and `interface`, with braces and no semicolons. A theorem's body is a block of tactics, and proofs can also be written directly as terms.
+Mathkick's syntax follows Go. Code is organized in packages, one per directory, and uses `func`, `type`, `struct`, and `interface`, with braces and no semicolons. A theorem's body is a block of tactics, and proofs can also be written directly as terms.
 
 ```go
-package arith
-
 // Addition on the predeclared natural numbers, by recursion on n.
 func add(m, n Nat) Nat {
     switch n {

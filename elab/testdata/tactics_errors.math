@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 var [P, Q Prop]
 
 // §7.1: goals left at the end of a block.

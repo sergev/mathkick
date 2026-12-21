@@ -1,5 +1,4 @@
 // Derived instances of an imported package.
-package dequse
 
 import "example.com/m/deqlib"
 

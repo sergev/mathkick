@@ -1,5 +1,3 @@
-package funext
-
 import _ "std/logic"
 
 // funext (§7.4).

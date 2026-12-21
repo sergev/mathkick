@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 var [B Type]
 
 func shadow(B Nat) Nat { B } // ERROR "parameter B shadows variable B"

@@ -1,5 +1,3 @@
-package p
-
 // unfold and simp on a function whose body switches on a term that is
 // not a variable: its equation keeps the switch (§8.6).
 func keep(xs List[Nat], p func(Nat) Bool) List[Nat] {

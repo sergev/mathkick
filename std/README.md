@@ -11,7 +11,7 @@ The prelude (`std/prelude`) is every package's universe block, and tactics build
 
 Everything else goes in a package `std/<name>`, imported where it is used. A package covers one topic, named as Go would name it: the type it defines (`option`, `fin`), or the subject (`order`, `nat`, `set`). Lemmas about a type of the prelude go in the package for that type (`std/bool`, `std/prod`, `std/strings`, `std/list`), not in the prelude.
 
-A package starts with a comment `// Package name …` that says what it holds, and declares its shared implicit parameters once, in a `var` block (spec §6.4).
+One file of a package starts with a comment `// Package name …` that says what it holds, followed by a blank line (spec §4.1). A file declares its shared implicit parameters once, in a `var` block (spec §6.4).
 
 ## Naming
 

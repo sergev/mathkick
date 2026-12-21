@@ -1,5 +1,4 @@
 // Theorem Proving in Lean 4, "Induction and Recursion", exercises.
-package recursion
 
 // Exercise 1: properties of add and mul, proved by recursive theorems:
 // each proof is a function defined by pattern matching.

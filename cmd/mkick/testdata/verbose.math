@@ -1,5 +1,3 @@
-package verbose
-
 theorem Auto(a, b, c Prop, f a -> b) a -> c {
 	auto
 }

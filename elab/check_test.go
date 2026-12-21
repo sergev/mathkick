@@ -133,22 +133,24 @@ func describe(ds []*diag.Diagnostic) string {
 	return s
 }
 
-func TestPackageClause(t *testing.T) {
-	dir := t.TempDir()
-	a, b := filepath.Join(dir, "a.math"), filepath.Join(dir, "b.math")
-	os.WriteFile(a, []byte("package p\n\naxiom A() Prop\n"), 0o644)
-	os.WriteFile(b, []byte("package q\n\naxiom A() Prop\n"), 0o644)
-	fset := syntax.NewFileSet()
-	ds := checkSource(t, fset, nil, a, b).Diagnostics()
-	if len(ds) != 1 || ds[0].Msg != "package q; expected package p" {
-		t.Errorf("got %s", describe(ds))
+// TestPackageName checks the name and path of a package without an import
+// path.
+func TestPackageName(t *testing.T) {
+	fset, env, prelude := sharedPrelude(t)
+	f, errs := syntax.ParseFile(fset, "x.math", []byte("axiom A() Prop\n"))
+	if len(errs) > 0 {
+		t.Fatal(errs[0].Msg)
+	}
+	diags := diag.NewList(fset)
+	pkg := Check(fset, []*syntax.SourceFile{f}, env, &Config{Universe: prelude}, diags)
+	if pkg.Name != "main" || pkg.Path != "main" || diags.Len() > 0 {
+		t.Errorf("name %q, path %q, %d diagnostics", pkg.Name, pkg.Path, diags.Len())
 	}
 }
 
 func TestInductiveTypes(t *testing.T) {
 	fset := syntax.NewFileSet()
-	src := []byte(`package p
-type Color inductive { Red; Green }
+	src := []byte(`type Color inductive { Red; Green }
 type List[A Type] inductive { Nil; Cons(head A, tail List[A]) }
 type Box[u Level, A Sort(u)] inductive { Mk(x A) }
 type Wrap inductive { Mk(t Type) }
@@ -169,7 +171,7 @@ type Sigma[u, v Level, A Sort(u), B func(A) Sort(v)] struct { fst A; snd B(fst) 
 	for _, d := range diags.Diagnostics() {
 		t.Fatal(d.Msg)
 	}
-	p := &Printer{Env: env, Pkg: "p", Explicit: true}
+	p := &Printer{Env: env, Pkg: "main", Explicit: true}
 	for name, want := range map[string]string{
 		"Color":     "Type",
 		"List":      "func[A Type]() Type",
@@ -184,7 +186,7 @@ type Sigma[u, v Level, A Sort(u), B func(A) Sort(v)] struct { fst A; snd B(fst) 
 		"Color.Rec": "func[motive Color -> Sort(u)]() motive(Color.Red) -> motive(Color.Green) -> (func(t Color) motive(t))",
 	} {
 		parts := strings.Split(name, ".")
-		d, ok := env.Lookup(kernel.MkName("p", parts...))
+		d, ok := env.Lookup(kernel.MkName("main", parts...))
 		if !ok {
 			t.Errorf("%s not declared", name)
 			continue

@@ -1,0 +1,3 @@
+import . "example.com/m/my-lemmas"
+
+theorem D() 1 == 1 { exact One() }

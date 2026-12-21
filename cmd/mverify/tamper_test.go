@@ -9,9 +9,7 @@ import (
 )
 
 // The package that the tampering tests edit.
-const pkgT = `package a
-
-type T inductive {
+const pkgT = `type T inductive {
 	Leaf
 	Node(l, r T)
 }

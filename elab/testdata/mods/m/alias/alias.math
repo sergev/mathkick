@@ -1,0 +1,3 @@
+import lemmas "example.com/m/my-lemmas"
+
+theorem T() 1 == 1 { exact lemmas.One() }

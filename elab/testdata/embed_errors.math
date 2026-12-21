@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // §6.7.3: different embedded structures may not contribute the same field.
 type Left struct {
 	val Nat

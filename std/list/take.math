@@ -1,5 +1,3 @@
-package list
-
 import "std/fin"
 
 var (

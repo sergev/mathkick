@@ -26,7 +26,7 @@ Mathkick needs Go 1.24 or later. In the Mathkick source tree, install the comman
 go install ./cmd/mkick
 ```
 
-Like a Go program, a Mathkick project is a *module*: a directory with a file `mathkick.mod`. Each subdirectory is a *package*, and source files end in `.math`.
+Like a Go program, a Mathkick project is a *module*: a directory with a file `mathkick.mod`. Each directory of source files is a *package*, named after the directory. Source files end in `.math`, and unlike in Go, they have no `package` clause.
 
 ```sh
 mkdir hello && cd hello
@@ -49,16 +49,14 @@ An editor makes proofs much easier to write, because it shows the goals at the c
 Put this in `hello/first.math`:
 
 ```go
-package hello
-
 func square(n Nat) Nat { n * n }
 
 func max(a, b Nat) Nat { if a < b { b } else { a } }
 
-#eval square(12)   // 144
-#eval max(3, 7)    // 7
-#check square      // square(n Nat) Nat
-#reduce square(3)  // 9
+#eval square(12)  // 144
+#eval max(3, 7)   // 7
+#check square     // square(n Nat) Nat
+#reduce square(3) // 9
 ```
 
 Things to notice:
@@ -158,10 +156,10 @@ theorem DoubleAdd(n Nat) double(n) == n + n {
 Mathkick reports the error, followed by the goal at that point, with its hypotheses and its target after `|-`:
 
 ```text
-first.math:13:20: error: rfl: double(Nat.Succ(k)) and Nat.Succ(k) + Nat.Succ(k) are not definitionally equal
-first.math:13:20: note: k Nat
-first.math:13:20: note: ih double(k) == k + k
-first.math:13:20: note: |- double(Nat.Succ(k)) == Nat.Succ(k) + Nat.Succ(k)
+first.math:11:20: error: rfl: double(Nat.Succ(k)) and Nat.Succ(k) + Nat.Succ(k) are not definitionally equal
+first.math:11:20: note: k Nat
+first.math:11:20: note: ih double(k) == k + k
+first.math:11:20: note: |- double(Nat.Succ(k)) == Nat.Succ(k) + Nat.Succ(k)
 ```
 
 In an editor with the extension, the goal panel shows the same goals as you move the cursor through the proof. Without one, to see the goals at any point of a proof that works, write `trace` there: it prints them in the same form, as a note, and changes nothing. A forgotten case is reported too ("missing case Succ"). And when you do not know a proof yet, write `sorry`: it closes any goal, and Mathkick warns "declaration uses sorry", so the hole is not forgotten.
@@ -199,8 +197,6 @@ Equations are only one kind of proposition. Others are built with operators that
 A proof of `P -> Q` is a function from proofs of `P` to proofs of `Q`, so using it is a function call. Parameters of a theorem are hypotheses: `(h P && Q)` reads "given a proof `h` of `P && Q`".
 
 ```go
-package hello
-
 theorem AndSwap[P, Q Prop](h P && Q) Q && P {
 	h1, h2 := h
 	constructor
@@ -247,8 +243,6 @@ The bigger example builds, in a few steps, the core of a compiler for arithmetic
 An expression is a number, a variable, a sum, or a product. In Go this would be an interface with four struct types. In Mathkick it is one *inductive type*, with four constructors:
 
 ```go
-package calc
-
 type Expr inductive {
 	Num(n Nat)
 	Var(i Nat)
@@ -552,14 +546,12 @@ theorem Sum2Pos[A Sized](a, b A) 1 < sum2(a, b) {
 The standard library holds definitions and proved facts, ready to use. Packages are imported as in Go:
 
 ```go
-package hello
-
 import "std/list"
 
 func evens(n Nat) List[Nat] {
 	switch n {
 	case Zero:    Nil
-	case Succ(k): Cons(2 * k, evens(k))
+	case Succ(k): Cons(2*k, evens(k))
 	}
 }
 
@@ -580,11 +572,9 @@ theorem EvensRevRev(n Nat) evens(n).Reverse().Reverse() == evens(n) {
 `@derive` writes the instances that make `decide` and defaults work on your own types:
 
 ```go
-package hello
-
 import "std/nat"
 
-theorem Divides(a, b Nat, h nat.Dvd(a, b)) nat.Dvd(a, b*3 + b) {
+theorem Divides(a, b Nat, h nat.Dvd(a, b)) nat.Dvd(a, b*3+b) {
 	exact nat.DvdAdd(nat.DvdMul(h, 3), h)
 }
 
@@ -612,8 +602,6 @@ theorem Different() Suit.Hearts != Suit.Spades {
 Six tactics do much of the routine work:
 
 ```go
-package hello
-
 theorem Small() 2 + 3 < 10 && 7%2 == 1 {
 	decide
 }
@@ -636,8 +624,6 @@ theorem Square(a, b Int) (a + b)^2 == a^2 + 2*a*b + b^2 {
 ```
 
 ```go
-package hello
-
 import "std/rat"
 
 theorem Mean(x, y rat.Rat, h x < y) x < (x+y) / 2 {

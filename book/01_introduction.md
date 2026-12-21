@@ -47,11 +47,9 @@ theorem AndCommutative(p, q Prop) p && q -> q && p {
 }
 ```
 
-To run an example, put it into a file, with a package clause at the top, and check the file:
+To run an example, put it into a file, and check the file:
 
 ```go
-package main
-
 theorem AndCommutative(p, q Prop) p && q -> q && p {
 	intro {hp, hq}
 	exact {hq, hp}

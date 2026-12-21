@@ -1,5 +1,3 @@
-package deqlib
-
 type Point struct {
 	X, Y Nat
 }

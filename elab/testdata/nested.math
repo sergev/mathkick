@@ -1,5 +1,3 @@
-package p
-
 // Nested inductive types (§6.7.2): each nested occurrence becomes an
 // auxiliary type of a mutual group.
 

@@ -1,5 +1,3 @@
-package prelude
-
 // Well-founded recursion (spec §6.9). A function with a decreasing clause
 // is compiled to WellFounded.Fix, with a proof that its measure's order
 // is well-founded. Everything here is proved without axioms, so that

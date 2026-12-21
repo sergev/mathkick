@@ -1,5 +1,3 @@
-package exercises
-
 import "std/option"
 
 // Division that fails on zero.

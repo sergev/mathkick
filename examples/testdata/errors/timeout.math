@@ -1,7 +1,5 @@
 // errorcheck -timeout=1s
 
-package p
-
 // §6.1: a declaration or directive that exceeds the time limit fails,
 // and the rest of the package is not checked.
 

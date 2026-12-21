@@ -86,9 +86,9 @@ func messages(ds []Diagnostic) string {
 func TestDiagnostics(t *testing.T) {
 	root := writeModule(t, map[string]string{
 		"mathkick.mod": "module example.com/t\n",
-		"a/a.math":     "package a\n\nimport \"example.com/t/b\"\n\ntheorem T() b.Two() == 2 { rfl }\n",
-		"a/other.math": "package a\n\ntheorem U() 1 + 1 == 2 { rfl }\n",
-		"b/b.math":     "package b\n\nfunc Two() Nat { 2 }\n",
+		"a/a.math":     "import \"example.com/t/b\"\n\ntheorem T() b.Two() == 2 { rfl }\n",
+		"a/other.math": "theorem U() 1 + 1 == 2 { rfl }\n",
+		"b/b.math":     "func Two() Nat { 2 }\n",
 	})
 	c := newClient(t, Options{})
 	c.initialize()
@@ -106,7 +106,7 @@ func TestDiagnostics(t *testing.T) {
 		t.Fatalf("diagnostics of an unknown tactic:\n%s", messages(ds))
 	}
 	col := strings.Index(broken, "rfll") - strings.LastIndex(broken[:strings.Index(broken, "rfll")], "\n") - 1
-	if r := ds[0].Range; r.Start != (Position{4, col}) || r.End != (Position{4, col + 4}) {
+	if r := ds[0].Range; r.Start != (Position{2, col}) || r.End != (Position{2, col + 4}) {
 		t.Errorf("range of the error: %+v", r)
 	}
 	// The fix clears it.
@@ -116,20 +116,20 @@ func TestDiagnostics(t *testing.T) {
 	}
 	// An edit of the imported package, unsaved, breaks the importer.
 	bPath := filepath.Join(root, "b", "b.math")
-	b := c.open(bPath, "package b\n\nfunc Two() Nat { 2 }\n")
+	b := c.open(bPath, "func Two() Nat { 2 }\n")
 	if ds := c.diagnostics(b); len(ds) != 0 {
 		t.Errorf("diagnostics of b:\n%s", messages(ds))
 	}
-	c.change(b, 2, "package b\n\nfunc Two() Nat { 3 }\n")
+	c.change(b, 2, "func Two() Nat { 3 }\n")
 	if ds := c.diagnostics(b); len(ds) != 0 {
 		t.Errorf("diagnostics of b after the edit:\n%s", messages(ds))
 	}
-	if ds := c.diagnostics(a); len(ds) != 1 || ds[0].Range.Start.Line != 4 {
+	if ds := c.diagnostics(a); len(ds) != 1 || ds[0].Range.Start.Line != 2 {
 		t.Errorf("diagnostics of a after an edit of b:\n%s", messages(ds))
 	}
 	// An error in another file of the package, not open, is published
 	// for it.
-	c.change(b, 3, "package b\n\nfunc Two() Nat { 2 }\n")
+	c.change(b, 3, "func Two() Nat { 2 }\n")
 	if ds := c.diagnostics(b); len(ds) != 0 {
 		t.Errorf("diagnostics of b after the edit back:\n%s", messages(ds))
 	}
@@ -137,11 +137,11 @@ func TestDiagnostics(t *testing.T) {
 		t.Errorf("diagnostics of a after the edit back:\n%s", messages(ds))
 	}
 	other := filepath.Join(root, "a", "other.math")
-	if err := os.WriteFile(other, []byte("package a\n\ntheorem U() 1 + 1 == 3 { rfl }\n"), 0o644); err != nil {
+	if err := os.WriteFile(other, []byte("theorem U() 1 + 1 == 3 { rfl }\n"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	c.notify("workspace/didChangeWatchedFiles", map[string]any{"changes": []any{map[string]any{"uri": pathURI(other), "type": 2}}})
-	if ds := c.diagnostics(pathURI(other)); len(ds) != 1 || ds[0].Range.Start.Line != 2 {
+	if ds := c.diagnostics(pathURI(other)); len(ds) != 1 || ds[0].Range.Start.Line != 0 {
 		t.Errorf("diagnostics of a file changed on disk:\n%s", messages(ds))
 	}
 	c.request("shutdown", nil)
@@ -152,7 +152,7 @@ func TestSyntaxErrorDiagnostics(t *testing.T) {
 	root := writeModule(t, map[string]string{"mathkick.mod": "module example.com/t\n"})
 	c := newClient(t, Options{})
 	c.initialize()
-	uri := c.open(filepath.Join(root, "p", "p.math"), "package p\n\ntheorem T() 1 == 1 { rfl \n")
+	uri := c.open(filepath.Join(root, "p", "p.math"), "theorem T() 1 == 1 { rfl \n")
 	ds := c.diagnostics(uri)
 	if len(ds) == 0 || ds[0].Severity != severityError {
 		t.Errorf("diagnostics of a syntax error:\n%s", messages(ds))
@@ -165,9 +165,7 @@ func TestTimeLimit(t *testing.T) {
 	root := writeModule(t, map[string]string{"mathkick.mod": "module example.com/t\n"})
 	c := newClient(t, Options{Timeout: 500 * time.Millisecond})
 	c.initialize()
-	uri := c.open(filepath.Join(root, "p", "p.math"), `package p
-
-func count(n Nat) Nat {
+	uri := c.open(filepath.Join(root, "p", "p.math"), `func count(n Nat) Nat {
 	switch n {
 	case 0:     0
 	case k + 1: count(k)
@@ -177,7 +175,7 @@ func count(n Nat) Nat {
 #eval count(1000000000)
 `)
 	ds := c.diagnostics(uri)
-	if len(ds) != 1 || !strings.Contains(ds[0].Message, "time limit exceeded") || ds[0].Range.Start.Line != 9 {
+	if len(ds) != 1 || !strings.Contains(ds[0].Message, "time limit exceeded") || ds[0].Range.Start.Line != 7 {
 		t.Errorf("diagnostics of a long reduction:\n%s", messages(ds))
 	}
 	c.request("shutdown", nil)
@@ -190,13 +188,13 @@ func TestCancel(t *testing.T) {
 	root := writeModule(t, map[string]string{"mathkick.mod": "module example.com/t\n"})
 	c := newClient(t, Options{Timeout: time.Minute})
 	c.initialize()
-	slow := "package p\n\nfunc count(n Nat) Nat {\n\tswitch n {\n\tcase 0:     0\n\tcase k + 1: count(k)\n\t}\n}\n\n#eval count(1000000000)\n"
+	slow := "func count(n Nat) Nat {\n\tswitch n {\n\tcase 0:     0\n\tcase k + 1: count(k)\n\t}\n}\n\n#eval count(1000000000)\n"
 	uri := c.open(filepath.Join(root, "p", "p.math"), slow)
 	time.Sleep(300 * time.Millisecond) // the check has started
 	start := time.Now()
-	c.change(uri, 2, "package p\n\ntheorem T() 1 == 2 { rfl }\n")
+	c.change(uri, 2, "theorem T() 1 == 2 { rfl }\n")
 	ds := c.diagnostics(uri)
-	if len(ds) != 1 || ds[0].Range.Start.Line != 2 {
+	if len(ds) != 1 || ds[0].Range.Start.Line != 0 {
 		t.Errorf("diagnostics after the edit:\n%s", messages(ds))
 	}
 	if d := time.Since(start); d > 20*time.Second {

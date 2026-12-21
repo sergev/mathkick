@@ -1,5 +1,3 @@
-package prelude
-
 // Facts about Nat for the proofs about Int.
 
 // (a + b) + (c + d) == (a + c) + (b + d).

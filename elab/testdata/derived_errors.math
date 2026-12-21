@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // The names of derived constants are reserved in every type's namespace.
 func (n Nat) Below() Nat { n } // ERROR "Below redeclared in Nat"
 

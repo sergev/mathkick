@@ -1,5 +1,3 @@
-package exprs
-
 func ops() Prop { a + b*c == d && !e || f -> g <-> h }
 
 func pow() Nat { -x^2^y }

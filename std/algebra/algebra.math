@@ -3,7 +3,6 @@
 // Its semirings and rings, which need not be commutative, have instances
 // for the prelude's CommSemiring and CommRing, so that the generic lemmas
 // apply to them, and ring proves their equations written with operators.
-package algebra
 
 // A semigroup, written with Op.
 type Semigroup[M Type] interface {

@@ -1,5 +1,3 @@
-package instblank
-
 import (
 	"example.com/m/cls"
 	_ "example.com/m/insta"

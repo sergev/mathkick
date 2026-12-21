@@ -91,9 +91,7 @@ func TestPreludeReplay(t *testing.T) {
 		}
 	}
 	// Literals, strings, and quotients work in the new environment.
-	src := `package p
-
-theorem Lit() 2 + 3 == 5 { decide }
+	src := `theorem Lit() 2 + 3 == 5 { decide }
 
 theorem Str() "ab" == "ab" { rfl }
 

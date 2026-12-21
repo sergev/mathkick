@@ -1,7 +1,5 @@
 // errorcheck -maxmem=128MiB
 
-package p
-
 // §6.1: an #eval that exceeds the memory limit.
 
 type Tree inductive {

@@ -1,6 +1,5 @@
 // Theorem Proving in Lean 4, "Inductive Types": inductively defined
 // types. MyNat and MyList stand for the book's Hidden.Nat and Hidden.List.
-package indtypes
 
 type MyNat inductive {
 	Zero

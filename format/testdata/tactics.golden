@@ -1,5 +1,3 @@
-package p
-
 // The tactics of M14, and locations.
 theorem T(x Nat) P {
 	clear h1, h2

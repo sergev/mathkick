@@ -1,5 +1,3 @@
-package p
-
 // The checker behind omega (§7.8), with hand-written certificates.
 
 #axioms CheckSound

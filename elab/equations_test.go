@@ -24,7 +24,7 @@ func TestIsEquationName(t *testing.T) {
 // reflEquation declares f.Eq1: f(xs) == f(xs), by hand.
 func reflEquation(c *checker, objs []*Object) {
 	for _, obj := range objs {
-		if obj.Kind != ObjFunc || c.pkg.Path != "p" {
+		if obj.Kind != ObjFunc || c.pkg.Path != "main" {
 			continue
 		}
 		d, _ := c.env.Lookup(obj.KName)
@@ -64,9 +64,7 @@ func must(t *kernel.Expr, err error) *kernel.Expr {
 func TestEquationNames(t *testing.T) {
 	equationHook = reflEquation
 	defer func() { equationHook = nil }()
-	src := `package p
-
-func double(n Nat) Nat { n + n }
+	src := `func double(n Nat) Nat { n + n }
 
 func (n Nat) Triple() Nat { n + n + n }
 

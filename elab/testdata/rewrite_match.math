@@ -1,5 +1,3 @@
-package rewritematch
-
 // Matching in rewrite and simp (§7.4): no unfolding of definitions, the
 // projected value of a projection, and one equation step of a structural
 // function whose arguments select it.

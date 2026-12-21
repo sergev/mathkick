@@ -44,7 +44,6 @@ func parseSrc(t *testing.T, src string) *SourceFile {
 
 func TestDecls(t *testing.T) {
 	f := parseSrc(t, `// Package p is a test.
-package p
 
 import "std/nat"
 import (
@@ -119,8 +118,8 @@ instance ListMonoid[A Type] Monoid[List[A]] {
 #eval add(2, 3)
 #print
 `)
-	if f.Name.Name != "p" || f.Doc == nil || f.Doc.List[0].Text != "// Package p is a test." {
-		t.Errorf("package clause: %v %v", f.Name, f.Doc)
+	if f.Doc == nil || f.Doc.List[0].Text != "// Package p is a test." {
+		t.Errorf("package doc: %v", f.Doc)
 	}
 	if len(f.Imports) != 2 || !f.Imports[1].Grouped || len(f.Imports[1].Specs) != 3 {
 		t.Fatalf("imports: %v", f.Imports)
@@ -216,18 +215,19 @@ instance ListMonoid[A Type] Monoid[List[A]] {
 
 func TestDeclErrors(t *testing.T) {
 	tests := []struct{ src, want string }{
-		{"func f() Nat { 0 }", "1:1: unexpected func, expected package clause"},
-		{"package p\nfunc f() { 0 }", "2:10: missing result type: func declarations need one"},
-		{"package p\nfunc f() Nat\n{ 0 }", "2:13: unexpected newline before {: the body must start on the same line"},
-		{"package p\nfunc f() Nat { 0 }\nimport \"x\"", "3:1: imports must appear before other declarations"},
-		{"package p\ntype T foo", "2:8: unexpected name foo, expected =, inductive, struct, or interface"},
-		{"package p\nx", "2:1: unexpected name x, expected declaration"},
-		{"package p\ntype S struct { f(x) }", "2:17: embedded field must be a type name"},
-		{"package p\nimport \"\"", "2:8: invalid import path: empty"},
-		{"package p\nfunc f[]() Nat { 0 }", "2:8: empty bracket parameters"},
-		{"package p\ntype T[] struct {}", "2:8: empty bracket parameters"},
-		{"package p\nvar []", "2:6: empty bracket parameters"},
-		{"package p\ntype T inductive(Nat, Bool) {}", ""},
+		{"package p\nfunc f() Nat { 0 }", "1:1: a file has no package clause: its directory is the package"},
+		{"// Package p is old.\npackage p\n\nimport \"x\"\n\nfunc f() { 0 }", "2:1: a file has no package clause: its directory is the package; 6:10: missing result type: func declarations need one"},
+		{"func f() { 0 }", "1:10: missing result type: func declarations need one"},
+		{"func f() Nat\n{ 0 }", "1:13: unexpected newline before {: the body must start on the same line"},
+		{"func f() Nat { 0 }\nimport \"x\"", "2:1: imports must appear before other declarations"},
+		{"type T foo", "1:8: unexpected name foo, expected =, inductive, struct, or interface"},
+		{"x", "1:1: unexpected name x, expected declaration"},
+		{"type S struct { f(x) }", "1:17: embedded field must be a type name"},
+		{"import \"\"", "1:8: invalid import path: empty"},
+		{"func f[]() Nat { 0 }", "1:8: empty bracket parameters"},
+		{"type T[] struct {}", "1:8: empty bracket parameters"},
+		{"var []", "1:6: empty bracket parameters"},
+		{"type T inductive(Nat, Bool) {}", ""},
 	}
 	for _, tt := range tests {
 		fset := NewFileSet()
@@ -243,13 +243,51 @@ func TestDeclErrors(t *testing.T) {
 	}
 }
 
+func TestPackageDoc(t *testing.T) {
+	tests := []struct {
+		src, doc string
+		decls    int
+	}{
+		{"", "", 0},
+		{"// Package p.\n", "// Package p.", 0},
+		{"// Package p.\n\nfunc f() Nat { 0 }", "// Package p.", 1},
+		{"/*\nPackage p.\n*/\n\nfunc f() Nat { 0 }", "/*\nPackage p.\n*/", 1},
+		{"// errorcheck\n\n// Package p.\nimport \"x\"\n", "// Package p.", 0},
+		{"// Package is a word.\nfunc f() Nat { 0 }", "", 1}, // the doc of f
+		{"// Helpers.\n\nfunc f() Nat { 0 }", "", 1},
+		{"func f() Nat { 0 }\n\n// Package p.\n", "", 1},
+		{"package p\nfunc f() Nat { 0 }\nfunc g() Nat { 0 }", "", 2}, // an error, then f and g
+	}
+	for _, tt := range tests {
+		f, _ := ParseFile(NewFileSet(), "x.math", []byte(tt.src))
+		doc := ""
+		if f.Doc != nil {
+			doc = f.Doc.List[0].Text
+		}
+		if doc != tt.doc || len(f.Decls) != tt.decls {
+			t.Errorf("%q: doc %q, %d declarations", tt.src, doc, len(f.Decls))
+		}
+	}
+}
+
+func TestIsIdent(t *testing.T) {
+	for s, want := range map[string]bool{
+		"list": true, "αβ": true, "x1": true,
+		"": false, "_": false, "my-lemmas": false, "example.com": false, "func": false, "Type": false, "1a": false, "a b": false, " a": false,
+	} {
+		if IsIdent(s) != want {
+			t.Errorf("IsIdent(%q) = %v", s, !want)
+		}
+	}
+}
+
 func TestRecovery(t *testing.T) {
 	// Each declaration reports at most one error, and parsing resumes at
 	// the next declaration.
-	src := "package p\nfunc a() Nat { 1 +* 2 }\nfunc b() Nat { 0755 + 1.5 }\nfunc c() Nat { 0 }\n"
+	src := "func a() Nat { 1 +* 2 }\nfunc b() Nat { 0755 + 1.5 }\nfunc c() Nat { 0 }\n"
 	fset := NewFileSet()
 	f, errs := ParseFile(fset, "x.math", []byte(src))
-	if len(errs) != 2 || fset.Position(errs[0].Pos).Line != 2 || fset.Position(errs[1].Pos).Line != 3 {
+	if len(errs) != 2 || fset.Position(errs[0].Pos).Line != 1 || fset.Position(errs[1].Pos).Line != 2 {
 		t.Errorf("errors: %v", errs)
 	}
 	if len(f.Decls) != 3 {
@@ -335,11 +373,11 @@ func TestParserTotal(t *testing.T) {
 
 func TestDeepNesting(t *testing.T) {
 	for _, src := range []string{
-		"package p\nfunc f() Nat { " + strings.Repeat("(", 100000) + " }",
-		"package p\nfunc f() Nat { " + strings.Repeat("!", 100000) + "x }",
-		"package p\nfunc f() Type(" + strings.Repeat("(", 100000) + ") { 0 }",
-		"package p\ntheorem t() P { " + strings.Repeat("{ ", 100000) + " }",
-		"package p\nfunc f() Nat { switch x { case " + strings.Repeat("{", 100000) + " } }",
+		"func f() Nat { " + strings.Repeat("(", 100000) + " }",
+		"func f() Nat { " + strings.Repeat("!", 100000) + "x }",
+		"func f() Type(" + strings.Repeat("(", 100000) + ") { 0 }",
+		"theorem t() P { " + strings.Repeat("{ ", 100000) + " }",
+		"func f() Nat { switch x { case " + strings.Repeat("{", 100000) + " } }",
 	} {
 		_, errs := ParseFile(NewFileSet(), "x.math", []byte(src))
 		if len(errs) != 1 || errs[0].Msg != "nesting too deep" {

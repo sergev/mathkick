@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // An implicit argument that nothing determines.
 func a() Prop { List.Nil == List.Nil } // ERROR "cannot infer the implicit argument A of List.Nil"
 

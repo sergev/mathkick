@@ -1,5 +1,3 @@
-package examples
-
 import "std/order"
 
 // Generic lemmas at Nat and Int.

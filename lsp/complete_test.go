@@ -24,20 +24,20 @@ func TestFormatting(t *testing.T) {
 		}
 		return m.Result
 	}
-	uri := c.open(filepath.Join(root, "p", "p.math"), "package p\n\nfunc  F() Nat {1}\n")
+	uri := c.open(filepath.Join(root, "p", "p.math"), "func  F() Nat {1}\n")
 	var edits []struct {
 		Range   Range
 		NewText string
 	}
 	json.Unmarshal(format(uri), &edits)
-	if len(edits) != 1 || edits[0].NewText != "package p\n\nfunc F() Nat { 1 }\n" || edits[0].Range != (Range{Position{0, 0}, Position{3, 0}}) {
+	if len(edits) != 1 || edits[0].NewText != "func F() Nat { 1 }\n" || edits[0].Range != (Range{Position{0, 0}, Position{1, 0}}) {
 		t.Errorf("edits of a misformatted file: %+v", edits)
 	}
-	c.change(uri, 2, "package p\n\nfunc F() Nat { 1 }\n")
+	c.change(uri, 2, "func F() Nat { 1 }\n")
 	if r := string(format(uri)); r != "[]" {
 		t.Errorf("edits of a formatted file: %s", r)
 	}
-	c.change(uri, 3, "package p\n\nfunc F() Nat { 1 \n")
+	c.change(uri, 3, "func F() Nat { 1 \n")
 	if r := string(format(uri)); r != "null" {
 		t.Errorf("edits of a file with a syntax error: %s", r)
 	}
@@ -46,9 +46,7 @@ func TestFormatting(t *testing.T) {
 }
 
 func TestCompletion(t *testing.T) {
-	text := `package p
-
-import (
+	text := `import (
 	"std/list"
 	"std/nat"
 )

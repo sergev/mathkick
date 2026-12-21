@@ -1,5 +1,3 @@
-package p
-
 // auto (§7.8).
 
 var [a, b, c Prop]

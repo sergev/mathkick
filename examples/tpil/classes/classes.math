@@ -1,5 +1,4 @@
 // Theorem Proving in Lean 4, chapter "Type Classes".
-package classes
 
 // From records to classes: first, the operation is passed by hand.
 

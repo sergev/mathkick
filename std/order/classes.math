@@ -1,7 +1,6 @@
 // Package order declares preorders, partial orders, and linear orders as
 // classes over the prelude's LE and LT, generic lemmas about them, Min and
 // Max, and instances for Nat, Int, and Bool.
-package order
 
 // A reflexive and transitive <=, with < its strict part.
 type Preorder[A Type] interface {

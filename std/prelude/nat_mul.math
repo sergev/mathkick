@@ -1,5 +1,3 @@
-package prelude
-
 // Multiplication (§5.7) recurses on its second argument.
 @simp
 theorem (n Nat) MulZero() n * 0 == 0 { rfl }

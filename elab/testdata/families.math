@@ -1,5 +1,3 @@
-package p
-
 // Switch on inductive families (§5.11).
 
 type Vec[A Type] inductive(n Nat) {

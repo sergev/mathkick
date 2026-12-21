@@ -1,5 +1,3 @@
-package examples
-
 import "std/nat"
 
 // Well-founded recursion. The library's Gcd recurses on its second

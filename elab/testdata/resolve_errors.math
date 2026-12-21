@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 type Semigroup[M Type] interface {
 	op(a, b M) M
 }

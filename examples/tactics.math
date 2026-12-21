@@ -1,5 +1,3 @@
-package examples
-
 // One example of every tactic and combinator of the spec (§7).
 
 import . "std/classical"

@@ -179,9 +179,7 @@ func keys(m map[string]bool) []string {
 }
 
 // The package of TestShow and TestExpect.
-const pkgA = `package a
-
-type Color struct {
+const pkgA = `type Color struct {
 	R, G Nat
 }
 
@@ -220,17 +218,13 @@ axiom "example.com/x/a".Magic : Π(p : Prop). p
 
 // TestExpect compares the export of proofs with that of their statements.
 func TestExpect(t *testing.T) {
-	stmts := `package a
-
-func Double(n Nat) Nat { n + n }
+	stmts := `func Double(n Nat) Nat { n + n }
 
 theorem DoubleTwo() Double(2) == 4 { sorry }
 
 theorem AddZero(n Nat) n + 0 == n { sorry }
 `
-	proofs := `package a
-
-func Double(n Nat) Nat { n + n }
+	proofs := `func Double(n Nat) Nat { n + n }
 
 theorem DoubleTwo() Double(2) == 4 { rfl }
 

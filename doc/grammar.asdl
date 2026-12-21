@@ -11,7 +11,7 @@ module Grammar {
 
     -- Source files (§6.1)
 
-    SourceFile = (identifier package, Import* imports, TopLevel* decls)
+    SourceFile = (Import* imports, TopLevel* decls)
 
     Import = (ImportName? name, string path)
 

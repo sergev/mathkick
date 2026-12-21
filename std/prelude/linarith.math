@@ -1,5 +1,3 @@
-package prelude
-
 // The lemmas with which linarith (spec §7.8) proves its goals, in a
 // linearly ordered field. The tactic finds, by Fourier–Motzkin
 // elimination, non-negative multiples of its facts, 0 <= e or 0 < e,

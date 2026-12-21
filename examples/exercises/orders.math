@@ -1,5 +1,3 @@
-package exercises
-
 import "std/order"
 
 // Max and min, generically and at Nat and Int.

@@ -1,6 +1,5 @@
 // Package logic proves facts about the connectives, and declares
 // propositional extensionality (spec §8.7).
-package logic
 
 // Equivalent propositions are equal.
 axiom Propext[a, b Prop](h a <-> b) a == b

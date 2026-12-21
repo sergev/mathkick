@@ -1,0 +1,3 @@
+package clause
+
+func F() Nat { 0 }

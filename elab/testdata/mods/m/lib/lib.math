@@ -1,5 +1,3 @@
-package lib
-
 func Double(n Nat) Nat { helper(n) + n }
 
 func helper(n Nat) Nat { n }

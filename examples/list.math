@@ -1,5 +1,3 @@
-package examples
-
 type List[A Type] inductive {
 	Nil
 	Cons(head A, tail List[A])

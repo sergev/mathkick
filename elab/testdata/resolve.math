@@ -1,5 +1,3 @@
-package p
-
 // Instance resolution (§6.8).
 
 type Semigroup[M Type] interface {

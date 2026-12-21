@@ -1,5 +1,3 @@
-package use
-
 import (
 	"example.com/m/lib"
 	l2 "example.com/m/lib"

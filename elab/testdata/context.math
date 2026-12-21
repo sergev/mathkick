@@ -1,5 +1,3 @@
-package p
-
 // clear, rename, specialize, and generalize (§7.4).
 
 theorem Clear(a, b Prop, ha a, hb b) a {

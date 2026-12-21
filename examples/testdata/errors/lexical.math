@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // §3.1: only Latin, Greek, and Cyrillic letters, plus mathematical letters.
 func cjk(数 Nat) Nat { 0 }                    // ERROR "letter .* not allowed in identifiers"
 

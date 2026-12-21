@@ -2,8 +2,6 @@
 
 // Errors of @derive (spec §6.10).
 
-package derive
-
 // Only DecidableEq and Inhabited can be derived.
 @derive(Monoid) // ERROR "@derive cannot derive Monoid: it derives DecidableEq and Inhabited"
 type A inductive {

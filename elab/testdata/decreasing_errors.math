@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // §6.9: a decreasing clause whose obligation is false.
 func grow(n Nat) Nat decreasing n {
 	grow(n + 1) // ERROR "n \+ 1 < n is not proved"

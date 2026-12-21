@@ -1,5 +1,3 @@
-package p
-
 // Methods (§6.5).
 
 type Seq[A Type] inductive {

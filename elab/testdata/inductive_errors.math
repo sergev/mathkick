@@ -1,7 +1,5 @@
 // errorcheck
 
-package p
-
 // §8.4: strict positivity.
 type Bad inductive {
 	Mk(f func(Bad) Nat) // ERROR "non-positive"

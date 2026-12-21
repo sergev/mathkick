@@ -1,5 +1,3 @@
-package order
-
 // Nat.
 theorem natLtIffLeNotLe(a, b Nat) a < b <-> a <= b && !(b <= a) {
 	constructor

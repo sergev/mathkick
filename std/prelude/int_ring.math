@@ -1,5 +1,3 @@
-package prelude
-
 // Addition.
 @simp
 theorem (x Int) AddZero() x + 0 == x {

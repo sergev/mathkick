@@ -1,5 +1,3 @@
-package simplib
-
 func Double(n Nat) Nat { n + n }
 
 @simp

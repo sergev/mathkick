@@ -16,9 +16,7 @@ import (
 // each simp? of the source is replaced by the call of its note, and the
 // result must check with no diagnostics.
 func TestSimpSuggest(t *testing.T) {
-	src := `package p
-
-func double(n Nat) Nat { n + n }
+	src := `func double(n Nat) Nat { n + n }
 
 @simp
 theorem DoubleZero() double(0) == 0 { rfl }
@@ -74,9 +72,7 @@ theorem E(x Nat) (if x + 0 == x { 1 } else { 2 }) == 1 { simp? }
 // TestAutoCache checks that auto does not search again a goal that failed
 // at a depth: its -v notes say so.
 func TestAutoCache(t *testing.T) {
-	src := `package p
-
-theorem T(a, b, c, d Prop, h1 a -> b, h2 a -> c, h3 b -> d, h4 c -> d) d {
+	src := `theorem T(a, b, c, d Prop, h1 a -> b, h2 a -> c, h3 b -> d, h4 c -> d) d {
 	auto
 }
 `

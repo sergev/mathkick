@@ -1,7 +1,5 @@
 // errorcheck
 
-package errs
-
 import (
 	"example.com/m/lib"
 	"std/eq"      // ERROR "imported and not used"

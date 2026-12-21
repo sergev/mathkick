@@ -1,5 +1,3 @@
-package p
-
 // saturate (§7.8): forward reasoning with @forward rules.
 
 axiom Pt() Type
