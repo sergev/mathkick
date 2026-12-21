@@ -71,4 +71,4 @@ theorem (s String) AppendAssoc(t, r String) s.Append(t).Append(r) == s.Append(t.
 @simp
 theorem LengthEmpty() String.Length("") == 0 { rfl }
 
-theorem Example() "ab".Append("c") == "abc" { rfl }
+theorem example() "ab".Append("c") == "abc" { rfl }

@@ -1,6 +1,6 @@
 # The standard library
 
-The standard library is written in Mathkick and embedded in the checker (`std.go`). The language specification lists its packages (§9) and the prelude's names (§6.13), and [doc/Prelude.md](../doc/Prelude.md) describes the prelude. This guide says where a definition or lemma goes, how to name it, and how to test it.
+The standard library is written in Mathkick and embedded in the checker (`std.go`). The language specification lists its packages (§9) and the prelude's names (§6.13), and [doc/Prelude.md](../doc/Prelude.md) and [doc/Standard_Library.md](../doc/Standard_Library.md) describe the prelude and the packages. This guide says where a definition or lemma goes, how to name it, and how to test it.
 
 ## Prelude or package
 

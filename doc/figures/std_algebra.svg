@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="460" viewBox="0 0 940 460">
+<rect width="940" height="460" fill="white"/>
+<text x="230" y="26" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">one operation, Op</text>
+<rect x="130" y="45" width="200" height="60" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="230" y="71" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle" font-weight="bold">Semigroup</text>
+<text x="230" y="94" font-family="Helvetica, Arial, sans-serif" font-size="14.45" fill="#808080" text-anchor="middle">Op, associative</text>
+<rect x="130" y="150" width="200" height="60" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="230" y="176" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle" font-weight="bold">Monoid</text>
+<text x="230" y="199" font-family="Helvetica, Arial, sans-serif" font-size="14.45" fill="#808080" text-anchor="middle">Unit</text>
+<rect x="15" y="255" width="200" height="60" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="115" y="281" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle" font-weight="bold">Group</text>
+<text x="115" y="304" font-family="Helvetica, Arial, sans-serif" font-size="14.45" fill="#808080" text-anchor="middle">Inv</text>
+<rect x="245" y="255" width="200" height="60" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="345" y="281" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle" font-weight="bold">CommMonoid</text>
+<text x="345" y="304" font-family="Helvetica, Arial, sans-serif" font-size="14.45" fill="#808080" text-anchor="middle">Op, commutative</text>
+<rect x="130" y="360" width="200" height="60" fill="#e1d5e7" stroke="#9673a6" stroke-width="1.2" rx="3"/>
+<text x="230" y="386" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle" font-weight="bold">CommGroup</text>
+<text x="230" y="409" font-family="Helvetica, Arial, sans-serif" font-size="14.45" fill="#808080" text-anchor="middle">both</text>
+<line x1="230" y1="105" x2="230" y2="142.5" stroke="#333333" stroke-width="1.2"/>
+<polygon points="230,148 227.27,141.55 232.73,141.55" fill="#333333" stroke="none" stroke-width="1"/>
+<line x1="195" y1="210" x2="134.59" y2="249.97" stroke="#333333" stroke-width="1.2"/>
+<polygon points="130,253 133.87,247.17 136.88,251.72" fill="#333333" stroke="none" stroke-width="1"/>
+<line x1="265" y1="210" x2="325.41" y2="249.97" stroke="#333333" stroke-width="1.2"/>
+<polygon points="330,253 323.12,251.72 326.13,247.17" fill="#333333" stroke="none" stroke-width="1"/>
+<line x1="130" y1="315" x2="190.41" y2="354.97" stroke="#333333" stroke-width="1.2"/>
+<polygon points="195,358 188.12,356.72 191.13,352.17" fill="#333333" stroke="none" stroke-width="1"/>
+<line x1="330" y1="315" x2="269.59" y2="354.97" stroke="#333333" stroke-width="1.2"/>
+<polygon points="265,358 268.87,352.17 271.88,356.72" fill="#333333" stroke="none" stroke-width="1"/>
+<text x="600" y="26" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">Plus and Times</text>
+<rect x="500" y="45" width="200" height="60" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="600" y="71" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle" font-weight="bold">Semiring</text>
+<text x="600" y="94" font-family="Helvetica, Arial, sans-serif" font-size="14.45" fill="#808080" text-anchor="middle">Plus, Times, Zero, One</text>
+<rect x="500" y="150" width="200" height="60" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="600" y="176" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle" font-weight="bold">Ring</text>
+<text x="600" y="199" font-family="Helvetica, Arial, sans-serif" font-size="14.45" fill="#808080" text-anchor="middle">Negate</text>
+<line x1="600" y1="105" x2="600" y2="142.5" stroke="#333333" stroke-width="1.2"/>
+<polygon points="600,148 597.27,141.55 602.73,141.55" fill="#333333" stroke="none" stroke-width="1"/>
+<text x="830" y="26" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#808080" text-anchor="middle" font-weight="bold">the prelude</text>
+<rect x="745" y="45" width="175" height="60" fill="#f5f5f5" stroke="#999999" stroke-width="1.2" rx="3"/>
+<text x="832.5" y="80.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">CommSemiring</text>
+<rect x="745" y="150" width="175" height="60" fill="#f5f5f5" stroke="#999999" stroke-width="1.2" rx="3"/>
+<text x="832.5" y="185.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">CommRing</text>
+<line x1="832" y1="105" x2="832" y2="142.5" stroke="#333333" stroke-width="1.2"/>
+<polygon points="832,148 829.27,141.55 834.73,141.55" fill="#333333" stroke="none" stroke-width="1"/>
+<line x1="745" y1="75" x2="707.5" y2="75" stroke="#333333" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polygon points="702,75 708.45,72.27 708.45,77.73" fill="#333333" stroke="none" stroke-width="1"/>
+<line x1="745" y1="180" x2="707.5" y2="180" stroke="#333333" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polygon points="702,180 708.45,177.27 708.45,182.73" fill="#333333" stroke="none" stroke-width="1"/>
+<line x1="520" y1="300" x2="560.5" y2="300" stroke="#333333" stroke-width="1.2"/>
+<polygon points="566,300 559.55,302.73 559.55,297.27" fill="#333333" stroke="none" stroke-width="1"/>
+<text x="578" y="306" font-family="Helvetica, Arial, sans-serif" font-size="15.3" fill="#808080" text-anchor="start">embedded in</text>
+<line x1="520" y1="335" x2="560.5" y2="335" stroke="#333333" stroke-width="1.2" stroke-dasharray="5 4"/>
+<polygon points="566,335 559.55,337.73 559.55,332.27" fill="#333333" stroke="none" stroke-width="1"/>
+<text x="578" y="341" font-family="Helvetica, Arial, sans-serif" font-size="15.3" fill="#808080" text-anchor="start">every one is also a</text>
+</svg>

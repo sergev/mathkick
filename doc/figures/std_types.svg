@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="350" viewBox="0 0 940 350">
+<rect width="940" height="350" fill="white"/>
+<text x="20" y="45" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="17" fill="#333333" text-anchor="start" font-weight="bold">Option[Nat]</text>
+<rect x="230" y="15" width="172" height="46" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="316" y="43.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">Some(7)</text>
+<rect x="430" y="15" width="172" height="46" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="516" y="43.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">None</text>
+<text x="416" y="44" font-family="Helvetica, Arial, sans-serif" font-size="14.45" fill="#808080" text-anchor="middle">or</text>
+<text x="630" y="45" font-family="Helvetica, Arial, sans-serif" font-size="16.15" fill="#808080" text-anchor="start">maybe a value</text>
+<text x="20" y="111" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="17" fill="#333333" text-anchor="start" font-weight="bold">Sum[Nat, Bool]</text>
+<rect x="230" y="81" width="172" height="46" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="316" y="109.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">Inl(7)</text>
+<rect x="430" y="81" width="172" height="46" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="516" y="109.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">Inr(true)</text>
+<text x="416" y="110" font-family="Helvetica, Arial, sans-serif" font-size="14.45" fill="#808080" text-anchor="middle">or</text>
+<text x="630" y="111" font-family="Helvetica, Arial, sans-serif" font-size="16.15" fill="#808080" text-anchor="start">one of two types</text>
+<text x="20" y="177" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="17" fill="#333333" text-anchor="start" font-weight="bold">Prod[Nat, Bool]</text>
+<rect x="230" y="147" width="186" height="46" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="323" y="175.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">7</text>
+<rect x="416" y="147" width="186" height="46" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="509" y="175.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">true</text>
+<text x="630" y="177" font-family="Helvetica, Arial, sans-serif" font-size="16.15" fill="#808080" text-anchor="start">both</text>
+<text x="20" y="243" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="17" fill="#333333" text-anchor="start" font-weight="bold">Subtype[Nat, p]</text>
+<rect x="230" y="213" width="186" height="46" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="323" y="241.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">7</text>
+<rect x="416" y="213" width="186" height="46" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" rx="3"/>
+<text x="509" y="241.65" font-family="Helvetica, Arial, sans-serif" font-size="16.15" fill="#333333" text-anchor="middle">proof of p(7)</text>
+<text x="630" y="243" font-family="Helvetica, Arial, sans-serif" font-size="16.15" fill="#808080" text-anchor="start">a value that satisfies p</text>
+<text x="20" y="309" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="17" fill="#333333" text-anchor="start" font-weight="bold">Fin[10]</text>
+<rect x="230" y="279" width="186" height="46" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="323" y="307.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">7</text>
+<rect x="416" y="279" width="186" height="46" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" rx="3"/>
+<text x="509" y="307.65" font-family="Helvetica, Arial, sans-serif" font-size="16.15" fill="#333333" text-anchor="middle">proof of 7 &lt; 10</text>
+<text x="630" y="309" font-family="Helvetica, Arial, sans-serif" font-size="16.15" fill="#808080" text-anchor="start">a number below 10</text>
+</svg>

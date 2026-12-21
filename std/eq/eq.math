@@ -28,12 +28,6 @@ theorem CongrArg2[C Sort(w), a1, a2 A, b1, b2 B](f func(x A, y B) C, ha a1 == a2
 	rewrite ha, hb
 }
 
-// Inequality is symmetric.
-theorem NeSymm(h a != b) b != a {
-	intro e
-	exact h(e.Symm())
-}
-
 theorem NeOfNe[f func(x A) B](h f(a) != f(b)) a != b {
 	intro e
 	exact h(CongrArg(f, e))

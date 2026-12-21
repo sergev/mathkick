@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="520" viewBox="0 0 940 520">
+<rect width="940" height="520" fill="white"/>
+<text x="20" y="40" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="17.85" fill="#333333" text-anchor="start" font-weight="bold">xs</text>
+<rect x="400" y="15" width="46" height="38" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="423" y="39.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">1</text>
+<rect x="446" y="15" width="46" height="38" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="469" y="39.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">2</text>
+<rect x="492" y="15" width="46" height="38" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="515" y="39.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">3</text>
+<rect x="538" y="15" width="46" height="38" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="561" y="39.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">4</text>
+<text x="20" y="97" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="start">xs.Map(f)</text>
+<rect x="400" y="72" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="423" y="96.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">10</text>
+<rect x="446" y="72" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="469" y="96.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">20</text>
+<rect x="492" y="72" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="515" y="96.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">30</text>
+<rect x="538" y="72" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="561" y="96.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">40</text>
+<text x="700" y="97" font-family="Helvetica, Arial, sans-serif" font-size="15.3" fill="#808080" text-anchor="start">f(x) = 10 * x</text>
+<text x="20" y="147" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="start">xs.Filter(even)</text>
+<rect x="400" y="122" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="423" y="146.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">2</text>
+<rect x="446" y="122" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="469" y="146.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">4</text>
+<text x="700" y="147" font-family="Helvetica, Arial, sans-serif" font-size="15.3" fill="#808080" text-anchor="start">those that pass</text>
+<text x="20" y="197" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="start">xs.Reverse()</text>
+<rect x="400" y="172" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="423" y="196.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">4</text>
+<rect x="446" y="172" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="469" y="196.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">3</text>
+<rect x="492" y="172" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="515" y="196.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">2</text>
+<rect x="538" y="172" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="561" y="196.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">1</text>
+<text x="700" y="197" font-family="Helvetica, Arial, sans-serif" font-size="15.3" fill="#808080" text-anchor="start"></text>
+<text x="20" y="247" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="start">xs.Take(3), xs.Drop(3)</text>
+<rect x="400" y="222" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="423" y="246.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">1</text>
+<rect x="446" y="222" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="469" y="246.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">2</text>
+<rect x="492" y="222" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="515" y="246.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">3</text>
+<rect x="552" y="222" width="46" height="38" fill="#fff2cc" stroke="#d6b656" stroke-width="1.2" rx="3"/>
+<text x="575" y="246.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">4</text>
+<text x="700" y="247" font-family="Helvetica, Arial, sans-serif" font-size="15.3" fill="#808080" text-anchor="start">joined, they give xs</text>
+<text x="20" y="297" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="start">xs.Append({5, 6})</text>
+<rect x="400" y="272" width="46" height="38" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="423" y="296.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">1</text>
+<rect x="446" y="272" width="46" height="38" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="469" y="296.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">2</text>
+<rect x="492" y="272" width="46" height="38" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="515" y="296.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">3</text>
+<rect x="538" y="272" width="46" height="38" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.2" rx="3"/>
+<text x="561" y="296.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">4</text>
+<rect x="584" y="272" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="607" y="296.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">5</text>
+<rect x="630" y="272" width="46" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="653" y="296.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">6</text>
+<text x="700" y="297" font-family="Helvetica, Arial, sans-serif" font-size="15.3" fill="#808080" text-anchor="start"></text>
+<text x="20" y="347" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="start">xs.Zip({true, false})</text>
+<rect x="400" y="322" width="130" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="465" y="346.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">1, true</text>
+<rect x="530" y="322" width="130" height="38" fill="#d5e8d4" stroke="#82b366" stroke-width="1.2" rx="3"/>
+<text x="595" y="346.65" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">2, false</text>
+<text x="700" y="347" font-family="Helvetica, Arial, sans-serif" font-size="15.3" fill="#808080" text-anchor="start">stops at the shorter</text>
+<rect x="20" y="385" width="440" height="115" fill="#f5f5f5" stroke="#999999" stroke-width="1.2" rx="3"/>
+<text x="240" y="413" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">xs.Foldr(f, z)</text>
+<text x="240" y="448" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">f(1, f(2, f(3, f(4, z))))</text>
+<text x="240" y="482" font-family="Helvetica, Arial, sans-serif" font-size="15.3" fill="#808080" text-anchor="middle">z meets the last element first</text>
+<rect x="480" y="385" width="440" height="115" fill="#f5f5f5" stroke="#999999" stroke-width="1.2" rx="3"/>
+<text x="700" y="413" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="17" fill="#333333" text-anchor="middle" font-weight="bold">xs.Foldl(f, z)</text>
+<text x="700" y="448" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="16.15" fill="#333333" text-anchor="middle">f(f(f(f(z, 1), 2), 3), 4)</text>
+<text x="700" y="482" font-family="Helvetica, Arial, sans-serif" font-size="15.3" fill="#808080" text-anchor="middle">z meets the first element first</text>
+</svg>

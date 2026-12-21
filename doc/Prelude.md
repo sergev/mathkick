@@ -1,6 +1,6 @@
 # The Mathkick Prelude
 
-The prelude is the part of the standard library that every package sees without an import: logic, numbers, lists, operators, their laws, and the lemmas that tactics use. This document lists what it holds and how to use it. It assumes the [Tutorial](Tutorial.md). The language itself is defined in [Language_Specification.md](Language_Specification.md) ("the spec"), and unfamiliar words are explained in [Terminology.md](Terminology.md).
+The prelude is the part of the standard library that every package sees without an import: logic, numbers, lists, operators, their laws, and the lemmas that tactics use. This document lists what it holds and how to use it. It assumes the [Tutorial](Tutorial.md). The language itself is defined in [Language_Specification.md](Language_Specification.md) ("the spec"), and unfamiliar words are explained in [Terminology.md](Terminology.md). The packages that you import are in [Standard_Library.md](Standard_Library.md).
 
 ## 1. Overview
 

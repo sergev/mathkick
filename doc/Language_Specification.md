@@ -2176,7 +2176,7 @@ Methods of one type declared in different packages never clash in the kernel; on
 
 ## 9. The standard library
 
-The standard library is written in Mathkick, and carried by the checker. Every package sees the prelude (§6.13). The other packages are imported:
+The standard library is written in Mathkick, and carried by the checker. Every package sees the prelude (§6.13). The other packages are imported; [Standard_Library.md](Standard_Library.md) lists everything in them:
 
 | Package | Contents | Axioms |
 |:---|:---|:---|
