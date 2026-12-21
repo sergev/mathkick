@@ -1327,7 +1327,7 @@ InterfaceType = "interface" [ Expr ] "{" { MemberDecl ";" } "}" .
 
 ### 6.13 Predeclared names
 
-A *universe block* encloses all packages. It holds the declarations of the prelude, `std/prelude`, which every package sees without importing it. A package-level declaration may shadow a predeclared name. The capitalization rule (§6.3) does not apply to them, so the Boolean constructors are `true` and `false`, as in Go.
+A *universe block* encloses all packages. It holds the declarations of the prelude, `std/prelude`, which every package sees without importing it. A package-level declaration may shadow a predeclared name. The capitalization rule (§6.3) does not apply to them, so the Boolean constructors are `true` and `false`, as in Go. [Prelude.md](Prelude.md) is the guide to the prelude, with every law and instance.
 
 | Names | Meaning |
 |:---|:---|

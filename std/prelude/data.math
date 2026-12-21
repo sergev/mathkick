@@ -48,9 +48,9 @@ type PProd[u, v Level, A Sort(u), B Sort(v)] struct Sort(max(max(1, u), v)) {
 	snd B
 }
 
-// The integers: OfNat(n) is n, and NegSucc(n) is -(n + 1). Until
-// operators and numerals dispatch through interfaces (M10), arithmetic
-// on integers is written with the functions below.
+// The integers: OfNat(n) is n, and NegSucc(n) is -(n + 1). The operators
+// on integers are the functions below, through the instances in
+// classes.math.
 type Int inductive {
 	OfNat(n Nat)
 	NegSucc(n Nat)

@@ -695,6 +695,7 @@ You have seen the core of Mathkick: inductive types, recursive functions, `switc
 
 - **The examples** in [`examples/`](../examples/) cover every tactic and more of the language.
 - **The spec**, [Language_Specification.md](Language_Specification.md), defines everything precisely. Chapter 7 lists all tactics.
+- **The prelude**: [Prelude.md](Prelude.md) lists the types, functions, and laws you can use without an import.
 - **The words**: [Terminology.md](Terminology.md) explains the terms of logic and type theory.
 - **Inside the tactics**: [Tactics.md](Tactics.md) explains how they build proofs.
 

@@ -21,6 +21,7 @@ var documents = []string{
 	"../../doc/Language_Specification.md",
 	"../../doc/Tutorial.md",
 	"../../doc/Terminology.md",
+	"../../doc/Prelude.md",
 }
 
 // The chapters of the book, checked as the documents are; the comments on
