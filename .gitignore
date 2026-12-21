@@ -3,3 +3,4 @@
 /.verify
 *.pdf
 /bench.txt
+tmp/

@@ -2,6 +2,8 @@
 
 These packages port examples and exercises from [Theorem Proving in Lean 4](https://lean-lang.org/theorem_proving_in_lean4/) by Jeremy Avigad, Leonardo de Moura, Soonho Kong, and Sebastian Ullrich, with contributions from the Lean Community. The book is licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The ports are derived from its examples and follow its order.
 
+The book itself, adapted to Mathkick, is in [book/](../../book/README.md). Its exercises are solved here.
+
 Each chapter is one package, importing only the standard library. The names follow Mathkick's conventions: `and_swap` becomes `AndSwap`, and the book's unnamed `example`s get names. A Lean `variable` is a `var` declaration (spec §6.4).
 
 ```

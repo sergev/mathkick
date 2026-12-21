@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Serge Vakulenko
 # SPDX-License-Identifier: MIT
 
-.PHONY: all build install test lint check verify golden asdl fuzz bench docs docs-pdf vscode clean
+.PHONY: all build install test lint check verify golden asdl fuzz bench docs docs-pdf book vscode clean
 
 BINDIR ?= $(HOME)/.local/bin
 
@@ -80,13 +80,18 @@ bench:
 	@($(LIMIT) go test ./cmd/mkick -run '^$$' -bench . -benchtime=1x -count=6 > bench.txt) || { cat bench.txt; exit 1; }
 	@cat bench.txt
 
-# docs: the SVG figures and the PDFs; docs-pdf: only the PDFs (pandoc
-# with typst). The SVGs are committed, the PDFs are not.
-docs:
+# docs: the SVG figures and the PDFs, the book included; docs-pdf: only
+# the PDFs of doc/ (pandoc with typst). The SVGs are committed, the PDFs
+# are not.
+docs: book
 	$(MAKE) -C doc
 
 docs-pdf:
 	$(MAKE) -C doc pdf
+
+# The book Theorem Proving in Mathkick, as one PDF.
+book:
+	$(MAKE) -C book
 
 # The VS Code extension (vscode), packaged as a .vsix; needs npm.
 # Install it with: code --install-extension vscode/mathkick-*.vsix

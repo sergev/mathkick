@@ -31,7 +31,7 @@ theorem ZeroAdd(n Nat) add(Zero, n) == n {
 
 ## Status
 
-The checker works. A small trusted kernel, the elaborator, and tactics are in place, including the automation `simp`, `decide`, `omega`, `ring`, `linarith`, `auto`, and `saturate`. A standard library is in [std/](std/): lists, options, finite numbers, orders, divisibility and primes, rationals, and sets, with the laws to prove textbook facts about them, as the [exercises](examples/exercises/) do. Axiomatic theories work too: [examples/euclid](examples/euclid/) proves Euclid's first proposition in System E. To start, read the [tutorial](doc/Tutorial.md). The language is specified in [doc/Language_Specification.md](doc/Language_Specification.md), with examples in [examples/](examples/). The trusted kernel is described in [doc/Kernel.md](doc/Kernel.md), the elaborator in [doc/Elaborator.md](doc/Elaborator.md), the tactics in [doc/Tactics.md](doc/Tactics.md), the language server in [doc/Editor.md](doc/Editor.md), and the export of proofs to a standalone verifier in [doc/Export.md](doc/Export.md). Words that may be new to Go programmers are explained in [doc/Terminology.md](doc/Terminology.md). The next steps are in [Roadmap.md](Roadmap.md).
+The checker works. A small trusted kernel, the elaborator, and tactics are in place, including the automation `simp`, `decide`, `omega`, `ring`, `linarith`, `auto`, and `saturate`. A standard library is in [std/](std/): lists, options, finite numbers, orders, divisibility and primes, rationals, and sets, with the laws to prove textbook facts about them, as the [exercises](examples/exercises/) do. Axiomatic theories work too: [examples/euclid](examples/euclid/) proves Euclid's first proposition in System E. To start, read the [tutorial](doc/Tutorial.md). The book [Theorem Proving in Mathkick](book/README.md) teaches the subject from the beginning, with exercises. The language is specified in [doc/Language_Specification.md](doc/Language_Specification.md), with examples in [examples/](examples/). The trusted kernel is described in [doc/Kernel.md](doc/Kernel.md), the elaborator in [doc/Elaborator.md](doc/Elaborator.md), the tactics in [doc/Tactics.md](doc/Tactics.md), the language server in [doc/Editor.md](doc/Editor.md), and the export of proofs to a standalone verifier in [doc/Export.md](doc/Export.md). Words that may be new to Go programmers are explained in [doc/Terminology.md](doc/Terminology.md). The next steps are in [Roadmap.md](Roadmap.md).
 
 ## Building and installing
 
@@ -67,4 +67,4 @@ The [VS Code extension](vscode/) shows the goals at the cursor in a panel beside
 
 ## License
 
-Mathkick is released under the MIT License. See [LICENSE](LICENSE).
+Mathkick is released under the MIT License. See [LICENSE](LICENSE). The book in [book/](book/) is an adaptation of *Theorem Proving in Lean 4*, and has the license of the original, the Apache License 2.0. See [book/LICENSE](book/LICENSE).

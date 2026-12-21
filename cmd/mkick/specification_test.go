@@ -1,8 +1,8 @@
 package main
 
 import (
+	"bytes"
 	"fmt"
-	"io"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -22,6 +22,10 @@ var documents = []string{
 	"../../doc/Tutorial.md",
 	"../../doc/Terminology.md",
 }
+
+// The chapters of the book, checked as the documents are; the comments on
+// their directives must also be what the directives print.
+const chapters = "../../book/[0-9][0-9]_*.md"
 
 // A specBlock is a ```go block of a document, with the package
 // clause added if it has none.
@@ -93,8 +97,50 @@ func TestSpecification(t *testing.T) {
 			if _, err := os.Stat(doc); err != nil {
 				t.Skip(err)
 			}
-			checkDocument(t, doc, pc)
+			checkDocument(t, doc, pc, false)
 		})
+	}
+	book, err := filepath.Glob(chapters)
+	if err != nil || len(book) == 0 {
+		t.Fatalf("no chapters match %s: %v", chapters, err)
+	}
+	for _, doc := range book {
+		t.Run(filepath.Base(doc), func(t *testing.T) { checkDocument(t, doc, pc, true) })
+	}
+}
+
+// directiveComments returns the comments that state what the directives of
+// src print: the one on a directive's line, and those on lines of their own
+// right after it.
+func directiveComments(src string) []string {
+	var comments []string
+	after := false // the line follows a directive, or its comments
+	for _, line := range strings.Split(src, "\n") {
+		if after && strings.HasPrefix(line, "//") {
+			comments = append(comments, strings.TrimSpace(line[2:]))
+			continue
+		}
+		after = strings.HasPrefix(line, "#")
+		if _, comment, ok := strings.Cut(line, " // "); after && ok {
+			comments = append(comments, strings.TrimSpace(comment))
+		}
+	}
+	return comments
+}
+
+// checkOutput checks that each comment is a line of the output, in order.
+func checkOutput(t *testing.T, where string, comments []string, output string) {
+	lines := strings.Split(output, "\n")
+	for _, c := range comments {
+		i := 0
+		for i < len(lines) && strings.TrimSpace(lines[i]) != c {
+			i++
+		}
+		if i == len(lines) {
+			t.Errorf("%s: no output %q; the directives printed:\n%s", where, c, output)
+			return
+		}
+		lines = lines[i+1:]
 	}
 }
 
@@ -106,8 +152,9 @@ type preludeCache struct {
 	n       int
 }
 
-// checkDocument checks the blocks of doc.
-func checkDocument(t *testing.T, doc string, pc *preludeCache) {
+// checkDocument checks the blocks of doc, and with output, the comments on
+// their directives.
+func checkDocument(t *testing.T, doc string, pc *preludeCache, output bool) {
 	for _, b := range specBlocks(t, doc) {
 		if b.mode == "fragment" {
 			continue
@@ -119,6 +166,7 @@ func checkDocument(t *testing.T, doc string, pc *preludeCache) {
 				t.Errorf("%s: not formatted; want:\n%s", where, strings.TrimPrefix(string(out), "package spec\n\n"))
 			}
 		}
+		var out bytes.Buffer
 		var fset *syntax.FileSet
 		list := (*diag.List)(nil)
 		file := "spec.math"
@@ -130,7 +178,7 @@ func checkDocument(t *testing.T, doc string, pc *preludeCache) {
 			os.WriteFile(file, []byte(b.src), 0o644)
 			fset = syntax.NewFileSet()
 			list = diag.NewList(fset)
-			if err := checkPaths(fset, []string{file}, checkOptions{}, io.Discard, list); err != nil {
+			if err := checkPaths(fset, []string{file}, checkOptions{}, &out, list); err != nil {
 				t.Errorf("%s: %v", where, err)
 				continue
 			}
@@ -151,8 +199,11 @@ func checkDocument(t *testing.T, doc string, pc *preludeCache) {
 			f, errs := syntax.ParseFile(fset, file, []byte(b.src))
 			list.AddSyntax(errs)
 			if len(errs) == 0 {
-				elab.Check(fset, []*syntax.SourceFile{f}, env, &elab.Config{Path: "spec", Universe: prelude, Out: io.Discard}, list)
+				elab.Check(fset, []*syntax.SourceFile{f}, env, &elab.Config{Path: "spec", Universe: prelude, Out: &out}, list)
 			}
+		}
+		if output {
+			checkOutput(t, where, directiveComments(b.src), out.String())
 		}
 		// Marks by line of the block.
 		want := map[int]expectation{}

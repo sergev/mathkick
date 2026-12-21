@@ -1,0 +1,11 @@
+# Copyright (c) 2026 Serge Vakulenko
+# SPDX-License-Identifier: Apache-2.0
+title: Theorem Proving in Mathkick
+author:
+  - Jeremy Avigad
+  - Leonardo de Moura
+  - Soonho Kong
+  - Sebastian Ullrich
+  - Serge Vakulenko
+subtitle: with contributions from the Lean Community
+lang: en
