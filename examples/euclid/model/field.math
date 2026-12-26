@@ -1,0 +1,288 @@
+// Package model is a model of System E: the plane over an ordered field
+// with square roots, in which each axiom of euclid/systeme is a theorem,
+// under the same name. It uses no axioms.
+//
+// This file has the algebra, over elements of the field.
+
+// EuclideanField is a linearly ordered field in which non-negative
+// elements have square roots, as in the real or the constructible numbers.
+type EuclideanField[K Type] interface {
+    LinearOrderedField[K]
+    Sqrt(a K) K
+    SqrtNonneg(a K, h 0 <= a) 0 <= Sqrt(a)
+    SqrtMul(a K, h 0 <= a) Sqrt(a) * Sqrt(a) == a
+}
+
+// Certificates: an equation or a comparison follows from others if ring
+// proves that the difference of its sides is a combination of theirs.
+
+theorem EqOfZero[K EuclideanField](a, b, s K, h s == 0, e a - b == s) a == b { linarith }
+
+theorem TimesZero[K EuclideanField](k, u, v K, h u == v) k * (u-v) == 0 {
+    rewrite h
+    ring
+}
+
+theorem Combine1[K EuclideanField](a, b, k, u, v K, h u == v, e a - b == k*(u-v)) a == b {
+    exact EqOfZero(a, b, k*(u-v), TimesZero(k, u, v, h), e)
+}
+
+theorem Combine2[K EuclideanField](
+    a, b, k, u, v, l, x, y K,
+    h1 u == v,
+    h2 x == y,
+    e a - b == k*(u-v) + l*(x-y),
+) a == b {
+    var z1 k * (u-v) == 0 = TimesZero(k, u, v, h1)
+    var z2 l * (x-y) == 0 = TimesZero(l, x, y, h2)
+    linarith
+}
+
+theorem LtOfPos[K EuclideanField](a, b, s K, h 0 < s, e b - a == s) a < b { linarith }
+
+theorem LeOfNonneg[K EuclideanField](a, b, s K, h 0 <= s, e b - a == s) a <= b { linarith }
+
+// Squares.
+
+theorem NeZeroOfPos[K EuclideanField](a K, h 0 < a) a != 0 {
+    intro e
+    linarith
+}
+
+theorem SqPosOfPos[K EuclideanField](a K, h 0 < a) 0 < a * a { exact MulPos(a, a, h, h) }
+
+theorem SqPosOfNeg[K EuclideanField](a K, h a < 0) 0 < a * a {
+    var n 0 < 0 - a = SubPos(a, K(0), h)
+    exact LtOfPos(K(0), a*a, (0 - a)*(0-a), MulPos(0-a, 0-a, n, n), proof { ring })
+}
+
+theorem SqNonneg[K EuclideanField](a K) 0 <= a * a {
+    cases LeOrLt(K(0), a) {
+    case Inl(h): exact MulNonneg(a, a, h, h)
+    case Inr(h): exact LeOfLt(K(0), a*a, SqPosOfNeg(a, h))
+    }
+}
+
+theorem ZeroOfSq[K EuclideanField](a K, h a * a == 0) a == 0 {
+    exact EqByContra(
+        a,
+        K(0),
+        func(l 0 < a) { NeZeroOfPos(a*a, SqPosOfPos(a, l))(h) },
+        func(l a < 0) { NeZeroOfPos(a*a, SqPosOfNeg(a, l))(h) },
+    )
+}
+
+theorem ZeroOfSumSq[K EuclideanField](a, b K, h a*a + b*b == 0) a == 0 && b == 0 {
+    var ha 0 <= a * a = SqNonneg(a)
+    var hb 0 <= b * b = SqNonneg(b)
+    exact And.Mk(ZeroOfSq(a, proof { linarith }), ZeroOfSq(b, proof { linarith }))
+}
+
+theorem SqLt[K EuclideanField](a, b K, ha 0 <= a, h a < b) a * a < b * b {
+    var p 0 < (b-a) * (b+a) = MulPos(b-a, b+a, SubPos(a, b, h), proof { linarith })
+    exact LtOfPos(a*a, b*b, (b - a)*(b+a), p, proof { ring })
+}
+
+theorem LeOfSqLe[K EuclideanField](a, b K, hb 0 <= b, h a * a <= b * b) a <= b {
+    apply LeByContra(a, b)
+    intro l
+    var p b * b < a * a = SqLt(b, a, hb, l)
+    linarith
+}
+
+theorem EqOfSqEq[K EuclideanField](a, b K, ha 0 <= a, hb 0 <= b, h a * a == b * b) a == b {
+    exact LeAntisymm(a, b, LeOfSqLe(a, b, hb, proof { linarith }), LeOfSqLe(b, a, ha, proof { linarith }))
+}
+
+theorem SqrtUnique[K EuclideanField](x, u K, hu 0 <= u, h u * u == x) Sqrt(x) == u {
+    var n 0 <= x = proof { rewrite <-h; exact SqNonneg(u) }
+    exact EqOfSqEq(Sqrt(x), u, SqrtNonneg(x, n), hu, Eq.Trans(SqrtMul(x, n), h.Symm()))
+}
+
+// Inverses.
+
+theorem InvPos[K EuclideanField](a K, h 0 < a) 0 < Inv(a) {
+    apply LtByContra(K(0), Inv(a))
+    intro l
+    var e a * Inv(a) == 1 = MulInv(a, NeZeroOfPos(a, h))
+    var p 0 <= a * (0-Inv(a)) = MulNonneg(a, 0-Inv(a), LeOfLt(K(0), a, h), proof { linarith })
+    var q a*(0-Inv(a)) == 0 - a*Inv(a) = proof { ring }
+    var o K(0) < 1 = ZeroLtOne
+    linarith
+}
+
+theorem ZeroOfMul[K EuclideanField](a, b K, ha a != 0, h a * b == 0) b == 0 {
+    exact Combine2(b, 0, 0-b, a*Inv(a), 1, Inv(a), a*b, 0, MulInv(a, ha), h, proof { ring })
+}
+
+// The triangle inequality, for the vectors (ux, uy) and (vx, vy) of
+// lengths l and m, and their sum, of length n.
+theorem TriangleVectors[K EuclideanField](
+    ux, uy, vx, vy, l, m, n K,
+    lpos 0 <= l,
+    hm 0 <= m,
+    lsq l*l == ux*ux + uy*uy,
+    em m*m == vx*vx + vy*vy,
+    en n*n == (ux+vx)*(ux+vx) + (uy+vy)*(uy+vy),
+) n <= l + m {
+    // Cauchy-Schwarz: the inner product is at most l * m.
+    var c 0 <= (ux*vy-uy*vx) * (ux*vy-uy*vx) = SqNonneg(ux*vy - uy*vx)
+    var e (l*m)*(l*m) - (ux*vx+uy*vy)*(ux*vx+uy*vy) == (ux*vy-uy*vx)*(ux*vy-uy*vx) = Combine2(
+        (l*m)*(l*m)-(ux*vx+uy*vy)*(ux*vx+uy*vy),
+        (ux*vy - uy*vx)*(ux*vy-uy*vx),
+        m*m,
+        l*l,
+        ux*ux+uy*uy,
+        ux*ux+uy*uy,
+        m*m,
+        vx*vx+vy*vy,
+        lsq,
+        em,
+        proof { ring },
+    )
+    var i ux*vx + uy*vy <= l*m = LeOfSqLe(ux*vx+uy*vy, l*m, MulNonneg(l, m, lpos, hm), proof { linarith })
+    apply LeOfSqLe(n, l+m)
+    linarith
+    var e1 (l + m)*(l+m) == l*l + m*m + 2*(l*m) = proof { ring }
+    var e2 (ux+vx)*(ux+vx) + (uy+vy)*(uy+vy) == ux*ux + uy*uy + (vx*vx+vy*vy) + 2*(ux*vx+uy*vy) = proof { ring }
+    linarith
+}
+
+// Two circles of radii r and s, whose centres are at the distance l, meet
+// if the three lengths satisfy the strict triangle inequalities. Heron is
+// 16 times the square of the area of the triangle.
+func Heron[K EuclideanField](l, r, s K) K {
+    (r + s - l) * (r + s + l) * ((l + s - r) * (l + r - s))
+}
+
+theorem HeronPos[K EuclideanField](l, r, s K, h1 l < r + s, h2 r < l + s, h3 s < l + r) 0 < Heron(l, r, s) {
+    unfold Heron
+    apply MulPos((r + s - l)*(r+s+l), (l + s - r)*(l+r-s))
+    exact MulPos(r+s-l, r+s+l, proof { linarith }, proof { linarith })
+    exact MulPos(l+s-r, l+r-s, proof { linarith }, proof { linarith })
+}
+
+// With the centres at the ends of the vector (vx, vy), of length l, the
+// circles meet at the vector (CrossX, CrossY) from the first centre, for
+// each w with w * w == Heron(l, r, s): one sign of w for each side.
+func CrossX[K EuclideanField](vx, vy, l, r, s, w K) K {
+    ((l*l + r*r - s*s)*vx - w*vy) * Inv(2*(l*l))
+}
+
+func CrossY[K EuclideanField](vx, vy, l, r, s, w K) K {
+    ((l*l + r*r - s*s)*vy + w*vx) * Inv(2*(l*l))
+}
+
+theorem CrossInv[K EuclideanField](l K, h 0 < l) 2 * (l*l) * Inv(2*(l*l)) == 1 {
+    var p 0 < l * l = SqPosOfPos(l, h)
+    exact MulInv(2*(l*l), NeZeroOfPos(2*(l*l), proof { linarith }))
+}
+
+theorem CrossFirst[K EuclideanField](
+    vx, vy, l, r, s, w K,
+    lpos 0 < l,
+    lsq l*l == vx*vx + vy*vy,
+    ew w * w == Heron(l, r, s),
+) CrossX(vx, vy, l, r, s, w)*CrossX(vx, vy, l, r, s, w) + CrossY(vx, vy, l, r, s, w)*CrossY(vx, vy, l, r, s, w) == r*r {
+    var ei 2 * (l*l) * Inv(2*(l*l)) == 1 = CrossInv(l, lpos)
+    unfold Heron at ew
+    unfold CrossX, CrossY
+    revert ei
+    generalize Inv(2 * (l * l)) == i
+    intro ei
+    var e1 ((l*l+r*r-s*s)*vx-w*vy)*i*(((l*l+r*r-s*s)*vx-w*vy)*i) + ((l*l+r*r-s*s)*vy+w*vx)*i*(((l*l+r*r-s*s)*vy+w*vx)*i) ==
+        i*i*((l*l+r*r-s*s)*(l*l+r*r-s*s)+w*w)*(vx*vx+vy*vy) = proof { ring }
+    rewrite e1, ew, <-lsq
+    exact Combine1(
+        i*i*((l*l+r*r-s*s)*(l*l+r*r-s*s)+(r+s-l)*(r+s+l)*((l+s-r)*(l+r-s)))*(l*l),
+        r*r,
+        r*r*(2*(l*l)*i+1),
+        2*(l*l)*i,
+        1,
+        ei,
+        proof { ring },
+    )
+}
+
+theorem CrossSecond[K EuclideanField](
+    vx, vy, l, r, s, w K,
+    lpos 0 < l,
+    lsq l*l == vx*vx + vy*vy,
+    ew w * w == Heron(l, r, s),
+) (CrossX(vx, vy, l, r, s, w)-vx)*(CrossX(vx, vy, l, r, s, w)-vx) + (CrossY(vx, vy, l, r, s, w)-vy)*(CrossY(vx, vy, l, r, s, w)-vy) == s*s {
+    var ei 2 * (l*l) * Inv(2*(l*l)) == 1 = CrossInv(l, lpos)
+    var e1 CrossX(vx, vy, l, r, s, w)*CrossX(vx, vy, l, r, s, w) + CrossY(vx, vy, l, r, s, w)*CrossY(vx, vy, l, r, s, w) == r*r = CrossFirst(vx, vy, l, r, s, w, lpos, lsq, ew)
+    var e2 2*(vx*CrossX(vx, vy, l, r, s, w)+vy*CrossY(vx, vy, l, r, s, w)) == l*l + r*r - s*s = proof {
+        unfold CrossX, CrossY
+        revert ei
+        generalize Inv(2 * (l * l)) == i
+        intro ei
+        exact Combine2(
+            2*(vx*(((l*l+r*r-s*s)*vx-w*vy)*i)+vy*(((l*l+r*r-s*s)*vy+w*vx)*i)),
+            l*l+r*r-s*s,
+            0-2*i*(l*l+r*r-s*s),
+            l*l,
+            vx*vx+vy*vy,
+            l*l+r*r-s*s,
+            2*(l*l)*i,
+            1,
+            lsq,
+            ei,
+            proof { ring },
+        )
+    }
+    revert e1, e2
+    generalize CrossX(vx, vy, l, r, s, w) == x
+    generalize CrossY(vx, vy, l, r, s, w) == y
+    intro e1, e2
+    var e3 (x-vx)*(x-vx) + (y-vy)*(y-vy) == x*x + y*y - 2*(vx*x+vy*y) + (vx*vx+vy*vy) = proof { ring }
+    rewrite e3, e1, e2, <-lsq
+    ring
+}
+
+// If (a, b) is not 0, and is perpendicular to (vx, vy), of length l, then
+// it is not perpendicular to (-vy, vx).
+theorem CrossSideNe[K EuclideanField](
+    a, b, vx, vy, l K,
+    hn 0 < a*a + b*b,
+    lpos 0 < l,
+    lsq l*l == vx*vx + vy*vy,
+    o a*vx + b*vy == 0,
+) (b*vx - a*vy) * Inv(2*(l*l)) != 0 {
+    intro z
+    var q 0 < l * l = SqPosOfPos(l, lpos)
+    var i 0 < Inv(2*(l*l)) = InvPos(2*(l*l), proof { linarith })
+    var c Inv(2*(l*l)) * (b*vx-a*vy) == 0 = Eq.Trans(MulComm(Inv(2*(l*l)), b*vx-a*vy), z)
+    var k b*vx - a*vy == 0 = ZeroOfMul(Inv(2*(l*l)), b*vx-a*vy, NeZeroOfPos(Inv(2*(l*l)), i), c)
+    rewrite lsq at q
+    apply NeZeroOfPos((a*a + b*b)*(vx*vx+vy*vy), MulPos(a*a+b*b, vx*vx+vy*vy, hn, q))
+    apply Combine2(_, _, b*vx-a*vy, b*vx-a*vy, 0, a*vx+b*vy, a*vx+b*vy, 0, k, o)
+    ring
+}
+
+// If n*u == g*x and n*v == g*y, then u is x/y of v.
+theorem Ratio[K EuclideanField](n, g, u, v, x, y K, hn n != 0, hy y != 0, hu n * u == g * x, hv n * v == g * y) u == x * Inv(y) * v {
+    var i y * Inv(y) == 1 = MulInv(y, hy)
+    var z n * (u-x*Inv(y)*v) == 0 = proof {
+        var s n*(u-x*Inv(y)*v) == n*u - x*Inv(y)*(n*v) = proof { ring }
+        rewrite s, hu, hv
+        apply Combine1(_, _, 0-g*x, y*Inv(y), 1, i)
+        ring
+    }
+    var o u - x*Inv(y)*v == 0 = ZeroOfMul(n, u-x*Inv(y)*v, hn, z)
+    linarith
+}
+
+// If the points (ax, ay) and (bx, by) are on the line a*x + b*y + c == 0,
+// the point where circles about them cross is on the side of w times a
+// factor.
+theorem SideOfCross[K EuclideanField](
+    a, b, c, ax, ay, bx, by, l, r, s, w K,
+    h1 a*ax + b*ay + c == 0,
+    h2 a*bx + b*by + c == 0,
+) a*(ax+CrossX(bx-ax, by-ay, l, r, s, w)) + b*(ay+CrossY(bx-ax, by-ay, l, r, s, w)) + c == w*((b*(bx-ax)-a*(by-ay))*Inv(2*(l*l))) {
+    unfold CrossX, CrossY
+    generalize Inv(2 * (l * l)) == i
+    apply Combine2(_, _, 1-(l*l+r*r-s*s)*i, a*ax+b*ay+c, 0, (l*l + r*r - s*s)*i, a*bx+b*by+c, 0, h1, h2)
+    ring
+}

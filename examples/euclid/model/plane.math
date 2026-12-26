@@ -1,0 +1,71 @@
+// The sorts and relations of System E in the plane over K. Each has the
+// name of an axiom of euclid/systeme, which it interprets.
+
+// Point is a point, by its coordinates.
+type Point[K Type] struct {
+    X, Y K
+}
+
+// Line is the line A*x + B*y + C == 0, where A and B are not both 0.
+type Line[K EuclideanField] struct {
+    A, B, C K
+    Proper  0 < A*A + B*B
+}
+
+// Circle is the circle with a centre and a positive radius.
+type Circle[K EuclideanField] struct {
+    Centre   Point[K]
+    Radius   K
+    Positive 0 < Radius
+}
+
+// Magnitudes are the elements of the field.
+func Real[K Type]() Type { K }
+
+func realField[K Type, inst EuclideanField[K]]() LinearOrderedField[K] { inst.LinearOrderedField }
+
+// Dist2(a, b) is the square of the distance from a to b.
+func Dist2[K EuclideanField](a, b Point[K]) K {
+    (b.X - a.X)*(b.X-a.X) + (b.Y-a.Y)*(b.Y-a.Y)
+}
+
+// Len(a, b) is the distance from a to b, by the theorem of Pythagoras.
+func Len[K EuclideanField](a, b Point[K]) K { Sqrt(Dist2(a, b)) }
+
+// p.Side(L) is 0 on the line L, positive on one side of it, and negative
+// on the other.
+func (p Point[K]) Side[K EuclideanField](L Line[K]) K { L.A*p.X + L.B*p.Y + L.C }
+
+func (p Point[K]) OnLine[K EuclideanField](L Line[K]) Prop { p.Side(L) == 0 }
+
+func (p Point[K]) SameSide[K EuclideanField](q Point[K], L Line[K]) Prop { 0 < p.Side(L) * q.Side(L) }
+
+func (p Point[K]) OnCircle[K EuclideanField](C Circle[K]) Prop { Len(C.Centre, p) == C.Radius }
+
+func (p Point[K]) InsideCircle[K EuclideanField](C Circle[K]) Prop { Len(C.Centre, p) < C.Radius }
+
+func (p Point[K]) IsCentre[K EuclideanField](C Circle[K]) Prop { p == C.Centre }
+
+// C.IntersectsCircle(D): the circles cross, at two points. The distance of
+// the centres and the radii are the sides of a triangle that is not flat;
+// circles that touch, at one point, do not intersect.
+func (C Circle[K]) IntersectsCircle[K EuclideanField](D Circle[K]) Prop {
+    Len(C.Centre, D.Centre) < C.Radius + D.Radius &&
+        C.Radius < Len(C.Centre, D.Centre) + D.Radius &&
+        D.Radius < Len(C.Centre, D.Centre) + C.Radius
+}
+
+// Between(a, b, c): b is on the segment from a to c, and is neither end.
+func Between[K EuclideanField](a, b, c Point[K]) Prop {
+    a != c && exists(t K) 0 < t && t < 1 &&
+        b.X == a.X+t*(c.X-a.X) &&
+        b.Y == a.Y+t*(c.Y-a.Y)
+}
+
+func DistinctPointsOnLine[K EuclideanField](p, q Point[K], L Line[K]) Prop {
+    p.OnLine(L) && q.OnLine(L) && p != q
+}
+
+func (p Point[K]) OpposingSides[K EuclideanField](q Point[K], L Line[K]) Prop {
+    !p.OnLine(L) && !q.OnLine(L) && !p.SameSide(q, L)
+}

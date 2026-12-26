@@ -1,0 +1,451 @@
+// The inference rules of System E, as theorems about the plane over K.
+// Each has the name and the statement of an axiom of euclid/systeme.
+
+// Lengths.
+
+theorem PointExt[K Type](a, b Point[K], hx a.X == b.X, hy a.Y == b.Y) a == b {
+    cases a {
+    case Mk(x, y):
+        cases b {
+        case Mk(z, w):
+            show Point.Mk(x, y) == Point.Mk(z, w)
+            var ex x == z = hx
+            var ey y == w = hy
+            rewrite ex, ey
+        }
+    }
+}
+
+theorem Dist2Nonneg[K EuclideanField](a, b Point[K]) 0 <= Dist2(a, b) {
+    exact AddNonneg((b.X - a.X)*(b.X-a.X), (b.Y - a.Y)*(b.Y-a.Y), SqNonneg(b.X-a.X), SqNonneg(b.Y-a.Y))
+}
+
+theorem LenSq[K EuclideanField](a, b Point[K]) Len(a, b) * Len(a, b) == Dist2(a, b) {
+    exact SqrtMul(Dist2(a, b), Dist2Nonneg(a, b))
+}
+
+theorem LenUnique[K EuclideanField](a, b Point[K], l K, lpos 0 <= l, h l * l == Dist2(a, b)) Len(a, b) == l {
+    exact SqrtUnique(Dist2(a, b), l, lpos, h)
+}
+
+// segment_gte_zero
+theorem SegmentGteZero[K EuclideanField](a, b Point[K]) 0 <= Len(a, b) {
+    exact SqrtNonneg(Dist2(a, b), Dist2Nonneg(a, b))
+}
+
+// zero_segment_if
+theorem ZeroSegmentIf[K EuclideanField](a, b Point[K], h Len(a, b) == 0) a == b {
+    var e Len(a, b) * Len(a, b) == Dist2(a, b) = LenSq(a, b)
+    rewrite h, ZeroMul(K(0)) at e
+    x, y := ZeroOfSumSq(b.X-a.X, b.Y-a.Y, e.Symm())
+    exact PointExt(a, b, proof { linarith }, proof { linarith })
+}
+
+// zero_segment_onlyif
+theorem ZeroSegmentOnlyif[K EuclideanField](a, b Point[K], h a == b) Len(a, b) == 0 {
+    rewrite h
+    apply LenUnique(b, b, K(0), LeRefl(K(0)))
+    unfold Dist2
+    ring
+}
+
+// segment_symmetric
+theorem SegmentSymmetric[K EuclideanField](a, b Point[K]) Len(a, b) == Len(b, a) {
+    apply LenUnique(a, b, Len(b, a), SegmentGteZero(b, a))
+    rewrite LenSq(b, a)
+    unfold Dist2
+    ring
+}
+
+theorem LenPos[K EuclideanField](a, b Point[K], h a != b) 0 < Len(a, b) {
+    exact LtOfLeNe(K(0), Len(a, b), SegmentGteZero(a, b), func(e 0 == Len(a, b)) { h(ZeroSegmentIf(a, b, e.Symm())) })
+}
+
+theorem Triangle[K EuclideanField](a, b, c Point[K]) Len(a, c) <= Len(a, b) + Len(b, c) {
+    apply TriangleVectors(
+        b.X-a.X,
+        b.Y-a.Y,
+        c.X-b.X,
+        c.Y-b.Y,
+        Len(a, b),
+        Len(b, c),
+        Len(a, c),
+        SegmentGteZero(a, b),
+        SegmentGteZero(b, c),
+        LenSq(a, b),
+        LenSq(b, c),
+    )
+    rewrite LenSq(a, c)
+    unfold Dist2
+    ring
+}
+
+// Circles.
+
+// circle_from_points
+theorem CircleFromPoints[K EuclideanField](a, b Point[K], h a != b) exists(C Circle[K]) a.IsCentre(C) && b.OnCircle(C) {
+    exists Circle.Mk(a, Len(a, b), LenPos(a, b, h))
+    exact And.Mk(Eq.Refl, Eq.Refl)
+}
+
+// center_inside_circle
+theorem CenterInsideCircle[K EuclideanField](a Point[K], C Circle[K], h a.IsCentre(C)) a.InsideCircle(C) {
+    unfold Point.InsideCircle
+    rewrite ZeroSegmentOnlyif(C.Centre, a, h.Symm())
+    exact C.Positive
+}
+
+// point_on_circle_onlyif
+theorem PointOnCircleOnlyif[K EuclideanField](
+    a, b, c Point[K],
+    C Circle[K],
+    h1 a.IsCentre(C),
+    h2 b.OnCircle(C),
+    h3 c.OnCircle(C),
+) Len(a, c) == Len(a, b) {
+    unfold Point.IsCentre at h1
+    rewrite h1
+    exact Eq.Trans(h3, h2.Symm())
+}
+
+// intersection_circle_circle_2: by the triangle inequality, three times.
+theorem IntersectionCircleCircle2[K EuclideanField](
+    a, b Point[K],
+    C1, C2 Circle[K],
+    h1 a.OnCircle(C1),
+    h2 b.InsideCircle(C1),
+    h3 a.InsideCircle(C2),
+    h4 b.OnCircle(C2),
+) C1.IntersectsCircle(C2) {
+    unfold Point.OnCircle at h1, h4
+    unfold Point.InsideCircle at h2, h3
+    unfold Circle.IntersectsCircle
+    var s1 Len(a, C2.Centre) == Len(C2.Centre, a) = SegmentSymmetric(a, C2.Centre)
+    var s2 Len(C2.Centre, C1.Centre) == Len(C1.Centre, C2.Centre) = SegmentSymmetric(C2.Centre, C1.Centre)
+    var t1 Len(C1.Centre, C2.Centre) <= Len(C1.Centre, a) + Len(a, C2.Centre) = Triangle(C1.Centre, a, C2.Centre)
+    var t2 Len(C1.Centre, a) <= Len(C1.Centre, C2.Centre) + Len(C2.Centre, a) = Triangle(C1.Centre, C2.Centre, a)
+    var t3 Len(C2.Centre, b) <= Len(C2.Centre, C1.Centre) + Len(C1.Centre, b) = Triangle(C2.Centre, C1.Centre, b)
+    exact And.Mk(proof { linarith }, And.Mk(proof { linarith }, proof { linarith }))
+}
+
+// The point where two circles meet, for w a square root of Heron: one sign
+// of w for each side of the line of the centres.
+func CrossPoint[K EuclideanField](C1, C2 Circle[K], w K) Point[K] {
+    Point.Mk(
+        C1.Centre.X+CrossX(C2.Centre.X-C1.Centre.X, C2.Centre.Y-C1.Centre.Y, Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius, w),
+        C1.Centre.Y+CrossY(C2.Centre.X-C1.Centre.X, C2.Centre.Y-C1.Centre.Y, Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius, w),
+    )
+}
+
+// The square of the distance to a + (u, v), from a and from b.
+theorem Dist2Own[K EuclideanField](a Point[K], u, v K) Dist2(a, Point.Mk(a.X+u, a.Y+v)) == u*u + v*v {
+    show (a.X+u-a.X)*(a.X+u-a.X) + (a.Y+v-a.Y)*(a.Y+v-a.Y) == u*u + v*v
+    ring
+}
+
+theorem Dist2Offset[K EuclideanField](a, b Point[K], u, v K) Dist2(b, Point.Mk(a.X+u, a.Y+v)) == (u-(b.X-a.X))*(u-(b.X-a.X)) + (v-(b.Y-a.Y))*(v-(b.Y-a.Y)) {
+    show (a.X+u-b.X)*(a.X+u-b.X) + (a.Y+v-b.Y)*(a.Y+v-b.Y) == (u-(b.X-a.X))*(u-(b.X-a.X)) + (v-(b.Y-a.Y))*(v-(b.Y-a.Y))
+    ring
+}
+
+theorem CentresApart[K EuclideanField](C1, C2 Circle[K], h C1.IntersectsCircle(C2)) 0 < Len(C1.Centre, C2.Centre) {
+    h1, h2, h3 := h
+    linarith
+}
+
+theorem CrossPointOnCircles[K EuclideanField](
+    C1, C2 Circle[K],
+    w K,
+    h C1.IntersectsCircle(C2),
+    hw w * w == Heron(Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius),
+) CrossPoint(C1, C2, w).OnCircle(C1) && CrossPoint(C1, C2, w).OnCircle(C2) {
+    var l 0 < Len(C1.Centre, C2.Centre) = CentresApart(C1, C2, h)
+    var e Len(C1.Centre, C2.Centre) * Len(C1.Centre, C2.Centre) == Dist2(C1.Centre, C2.Centre) = LenSq(C1.Centre, C2.Centre)
+    constructor
+    {
+        apply LenUnique(C1.Centre, CrossPoint(C1, C2, w), C1.Radius, LeOfLt(K(0), C1.Radius, C1.Positive))
+        exact Eq.Trans(
+            CrossFirst(C2.Centre.X-C1.Centre.X, C2.Centre.Y-C1.Centre.Y, Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius, w, l, e, hw).Symm(),
+            Dist2Own(C1.Centre, CrossX(C2.Centre.X-C1.Centre.X, C2.Centre.Y-C1.Centre.Y, Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius, w), CrossY(C2.Centre.X-C1.Centre.X, C2.Centre.Y-C1.Centre.Y, Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius, w)).Symm(),
+        )
+    }
+    {
+        apply LenUnique(C2.Centre, CrossPoint(C1, C2, w), C2.Radius, LeOfLt(K(0), C2.Radius, C2.Positive))
+        exact Eq.Trans(
+            CrossSecond(C2.Centre.X-C1.Centre.X, C2.Centre.Y-C1.Centre.Y, Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius, w, l, e, hw).Symm(),
+            Dist2Offset(C1.Centre, C2.Centre, CrossX(C2.Centre.X-C1.Centre.X, C2.Centre.Y-C1.Centre.Y, Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius, w), CrossY(C2.Centre.X-C1.Centre.X, C2.Centre.Y-C1.Centre.Y, Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius, w)).Symm(),
+        )
+    }
+}
+
+// Circles that intersect have a Heron with a square root that is not 0.
+theorem HeronRoot[K EuclideanField](C1, C2 Circle[K], h C1.IntersectsCircle(C2)) exists(w K) w != 0 &&
+    w * w == Heron(Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius) {
+    h1, h2, h3 := h
+    var p 0 < Heron(Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius) = HeronPos(Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius, h1, h2, h3)
+    revert p
+    generalize Heron(Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius) == H
+    intro p
+    var e Sqrt(H) * Sqrt(H) == H = SqrtMul(H, LeOfLt(K(0), H, p))
+    exists Sqrt(H)
+    constructor
+    {
+        intro z
+        rewrite z, ZeroMul(K(0)) at e
+        exact NeOfLt(K(0), H, p)(e)
+    }
+    exact e
+}
+
+// intersection_circles
+theorem IntersectionCircles[K EuclideanField](
+    C1, C2 Circle[K],
+    h C1.IntersectsCircle(C2),
+) exists(a Point[K]) a.OnCircle(C1) && a.OnCircle(C2) {
+    w, _, hw := HeronRoot(C1, C2, h)
+    exists CrossPoint(C1, C2, w)
+    exact CrossPointOnCircles(C1, C2, w, h, hw)
+}
+
+// Lines.
+
+// The side of the line of the centres on which the point for w lies is
+// that of w * CrossSide.
+func CrossSide[K EuclideanField](C1, C2 Circle[K], L Line[K]) K {
+    (L.B*(C2.Centre.X-C1.Centre.X) - L.A*(C2.Centre.Y-C1.Centre.Y)) * Inv(2*(Len(C1.Centre, C2.Centre)*Len(C1.Centre, C2.Centre)))
+}
+
+theorem CrossPointSide[K EuclideanField](
+    C1, C2 Circle[K],
+    L Line[K],
+    w K,
+    h1 C1.Centre.OnLine(L),
+    h2 C2.Centre.OnLine(L),
+) CrossPoint(C1, C2, w).Side(L) == w * CrossSide(C1, C2, L) {
+    exact SideOfCross(L.A, L.B, L.C, C1.Centre.X, C1.Centre.Y, C2.Centre.X, C2.Centre.Y, Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius, w, h1, h2)
+}
+
+theorem CrossSideNeZero[K EuclideanField](
+    C1, C2 Circle[K],
+    L Line[K],
+    h C1.IntersectsCircle(C2),
+    h1 C1.Centre.OnLine(L),
+    h2 C2.Centre.OnLine(L),
+) CrossSide(C1, C2, L) != 0 {
+    unfold Point.OnLine, Point.Side at h1, h2
+    apply CrossSideNe(L.A, L.B, C2.Centre.X-C1.Centre.X, C2.Centre.Y-C1.Centre.Y, Len(C1.Centre, C2.Centre), L.Proper, CentresApart(C1, C2, h), LenSq(C1.Centre, C2.Centre))
+    apply Combine2(_, _, 1, L.A*C2.Centre.X+L.B*C2.Centre.Y+L.C, 0, 0-1, L.A*C1.Centre.X+L.B*C1.Centre.Y+L.C, 0, h2, h1)
+    ring
+}
+
+// intersection_opposite_side: of the points for w and -w, one is on the
+// side of L opposite b.
+theorem IntersectionOppositeSide[K EuclideanField](
+    C1, C2 Circle[K],
+    b, c, d Point[K],
+    L Line[K],
+    h1 C1.IntersectsCircle(C2),
+    h2 c.IsCentre(C1),
+    h3 d.IsCentre(C2),
+    h4 c.OnLine(L),
+    h5 d.OnLine(L),
+    h6 !b.OnLine(L),
+) exists(a Point[K]) a.OnCircle(C1) && a.OnCircle(C2) && a.OpposingSides(b, L) {
+    unfold Point.IsCentre at h2, h3
+    rewrite h2 at h4
+    rewrite h3 at h5
+    w, nw, hw := HeronRoot(C1, C2, h1)
+    nk := CrossSideNeZero(C1, C2, L, h1, h4, h5)
+    // Any root that is not on the side of b will do.
+    var pick forall(v K) v != 0 -> v * v == Heron(Len(C1.Centre, C2.Centre), C1.Radius, C2.Radius) ->
+        CrossPoint(C1, C2, v).Side(L) * b.Side(L) <= 0 ->
+        exists(a Point[K]) a.OnCircle(C1) && a.OnCircle(C2) && a.OpposingSides(b, L) = proof {
+        intro v, nv, hv, s
+        on1, on2 := CrossPointOnCircles(C1, C2, v, h1, hv)
+        exists CrossPoint(C1, C2, v)
+        var off !CrossPoint(C1, C2, v).OnLine(L) = proof {
+            intro z
+            unfold Point.OnLine at z
+            rewrite CrossPointSide(C1, C2, L, v, h4, h5) at z
+            exact nk(ZeroOfMul(v, CrossSide(C1, C2, L), nv, z))
+        }
+        var opp !CrossPoint(C1, C2, v).SameSide(b, L) = proof {
+            intro z
+            unfold Point.SameSide at z
+            linarith
+        }
+        exact And.Mk(on1, And.Mk(on2, And.Mk(off, And.Mk(h6, opp))))
+    }
+    cases LeOrLt(CrossPoint(C1, C2, w).Side(L)*b.Side(L), K(0)) {
+    case Inl(s): exact pick(w, nw, hw, s)
+    case Inr(s):
+        apply pick(0 - w)
+        {
+            intro z
+            exact nw(proof { linarith })
+        }
+        {
+            rewrite <-hw
+            ring
+        }
+        {
+            rewrite CrossPointSide(C1, C2, L, w, h4, h5) at s
+            rewrite CrossPointSide(C1, C2, L, 0-w, h4, h5)
+            revert s
+            generalize CrossSide(C1, C2, L) == k
+            intro s
+            apply LeOfNonneg(_, _, w*k*b.Side(L), LeOfLt(K(0), w*k*b.Side(L), s))
+            ring
+        }
+    }
+}
+
+// Betweenness.
+
+// between_if
+theorem BetweenIf[K EuclideanField](a, b, c Point[K], h Between(a, b, c)) Len(a, b) + Len(b, c) == Len(a, c) {
+    _, t, t0, t1, hx, hy := h
+    var n 0 <= Len(a, c) = SegmentGteZero(a, c)
+    var e Len(a, c) * Len(a, c) == Dist2(a, c) = LenSq(a, c)
+    var e1 Len(a, b) == t * Len(a, c) = proof {
+        apply LenUnique(a, b, t*Len(a, c), MulNonneg(t, Len(a, c), LeOfLt(K(0), t, t0), n))
+        var r t * Len(a, c) * (t*Len(a, c)) == t * t * (Len(a, c)*Len(a, c)) = proof { ring }
+        rewrite r, e
+        unfold Dist2
+        rewrite hx, hy
+        ring
+    }
+    var e2 Len(b, c) == (1-t) * Len(a, c) = proof {
+        apply LenUnique(b, c, (1 - t)*Len(a, c), MulNonneg(1-t, Len(a, c), proof { linarith }, n))
+        var r (1 - t) * Len(a, c) * ((1 - t)*Len(a, c)) == (1-t) * (1-t) * (Len(a, c)*Len(a, c)) = proof { ring }
+        rewrite r, e
+        unfold Dist2
+        rewrite hx, hy
+        ring
+    }
+    rewrite e1, e2
+    ring
+}
+
+theorem BetweenSymm[K EuclideanField](a, b, c Point[K], h Between(a, b, c)) Between(c, b, a) {
+    ne, t, t0, t1, hx, hy := h
+    constructor
+    exact NeSymm(ne)
+    exists 1 - t
+    exact And.Mk(proof { linarith }, And.Mk(proof { linarith }, And.Mk(proof { rewrite hx; ring }, proof { rewrite hy; ring })))
+}
+
+// p.Along(L) is a coordinate of p along the line L.
+func (p Point[K]) Along[K EuclideanField](L Line[K]) K { L.A*p.Y - L.B*p.X }
+
+// Its differences determine those of the coordinates of points on L.
+theorem AlongX[K EuclideanField](p, q Point[K], L Line[K], hp p.OnLine(L), hq q.OnLine(L)) (L.A*L.A + L.B*L.B) * (q.X-p.X) == (0-L.B) * (q.Along(L)-p.Along(L)) {
+    unfold Point.OnLine, Point.Side at hp, hq
+    unfold Point.Along
+    apply Combine2(_, _, L.A, L.A*q.X+L.B*q.Y+L.C, 0, 0-L.A, L.A*p.X+L.B*p.Y+L.C, 0, hq, hp)
+    ring
+}
+
+theorem AlongY[K EuclideanField](p, q Point[K], L Line[K], hp p.OnLine(L), hq q.OnLine(L)) (L.A*L.A + L.B*L.B) * (q.Y-p.Y) == L.A * (q.Along(L)-p.Along(L)) {
+    unfold Point.OnLine, Point.Side at hp, hq
+    unfold Point.Along
+    apply Combine2(_, _, L.B, L.A*q.X+L.B*q.Y+L.C, 0, 0-L.B, L.A*p.X+L.B*p.Y+L.C, 0, hq, hp)
+    ring
+}
+
+theorem AlongNe[K EuclideanField](p, q Point[K], L Line[K], h p != q, hp p.OnLine(L), hq q.OnLine(L)) p.Along(L) != q.Along(L) {
+    intro e
+    ex := AlongX(p, q, L, hp, hq)
+    ey := AlongY(p, q, L, hp, hq)
+    rewrite e at ex, ey
+    n := NeZeroOfPos(L.A*L.A+L.B*L.B, L.Proper)
+    var zx q.X - p.X == 0 = ZeroOfMul(L.A*L.A+L.B*L.B, _, n, Eq.Trans(ex, proof { ring }))
+    var zy q.Y - p.Y == 0 = ZeroOfMul(L.A*L.A+L.B*L.B, _, n, Eq.Trans(ey, proof { ring }))
+    exact h(PointExt(p, q, proof { linarith }, proof { linarith }))
+}
+
+theorem BetweenOfAlong[K EuclideanField](
+    a, b, c Point[K],
+    L Line[K],
+    h1 a.OnLine(L),
+    h2 b.OnLine(L),
+    h3 c.OnLine(L),
+    ab a.Along(L) < b.Along(L),
+    bc b.Along(L) < c.Along(L),
+) Between(a, b, c) {
+    var x 0 < b.Along(L) - a.Along(L) = SubPos(a.Along(L), b.Along(L), ab)
+    var z 0 < c.Along(L) - b.Along(L) = SubPos(b.Along(L), c.Along(L), bc)
+    var y 0 < c.Along(L) - a.Along(L) = proof { linarith }
+    var i 0 < Inv(c.Along(L)-a.Along(L)) = InvPos(c.Along(L)-a.Along(L), y)
+    ny := NeZeroOfPos(c.Along(L)-a.Along(L), y)
+    e := MulInv(c.Along(L)-a.Along(L), ny)
+    n := NeZeroOfPos(L.A*L.A+L.B*L.B, L.Proper)
+    rx := Ratio(L.A*L.A+L.B*L.B, 0-L.B, b.X-a.X, c.X-a.X, b.Along(L)-a.Along(L), c.Along(L)-a.Along(L), n, ny, AlongX(a, b, L, h1, h2), AlongX(a, c, L, h1, h3))
+    ry := Ratio(L.A*L.A+L.B*L.B, L.A, b.Y-a.Y, c.Y-a.Y, b.Along(L)-a.Along(L), c.Along(L)-a.Along(L), n, ny, AlongY(a, b, L, h1, h2), AlongY(a, c, L, h1, h3))
+    constructor
+    {
+        intro s
+        rewrite s at y
+        linarith
+    }
+    exists (b.Along(L) - a.Along(L)) * Inv(c.Along(L)-a.Along(L))
+    constructor
+    exact MulPos(_, _, x, i)
+    constructor
+    {
+        var p 0 < (c.Along(L)-b.Along(L)) * Inv(c.Along(L)-a.Along(L)) = MulPos(_, _, z, i)
+        var s (b.Along(L)-a.Along(L))*Inv(c.Along(L)-a.Along(L)) + (c.Along(L)-b.Along(L))*Inv(c.Along(L)-a.Along(L)) ==
+            (c.Along(L)-a.Along(L))*Inv(c.Along(L)-a.Along(L)) = proof { ring }
+        linarith
+    }
+    constructor
+    {
+        rewrite <-rx
+        ring
+    }
+    {
+        rewrite <-ry
+        ring
+    }
+}
+
+// Different elements are in one order or the other.
+theorem LtOrGt[K EuclideanField](x, y K, h x != y) x < y || y < x {
+    cases LeOrLt(x, y) {
+    case Inl(l): exact Or.Inl(LtOfLeNe(x, y, l, h))
+    case Inr(l): exact Or.Inr(l)
+    }
+}
+
+// between_points: by the order of the points along the line.
+theorem BetweenPoints[K EuclideanField](
+    a, b, c Point[K],
+    L Line[K],
+    h1 a != b,
+    h2 b != c,
+    h3 c != a,
+    h4 a.OnLine(L),
+    h5 b.OnLine(L),
+    h6 c.OnLine(L),
+) Between(a, b, c) || Between(b, a, c) || Between(a, c, b) {
+    cases LtOrGt(a.Along(L), b.Along(L), AlongNe(a, b, L, h1, h4, h5)) {
+    case Inl(ab):
+        cases LtOrGt(b.Along(L), c.Along(L), AlongNe(b, c, L, h2, h5, h6)) {
+        case Inl(bc): exact Or.Inl(BetweenOfAlong(a, b, c, L, h4, h5, h6, ab, bc))
+        case Inr(cb):
+            cases LtOrGt(c.Along(L), a.Along(L), AlongNe(c, a, L, h3, h6, h4)) {
+            case Inl(ca): exact Or.Inr(Or.Inl(BetweenSymm(c, a, b, BetweenOfAlong(c, a, b, L, h6, h4, h5, ca, ab))))
+            case Inr(ac): exact Or.Inr(Or.Inr(BetweenOfAlong(a, c, b, L, h4, h6, h5, ac, cb)))
+            }
+        }
+    case Inr(ba):
+        cases LtOrGt(b.Along(L), c.Along(L), AlongNe(b, c, L, h2, h5, h6)) {
+        case Inr(cb): exact Or.Inl(BetweenSymm(c, b, a, BetweenOfAlong(c, b, a, L, h6, h5, h4, cb, ba)))
+        case Inl(bc):
+            cases LtOrGt(c.Along(L), a.Along(L), AlongNe(c, a, L, h3, h6, h4)) {
+            case Inl(ca): exact Or.Inr(Or.Inr(BetweenSymm(b, c, a, BetweenOfAlong(b, c, a, L, h5, h6, h4, bc, ca))))
+            case Inr(ac): exact Or.Inr(Or.Inl(BetweenOfAlong(b, a, c, L, h5, h4, h6, ba, ac)))
+            }
+        }
+    }
+}

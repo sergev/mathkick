@@ -8,12 +8,21 @@ The directory is a module (`mathkick.mod`, `module euclid`):
 |:---|:---|
 | [systeme](systeme) | the sorts, relations, and inference rules of System E that the propositions use, as axioms; the rules that conclude facts are `@forward` |
 | [book1](book1) | Book I: Proposition 1 and 1′ |
+| [model](model) | a model of `systeme`: the plane over an ordered field with square roots, where each axiom is a theorem |
 
 ```
 mkick prove examples/euclid/...
 ```
 
-`TestEuclid` in `cmd/mkick` checks both packages, with no errors and no `sorry`. `#axioms` lists the rules of System E each proposition uses.
+`TestEuclid` in `cmd/mkick` checks the packages, with no errors and no `sorry`. `#axioms` lists the rules of System E each proposition uses.
+
+## The model
+
+The axioms of `systeme` are taken on trust, and a slip in copying one could make them contradict each other. The package `model` shows that they do not, relative to a field: it defines points as pairs of coordinates, lines by equations, circles by a centre and a positive radius, and `Len` by the theorem of Pythagoras, over any `EuclideanField`, a linearly ordered field with square roots of its non-negative elements. Each axiom is then a theorem of the same name, which depends on no axiom.
+
+`TestEuclidModel` in `cmd/mkick` keeps the two packages together. It replaces each constant of `systeme` by the model's, and has the kernel check that each axiom's type becomes the type of the model's theorem, that the definitions agree, and that the proofs of `book1` still hold, now about the model. When a proposition needs a new axiom, add its theorem to `model`: the test fails until it is there.
+
+What is left to trust is that such a field exists. The real numbers are one, and so are the constructible numbers, but neither is built here: `std/rat` has no square root of 2.
 
 ## From Lean
 
