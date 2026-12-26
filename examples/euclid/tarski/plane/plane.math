@@ -1,0 +1,450 @@
+import (
+    . "euclid/model"
+    . "euclid/tarski"
+)
+
+// PlaneBet(a, b, c): b is a + t(c-a), for some t from 0 to 1.
+func PlaneBet[K EuclideanField](a, b, c Point[K]) Prop {
+    exists(t K) 0 <= t && t <= 1 && b.X == a.X + t*(c.X-a.X) && b.Y == a.Y + t*(c.Y-a.Y)
+}
+
+func PlaneCong[K EuclideanField](a, b, c, d Point[K]) Prop { Dist2(a, b) == Dist2(c, d) }
+
+theorem LenOfCong[K EuclideanField](a, b, c, d Point[K], h PlaneCong(a, b, c, d)) Len(a, b) == Len(c, d) {
+    unfold PlaneCong at h
+    unfold Len
+    rewrite h
+}
+
+theorem CongOfLen[K EuclideanField](a, b, c, d Point[K], h Len(a, b) == Len(c, d)) PlaneCong(a, b, c, d) {
+    unfold PlaneCong
+    rewrite <-LenSq(a, b), <-LenSq(c, d), h
+}
+
+theorem PlaneEqOrNe[K EuclideanField](a, b Point[K]) a == b || a != b {
+    cases LeOrLt(Len(a, b), K(0)) {
+    case Inl(h):
+        left
+        exact ZeroSegmentIf(a, b, LeAntisymm(Len(a, b), K(0), h, SegmentGteZero(a, b)))
+    case Inr(h):
+        right
+        intro e
+        exact NeZeroOfPos(Len(a, b), h)(ZeroSegmentOnlyif(a, b, e))
+    }
+}
+
+// Axioms 1 to 3, and 6.
+
+theorem PlaneCongSwap[K EuclideanField](a, b Point[K]) PlaneCong(a, b, b, a) {
+    unfold PlaneCong, Dist2
+    ring
+}
+
+theorem PlaneCongInner[K EuclideanField](a, b, p, q, r, s Point[K], h1 PlaneCong(a, b, p, q), h2 PlaneCong(a, b, r, s)) PlaneCong(p, q, r, s) {
+    exact Eq.Trans(h1.Symm(), h2)
+}
+
+theorem PlaneCongIdentity[K EuclideanField](a, b, c Point[K], h PlaneCong(a, b, c, c)) a == b {
+    exact ZeroSegmentIf(a, b, Eq.Trans(LenOfCong(a, b, c, c, h), ZeroSegmentOnlyif(c, c, Eq.Refl)))
+}
+
+theorem PlaneBetIdentity[K EuclideanField](a, b Point[K], h PlaneBet(a, b, a)) a == b {
+    t, _, _, x, y := h
+    apply PointExt(a, b)
+    rewrite x
+    ring
+    rewrite y
+    ring
+}
+
+// Axiom 4: extend qa by its multiple, or if q is a, in any direction.
+theorem PlaneSegmentConstruction[K EuclideanField](q, a, b, c Point[K]) exists(x Point[K]) PlaneBet(q, a, x) && PlaneCong(a, x, b, c) {
+    var m0 0 <= Len(b, c) = SegmentGteZero(b, c)
+    cases PlaneEqOrNe(q, a) {
+    case Inl(e):
+        rewrite e
+        exists Point.Mk(a.X+Len(b, c), a.Y+0)
+        constructor
+        {
+            exists K(0)
+            exact And.Mk(LeRefl(K(0)), And.Mk(LeOfLt(K(0), 1, ZeroLtOne), And.Mk(proof { ring }, proof { ring })))
+        }
+        unfold PlaneCong
+        rewrite Dist2Own(a, Len(b, c), K(0)), <-LenSq(b, c)
+        ring
+    case Inr(ne):
+        var l0 0 < Len(q, a) = LenPos(q, a, ne)
+        var li Len(q, a) * Inv(Len(q, a)) == 1 = MulInv(Len(q, a), NeZeroOfPos(Len(q, a), l0))
+        var s0 0 <= Len(b, c) * Inv(Len(q, a)) = MulNonneg(Len(b, c), Inv(Len(q, a)), m0, InvNonneg(Len(q, a), l0))
+        var sm Len(b, c) * Inv(Len(q, a)) * Len(q, a) == Len(b, c) = proof {
+            apply Combine1(_, _, Len(b, c), Len(q, a)*Inv(Len(q, a)), 1, li)
+            ring
+        }
+        revert s0, sm
+        generalize Len(b, c) * Inv(Len(q, a)) == s
+        intro s0, sm
+        var d0 0 < 1 + s = proof {
+            var o K(0) < 1 = ZeroLtOne
+            linarith
+        }
+        var i0 0 <= Inv(1+s) = InvNonneg(1+s, d0)
+        var ei (1 + s) * Inv(1+s) == 1 = MulInv(1+s, NeZeroOfPos(1+s, d0))
+        exists Point.Mk(a.X+s*(a.X-q.X), a.Y+s*(a.Y-q.Y))
+        constructor
+        {
+            exists Inv(1 + s)
+            var p 0 <= s * Inv(1+s) = MulNonneg(s, Inv(1+s), s0, i0)
+            var e (1 + s)*Inv(1+s) == Inv(1+s) + s*Inv(1+s) = proof { ring }
+            var ex a.X == q.X + Inv(1+s)*(a.X+s*(a.X-q.X)-q.X) = proof {
+                apply Combine1(_, _, q.X-a.X, (1 + s)*Inv(1+s), 1, ei)
+                ring
+            }
+            var ey a.Y == q.Y + Inv(1+s)*(a.Y+s*(a.Y-q.Y)-q.Y) = proof {
+                apply Combine1(_, _, q.Y-a.Y, (1 + s)*Inv(1+s), 1, ei)
+                ring
+            }
+            exact And.Mk(i0, And.Mk(proof { linarith }, And.Mk(ex, ey)))
+        }
+        unfold PlaneCong
+        rewrite Dist2Own(a, s*(a.X-q.X), s*(a.Y-q.Y)), <-LenSq(b, c), <-ScaleSq(s, a.X-q.X, a.Y-q.Y, Len(q, a), LenSq(q, a)), sm
+    }
+}
+
+// Axiom 5.
+
+// The lengths of the parts of a segment.
+theorem LenFirst[K EuclideanField](a, b, c Point[K], t K, h0 0 <= t, hx b.X == a.X + t*(c.X-a.X), hy b.Y == a.Y + t*(c.Y-a.Y)) Len(a, b) == t * Len(a, c) {
+    apply LenUnique(a, b, t*Len(a, c), MulNonneg(t, Len(a, c), h0, SegmentGteZero(a, c)))
+    rewrite ScaleSq(t, c.X-a.X, c.Y-a.Y, Len(a, c), LenSq(a, c))
+    unfold Dist2
+    rewrite hx, hy
+    ring
+}
+
+theorem LenSecond[K EuclideanField](a, b, c Point[K], t K, h1 t <= 1, hx b.X == a.X + t*(c.X-a.X), hy b.Y == a.Y + t*(c.Y-a.Y)) Len(b, c) == (1-t) * Len(a, c) {
+    apply LenUnique(b, c, (1 - t)*Len(a, c), MulNonneg(1-t, Len(a, c), OneSubNonneg(t, h1), SegmentGteZero(a, c)))
+    rewrite ScaleSq(1-t, c.X-a.X, c.Y-a.Y, Len(a, c), LenSq(a, c))
+    unfold Dist2
+    rewrite hx, hy
+    ring
+}
+
+theorem Dist2Part[K EuclideanField](a, b, c, d Point[K], t K, hx b.X == a.X + t*(c.X-a.X), hy b.Y == a.Y + t*(c.Y-a.Y)) Dist2(b, d) == (1-t)*Dist2(a, d) + t*Dist2(c, d) - t*(1-t)*(Len(a, c)*Len(a, c)) {
+    unfold Dist2
+    rewrite hx, hy
+    exact Stewart(a.X, a.Y, c.X, c.Y, d.X, d.Y, t, Len(a, c), LenSq(a, c))
+}
+
+// The parts determine the whole and the parameter, and these with ad and
+// bd determine cd.
+theorem PlaneFiveSegment[K EuclideanField](
+    a, b, c, d, a1, b1, c1, d1 Point[K],
+    ne a != b,
+    h1 PlaneBet(a, b, c),
+    h2 PlaneBet(a1, b1, c1),
+    ab PlaneCong(a, b, a1, b1),
+    bc PlaneCong(b, c, b1, c1),
+    ad PlaneCong(a, d, a1, d1),
+    bd PlaneCong(b, d, b1, d1),
+) PlaneCong(c, d, c1, d1) {
+    t, t0, t1, tx, ty := h1
+    s, s0, s1, sx, sy := h2
+    var p0 0 < Len(a, b) = LenPos(a, b, ne)
+    var e1 t * Len(a, c) == s * Len(a1, c1) = proof {
+        rewrite <-LenFirst(a, b, c, t, t0, tx, ty), <-LenFirst(a1, b1, c1, s, s0, sx, sy)
+        exact LenOfCong(a, b, a1, b1, ab)
+    }
+    var e2 (1 - t) * Len(a, c) == (1-s) * Len(a1, c1) = proof {
+        rewrite <-LenSecond(a, b, c, t, t1, tx, ty), <-LenSecond(a1, b1, c1, s, s1, sx, sy)
+        exact LenOfCong(b, c, b1, c1, bc)
+    }
+    var l Len(a, c) == Len(a1, c1) = proof {
+        apply Combine2(_, _, 1, t*Len(a, c), s*Len(a1, c1), 1, (1 - t)*Len(a, c), (1 - s)*Len(a1, c1), e1, e2)
+        ring
+    }
+    rewrite LenFirst(a, b, c, t, t0, tx, ty) at p0
+    var tn t != 0 = proof {
+        intro z
+        rewrite z, ZeroMul(Len(a, c)) at p0
+        linarith
+    }
+    var ln Len(a, c) != 0 = proof {
+        intro z
+        rewrite z at p0
+        var m t * K(0) == 0 = proof { ring }
+        linarith
+    }
+    var ts t == s = proof {
+        rewrite <-l at e1
+        var z Len(a, c) * (t-s) == 0 = proof {
+            apply Combine1(_, _, 1, t*Len(a, c), s*Len(a, c), e1)
+            ring
+        }
+        var y t - s == 0 = ZeroOfMul(Len(a, c), t-s, ln, z)
+        linarith
+    }
+    var u Dist2(b, d) == (1-t)*Dist2(a, d) + t*Dist2(c, d) - t*(1-t)*(Len(a, c)*Len(a, c)) = Dist2Part(a, b, c, d, t, tx, ty)
+    var v Dist2(b1, d1) == (1-s)*Dist2(a1, d1) + s*Dist2(c1, d1) - s*(1-s)*(Len(a1, c1)*Len(a1, c1)) = Dist2Part(a1, b1, c1, d1, s, sx, sy)
+    unfold PlaneCong at ad, bd
+    unfold PlaneCong
+    rewrite <-ts, <-l, <-ad, <-bd at v
+    var z t * (Dist2(c, d)-Dist2(c1, d1)) == 0 = proof {
+        apply Combine1(_, _, 1, (1-t)*Dist2(a, d)+t*Dist2(c, d)-t*(1-t)*(Len(a, c)*Len(a, c)), (1-t)*Dist2(a, d)+t*Dist2(c1, d1)-t*(1-t)*(Len(a, c)*Len(a, c)), Eq.Trans(u.Symm(), v))
+        ring
+    }
+    var y Dist2(c, d) - Dist2(c1, d1) == 0 = ZeroOfMul(t, Dist2(c, d)-Dist2(c1, d1), tn, z)
+    linarith
+}
+
+// Axiom 7.
+
+theorem PlaneBetLeft[K EuclideanField](a, b Point[K]) PlaneBet(a, a, b) {
+    exists K(0)
+    exact And.Mk(LeRefl(K(0)), And.Mk(LeOfLt(K(0), 1, ZeroLtOne), And.Mk(proof { ring }, proof { ring })))
+}
+
+theorem PlaneBetSymm[K EuclideanField](a, b, c Point[K], h PlaneBet(a, b, c)) PlaneBet(c, b, a) {
+    t, t0, t1, x, y := h
+    exists 1 - t
+    exact And.Mk(proof { linarith }, And.Mk(proof { linarith }, And.Mk(proof { rewrite x; ring }, proof { rewrite y; ring })))
+}
+
+theorem PlaneInnerPasch[K EuclideanField](a, b, c, p, q Point[K], h1 PlaneBet(a, p, c), h2 PlaneBet(b, q, c)) exists(x Point[K]) PlaneBet(p, x, b) && PlaneBet(q, x, a) {
+    s, s0, s1, px, py := h1
+    r, r0, r1, qx, qy := h2
+    var u 0 <= s * (1-r) = MulNonneg(s, 1-r, s0, OneSubNonneg(r, r1))
+    var v 0 <= r * (1-s) = MulNonneg(r, 1-s, r0, OneSubNonneg(s, s1))
+    var eu r + s - r*s == r + s*(1-r) = proof { ring }
+    var ev r + s - r*s == s + r*(1-s) = proof { ring }
+    cases LeOrLt(r+s-r*s, K(0)) {
+    case Inl(h):
+        // p is a, and q is b.
+        var rz r == 0 = LeAntisymm(r, K(0), proof { linarith }, r0)
+        var sz s == 0 = LeAntisymm(s, K(0), proof { linarith }, s0)
+        rewrite sz at px, py
+        rewrite rz at qx, qy
+        var pa p == a = PointExt(p, a, proof { rewrite px; ring }, proof { rewrite py; ring })
+        var qb q == b = PointExt(q, b, proof { rewrite qx; ring }, proof { rewrite qy; ring })
+        rewrite pa, qb
+        exists a
+        exact And.Mk(PlaneBetLeft(a, b), PlaneBetSymm(a, a, b, PlaneBetLeft(a, b)))
+    case Inr(h):
+        var i0 0 <= Inv(r+s-r*s) = InvNonneg(r+s-r*s, h)
+        var e Inv(r+s-r*s) * (r+s-r*s) == 1 = Eq.Trans(MulComm(Inv(r+s-r*s), r+s-r*s), MulInv(r+s-r*s, NeZeroOfPos(r+s-r*s, h)))
+        revert i0, e
+        generalize Inv(r + s - r*s) == i
+        intro i0, e
+        var e1 i * (s+r-s*r) == 1 = proof { rewrite <-e; ring }
+        var ri 0 <= r * i = MulNonneg(r, i, r0, i0)
+        var si 0 <= s * i = MulNonneg(s, i, s0, i0)
+        exists Point.Mk(p.X+(1-r*i)*(b.X-p.X), p.Y+(1-r*i)*(b.Y-p.Y))
+        constructor
+        {
+            exists 1 - r*i
+            exact And.Mk(PaschParam(r, s, i, s0, r1, i0, e), And.Mk(proof { linarith }, And.Mk(Eq.Refl, Eq.Refl)))
+        }
+        exists 1 - s*i
+        var ex p.X + (1-r*i)*(b.X-p.X) == q.X + (1-s*i)*(a.X-q.X) = proof {
+            rewrite px, qx
+            exact PaschMeet(a.X, b.X, c.X, r, s, i, e)
+        }
+        var ey p.Y + (1-r*i)*(b.Y-p.Y) == q.Y + (1-s*i)*(a.Y-q.Y) = proof {
+            rewrite py, qy
+            exact PaschMeet(a.Y, b.Y, c.Y, r, s, i, e)
+        }
+        exact And.Mk(PaschParam(s, r, i, r0, s1, i0, e1), And.Mk(proof { linarith }, And.Mk(ex, ey)))
+    }
+}
+
+// Axiom 8, by the points (0, 0), (1, 0), and (0, 1).
+
+func PlaneCol[K EuclideanField](a, b, c Point[K]) Prop { PlaneBet(a, b, c) || PlaneBet(b, c, a) || PlaneBet(c, a, b) }
+
+theorem PlaneLowerDim[K EuclideanField]() exists(a, b, c Point[K]) !PlaneCol(a, b, c) {
+    exists Point.Mk(K(0), 0), Point.Mk(K(1), 0), Point.Mk(K(0), 1)
+    var o K(0) < 1 = ZeroLtOne
+    intro h
+    cases h {
+    case Inl(h):
+        t, _, _, x, y := h
+        var x1 K(1) == 0 + t*(0-0) = x
+        var z t * (0-0) == 0 = proof { ring }
+        linarith
+    case Inr(h):
+        cases h {
+        case Inl(h):
+            t, _, _, x, y := h
+            var y1 K(1) == 0 + t*(0-0) = y
+            var z t * (0-0) == 0 = proof { ring }
+            linarith
+        case Inr(h):
+            t, _, _, x, y := h
+            var x1 K(0) == 0 + t*(1-0) = x
+            var y1 K(0) == 1 + t*(0-1) = y
+            var u t * (1-0) == t = proof { ring }
+            var v t*(0-1) == 0 - t = proof { ring }
+            linarith
+        }
+    }
+}
+
+// Axiom 9: with n = q - p, the points equidistant from p and q differ by
+// multiples of the normal of n. Along is the position in its direction.
+
+func Along[K EuclideanField](p, q, a Point[K]) K { (q.X - p.X)*a.Y - (q.Y-p.Y)*a.X }
+
+theorem AlongDiff[K EuclideanField](p, q, a, b Point[K], ha PlaneCong(a, p, a, q), hb PlaneCong(b, p, b, q)) Dist2(p, q) * (b.X-a.X) == (p.Y-q.Y) * (Along(p, q, b)-Along(p, q, a)) &&
+    Dist2(p, q) * (b.Y-a.Y) == (q.X-p.X) * (Along(p, q, b)-Along(p, q, a)) {
+    unfold PlaneCong, Dist2 at ha, hb
+    unfold Dist2, Along
+    var o 2 * ((q.X-p.X)*(b.X-a.X)+(q.Y-p.Y)*(b.Y-a.Y)) == 0 = proof {
+        apply Combine2(_, _, K(1), _, _, K(0)-1, _, _, hb, ha)
+        ring
+    }
+    var z (q.X-p.X)*(b.X-a.X) + (q.Y-p.Y)*(b.Y-a.Y) == 0 = proof { linarith }
+    constructor
+    {
+        apply Combine1(_, _, q.X-p.X, _, _, z)
+        ring
+    }
+    apply Combine1(_, _, q.Y-p.Y, _, _, z)
+    ring
+}
+
+theorem BetOfAlong[K EuclideanField](
+    a, b, c, p, q Point[K],
+    ne p != q,
+    ha PlaneCong(a, p, a, q),
+    hb PlaneCong(b, p, b, q),
+    hc PlaneCong(c, p, c, q),
+    h1 Along(p, q, a) <= Along(p, q, b),
+    h2 Along(p, q, b) <= Along(p, q, c),
+) PlaneBet(a, b, c) {
+    bx, by := AlongDiff(p, q, a, b, ha, hb)
+    cx, cy := AlongDiff(p, q, a, c, ha, hc)
+    var n Dist2(p, q) != 0 = proof {
+        rewrite <-LenSq(p, q)
+        exact NeZeroOfPos(_, SqPosOfPos(Len(p, q), LenPos(p, q, ne)))
+    }
+    revert h1, h2, bx, by, cx, cy, n
+    generalize Along(p, q, a) == u
+    generalize Along(p, q, b) == v
+    generalize Along(p, q, c) == w
+    generalize Dist2(p, q) == m
+    intro h1, h2, bx, by, cx, cy, n
+    cases LeOrLt(w-u, K(0)) {
+    case Inl(h):
+        var vu v - u == 0 = LeAntisymm(v-u, K(0), proof { linarith }, proof { linarith })
+        rewrite vu at bx, by
+        var x b.X - a.X == 0 = ZeroOfMul(m, b.X-a.X, n, proof { rewrite bx; ring })
+        var y b.Y - a.Y == 0 = ZeroOfMul(m, b.Y-a.Y, n, proof { rewrite by; ring })
+        var ba b == a = PointExt(b, a, proof { linarith }, proof { linarith })
+        rewrite ba
+        exact PlaneBetLeft(a, c)
+    case Inr(h):
+        var wn w - u != 0 = NeZeroOfPos(w-u, h)
+        var i0 0 <= Inv(w-u) = InvNonneg(w-u, h)
+        var ei (w - u) * Inv(w-u) == 1 = MulInv(w-u, wn)
+        var r0 0 <= (v-u) * Inv(w-u) = MulNonneg(v-u, Inv(w-u), proof { linarith }, i0)
+        var r1 0 <= (w-v) * Inv(w-u) = MulNonneg(w-v, Inv(w-u), proof { linarith }, i0)
+        var s (w - u)*Inv(w-u) == (v-u)*Inv(w-u) + (w-v)*Inv(w-u) = proof { ring }
+        var x b.X - a.X == (v-u)*Inv(w-u)*(c.X-a.X) = Ratio(m, p.Y-q.Y, b.X-a.X, c.X-a.X, v-u, w-u, n, wn, bx, cx)
+        var y b.Y - a.Y == (v-u)*Inv(w-u)*(c.Y-a.Y) = Ratio(m, q.X-p.X, b.Y-a.Y, c.Y-a.Y, v-u, w-u, n, wn, by, cy)
+        exists (v - u) * Inv(w-u)
+        exact And.Mk(r0, And.Mk(proof { linarith }, And.Mk(proof { rewrite <-x; ring }, proof { rewrite <-y; ring })))
+    }
+}
+
+theorem PlaneUpperDim[K EuclideanField](
+    a, b, c, p, q Point[K],
+    ne p != q,
+    ha PlaneCong(a, p, a, q),
+    hb PlaneCong(b, p, b, q),
+    hc PlaneCong(c, p, c, q),
+) PlaneCol(a, b, c) {
+    cases LeTotal(Along(p, q, a), Along(p, q, b)) {
+    case Inl(ab):
+        cases LeTotal(Along(p, q, b), Along(p, q, c)) {
+        case Inl(bc): exact Or.Inl(BetOfAlong(a, b, c, p, q, ne, ha, hb, hc, ab, bc))
+        case Inr(cb):
+            cases LeTotal(Along(p, q, a), Along(p, q, c)) {
+            case Inl(ac): exact Or.Inr(Or.Inl(PlaneBetSymm(a, c, b, BetOfAlong(a, c, b, p, q, ne, ha, hc, hb, ac, cb))))
+            case Inr(ca): exact Or.Inr(Or.Inr(BetOfAlong(c, a, b, p, q, ne, hc, ha, hb, ca, ab)))
+            }
+        }
+    case Inr(ba):
+        cases LeTotal(Along(p, q, b), Along(p, q, c)) {
+        case Inr(cb): exact Or.Inl(PlaneBetSymm(c, b, a, BetOfAlong(c, b, a, p, q, ne, hc, hb, ha, cb, ba)))
+        case Inl(bc):
+            cases LeTotal(Along(p, q, a), Along(p, q, c)) {
+            case Inl(ac): exact Or.Inr(Or.Inr(PlaneBetSymm(b, a, c, BetOfAlong(b, a, c, p, q, ne, hb, ha, hc, ba, ac))))
+            case Inr(ca): exact Or.Inr(Or.Inl(BetOfAlong(b, c, a, p, q, ne, hb, hc, ha, bc, ca)))
+            }
+        }
+    }
+}
+
+// Axiom 10: stretch the triangle abc from a, so that d comes to t.
+theorem PlaneEuclid[K EuclideanField](a, b, c, d, t Point[K], h1 PlaneBet(a, d, t), h2 PlaneBet(b, d, c), ne a != d) exists(x, y Point[K]) PlaneBet(a, b, x) && PlaneBet(a, c, y) && PlaneBet(x, t, y) {
+    s, s0, s1, dx, dy := h1
+    r, r0, r1, ex, ey := h2
+    var sn s != 0 = proof {
+        intro z
+        rewrite z at dx, dy
+        exact ne(PointExt(a, d, proof { rewrite dx; ring }, proof { rewrite dy; ring }))
+    }
+    var i s * Inv(s) == 1 = MulInv(s, sn)
+    revert i
+    generalize Inv(s) == k
+    intro i
+    // z is s times its image, seen from a.
+    var back forall(u, v K) v == u + s*(u+k*(v-u)-u) = proof {
+        intro u, v
+        apply Combine1(_, _, u-v, s*k, 1, i)
+        ring
+    }
+    var on forall(u, v, w, e, z K) e == u + s*(z-u) -> e == v + r*(w-v) -> z == u + k*(v-u) + r*(u+k*(w-u)-(u+k*(v-u))) = proof {
+        intro u, v, w, e, z, e1, e2
+        apply Combine2(_, _, u-z, s*k, 1, k, u+s*(z-u), v+r*(w-v), i, Eq.Trans(e1.Symm(), e2))
+        ring
+    }
+    exists Point.Mk(a.X+k*(b.X-a.X), a.Y+k*(b.Y-a.Y)), Point.Mk(a.X+k*(c.X-a.X), a.Y+k*(c.Y-a.Y))
+    constructor
+    {
+        exists s
+        exact And.Mk(s0, And.Mk(s1, And.Mk(back(a.X, b.X), back(a.Y, b.Y))))
+    }
+    constructor
+    {
+        exists s
+        exact And.Mk(s0, And.Mk(s1, And.Mk(back(a.X, c.X), back(a.Y, c.Y))))
+    }
+    exists r
+    exact And.Mk(r0, And.Mk(r1, And.Mk(on(a.X, b.X, c.X, d.X, t.X, dx, ex), on(a.Y, b.Y, c.Y, d.Y, t.Y, dy, ey))))
+}
+
+// The instances.
+
+instance PlaneTarski[K EuclideanField] Tarski[Point[K]] {
+    Bet:                 PlaneBet,
+    Cong:                PlaneCong,
+    EqOrNe:              PlaneEqOrNe,
+    CongSwap:            PlaneCongSwap,
+    CongInner:           PlaneCongInner,
+    CongIdentity:        PlaneCongIdentity,
+    SegmentConstruction: PlaneSegmentConstruction,
+    FiveSegment:         PlaneFiveSegment,
+    BetIdentity:         PlaneBetIdentity,
+    InnerPasch:          PlaneInnerPasch,
+}
+
+instance PlaneTarskiPlane[K EuclideanField] TarskiPlane[Point[K]] {
+    Tarski:   PlaneTarski,
+    LowerDim: PlaneLowerDim,
+    UpperDim: PlaneUpperDim,
+}
+
+instance PlaneTarskiEuclidean[K EuclideanField] TarskiEuclidean[Point[K]] {
+    TarskiPlane: PlaneTarskiPlane,
+    Euclid:      PlaneEuclid,
+}

@@ -1,0 +1,86 @@
+import (
+    . "euclid/model"
+    . "euclid/tarski"
+)
+
+// A part of a segment is not longer than the segment.
+theorem LenPart[K EuclideanField](a, x, b Point[K], h PlaneBet(a, x, b)) Len(a, x) <= Len(a, b) {
+    t, t0, t1, hx, hy := h
+    var e Len(a, x) == t * Len(a, b) = LenFirst(a, x, b, t, t0, hx, hy)
+    var p 0 <= (1-t) * Len(a, b) = MulNonneg(1-t, Len(a, b), OneSubNonneg(t, t1), SegmentGteZero(a, b))
+    var s (1 - t)*Len(a, b) == Len(a, b) - t*Len(a, b) = proof { ring }
+    linarith
+}
+
+// Circles about a and c of radii r and s meet if the radii and the
+// distance of the centres satisfy the triangle inequalities.
+theorem CirclesMeet[K EuclideanField](
+    a, c Point[K],
+    r, s K,
+    r0 0 <= r,
+    s0 0 <= s,
+    l0 0 < Len(a, c),
+    h1 Len(a, c) <= r + s,
+    h2 r <= Len(a, c) + s,
+    h3 s <= Len(a, c) + r,
+) exists(z Point[K]) Len(a, z) == r && Len(c, z) == s {
+    var hp 0 <= Heron(Len(a, c), r, s) = HeronNonneg(Len(a, c), r, s, proof { linarith }, h1, h2, h3)
+    var hw Sqrt(Heron(Len(a, c), r, s)) * Sqrt(Heron(Len(a, c), r, s)) == Heron(Len(a, c), r, s) = SqrtMul(Heron(Len(a, c), r, s), hp)
+    revert hw
+    generalize Sqrt(Heron(Len(a, c), r, s)) == w
+    intro hw
+    var f CrossX(c.X-a.X, c.Y-a.Y, Len(a, c), r, s, w)*CrossX(c.X-a.X, c.Y-a.Y, Len(a, c), r, s, w) + CrossY(c.X-a.X, c.Y-a.Y, Len(a, c), r, s, w)*CrossY(c.X-a.X, c.Y-a.Y, Len(a, c), r, s, w) == r*r = CrossFirst(c.X-a.X, c.Y-a.Y, Len(a, c), r, s, w, l0, LenSq(a, c), hw)
+    var g (CrossX(c.X-a.X, c.Y-a.Y, Len(a, c), r, s, w)-(c.X-a.X))*(CrossX(c.X-a.X, c.Y-a.Y, Len(a, c), r, s, w)-(c.X-a.X)) + (CrossY(c.X-a.X, c.Y-a.Y, Len(a, c), r, s, w)-(c.Y-a.Y))*(CrossY(c.X-a.X, c.Y-a.Y, Len(a, c), r, s, w)-(c.Y-a.Y)) == s*s = CrossSecond(c.X-a.X, c.Y-a.Y, Len(a, c), r, s, w, l0, LenSq(a, c), hw)
+    revert f, g
+    generalize CrossX(c.X-a.X, c.Y-a.Y, Len(a, c), r, s, w) == u
+    generalize CrossY(c.X-a.X, c.Y-a.Y, Len(a, c), r, s, w) == v
+    intro f, g
+    exists Point.Mk(a.X+u, a.Y+v)
+    constructor
+    exact LenUnique(a, Point.Mk(a.X+u, a.Y+v), r, r0, Eq.Trans(f.Symm(), Dist2Own(a, u, v).Symm()))
+    exact LenUnique(c, Point.Mk(a.X+u, a.Y+v), s, s0, Eq.Trans(g.Symm(), Dist2Offset(a, c, u, v).Symm()))
+}
+
+theorem PlaneCircleCircle[K EuclideanField](
+    a, b, c, d, p, q, x, y Point[K],
+    hp PlaneCong(c, p, c, d),
+    hq PlaneCong(c, q, c, d),
+    hx PlaneBet(a, x, b),
+    px PlaneCong(a, x, a, p),
+    hy PlaneBet(a, y, q),
+    qy PlaneCong(a, y, a, b),
+) exists(z Point[K]) PlaneCong(a, z, a, b) && PlaneCong(c, z, c, d) {
+    var ep Len(c, p) == Len(c, d) = LenOfCong(c, p, c, d, hp)
+    var eq Len(c, q) == Len(c, d) = LenOfCong(c, q, c, d, hq)
+    var ex Len(a, x) == Len(a, p) = LenOfCong(a, x, a, p, px)
+    var ey Len(a, y) == Len(a, b) = LenOfCong(a, y, a, b, qy)
+    var lx Len(a, x) <= Len(a, b) = LenPart(a, x, b, hx)
+    var ly Len(a, y) <= Len(a, q) = LenPart(a, y, q, hy)
+    cases PlaneEqOrNe(a, c) {
+    case Inl(e):
+        // The circles have one centre, and so one radius.
+        exists p
+        rewrite <-e at ep, eq
+        constructor
+        exact CongOfLen(a, p, a, b, LeAntisymm(Len(a, p), Len(a, b), proof { linarith }, proof { linarith }))
+        exact hp
+    case Inr(ne):
+        var t1 Len(a, q) <= Len(a, c) + Len(c, q) = Triangle(a, c, q)
+        var t2 Len(c, p) <= Len(c, a) + Len(a, p) = Triangle(c, a, p)
+        var t3 Len(a, c) <= Len(a, p) + Len(p, c) = Triangle(a, p, c)
+        var s1 Len(c, a) == Len(a, c) = SegmentSymmetric(c, a)
+        var s2 Len(p, c) == Len(c, p) = SegmentSymmetric(p, c)
+        z, za, zc := CirclesMeet(a, c, Len(a, b), Len(c, d), SegmentGteZero(a, b), SegmentGteZero(c, d), LenPos(a, c, ne), proof { linarith }, proof { linarith }, proof { linarith })
+        exists z
+        exact And.Mk(CongOfLen(a, z, a, b, za), CongOfLen(c, z, c, d, zc))
+    }
+}
+
+instance PlaneCircleContinuity[K EuclideanField] CircleContinuity[Point[K]] {Tarski: PlaneTarski, CircleCircle: PlaneCircleCircle}
+
+// Proposition 1 in the plane, from that of Tarski's system.
+theorem EquilateralTriangle[K EuclideanField](a, b Point[K], ne a != b) exists(c Point[K]) Len(a, c) == Len(a, b) && Len(b, c) == Len(a, b) && !Col(a, b, c) {
+    c, ac, bc, h := Proposition1(a, b, ne)
+    exists c
+    exact And.Mk(LenOfCong(a, c, a, b, ac), And.Mk(LenOfCong(b, c, a, b, bc), h))
+}

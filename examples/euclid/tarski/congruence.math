@@ -1,0 +1,72 @@
+// The congruence of segments: SST, chapter 2.
+
+theorem CongRefl[P Tarski](a, b P) Cong(a, b, a, b) {
+    exact CongInner(b, a, a, b, a, b, CongSwap(b, a), CongSwap(b, a))
+}
+
+theorem CongSymm[P Tarski](a, b, c, d P, h Cong(a, b, c, d)) Cong(c, d, a, b) {
+    exact CongInner(a, b, c, d, a, b, h, CongRefl(a, b))
+}
+
+theorem CongTrans[P Tarski](a, b, c, d, e, f P, h1 Cong(a, b, c, d), h2 Cong(c, d, e, f)) Cong(a, b, e, f) {
+    exact CongInner(c, d, a, b, e, f, CongSymm(a, b, c, d, h1), h2)
+}
+
+// The ends of either segment can be exchanged.
+
+theorem CongSwapLeft[P Tarski](a, b, c, d P, h Cong(a, b, c, d)) Cong(b, a, c, d) {
+    exact CongTrans(b, a, a, b, c, d, CongSwap(b, a), h)
+}
+
+theorem CongSwapRight[P Tarski](a, b, c, d P, h Cong(a, b, c, d)) Cong(a, b, d, c) {
+    exact CongTrans(a, b, c, d, d, c, h, CongSwap(c, d))
+}
+
+theorem CongSwapBoth[P Tarski](a, b, c, d P, h Cong(a, b, c, d)) Cong(b, a, d, c) {
+    exact CongSwapLeft(a, b, d, c, CongSwapRight(a, b, c, d, h))
+}
+
+// SST 2.8: segments of no length are congruent.
+theorem CongTrivial[P Tarski](a, b P) Cong(a, a, b, b) {
+    x, _, h := SegmentConstruction(a, a, b, b)
+    var e a == x = CongIdentity(a, x, b, h)
+    rewrite <-e at h
+    exact h
+}
+
+theorem CongIdentityLeft[P Tarski](a, b, c P, h Cong(c, c, a, b)) a == b {
+    exact CongIdentity(a, b, c, CongSymm(c, c, a, b, h))
+}
+
+// SST 2.11: sums of congruent segments are congruent.
+theorem ThreeSegment[P Tarski](
+    a, b, c, a1, b1, c1 P,
+    h1 Bet(a, b, c),
+    h2 Bet(a1, b1, c1),
+    ab Cong(a, b, a1, b1),
+    bc Cong(b, c, b1, c1),
+) Cong(a, c, a1, c1) {
+    cases EqOrNe(a, b) {
+    case Inl(e):
+        rewrite <-e at ab, bc
+        var e1 a1 == b1 = CongIdentityLeft(a1, b1, a, ab)
+        rewrite <-e1 at bc
+        exact bc
+    case Inr(ne):
+        exact CongSwapBoth(c, a, c1, a1, FiveSegment(a, b, c, a, a1, b1, c1, a1, ne, h1, h2, ab, bc, CongTrivial(a, a1), CongSwapBoth(a, b, a1, b1, ab)))
+    }
+}
+
+// SST 2.12: the point that axiom 4 constructs is the only one.
+theorem ConstructionUnique[P Tarski](
+    q, a, b, c, x, y P,
+    ne q != a,
+    hx Bet(q, a, x),
+    ex Cong(a, x, b, c),
+    hy Bet(q, a, y),
+    ey Cong(a, y, b, c),
+) x == y {
+    var xy Cong(a, x, a, y) = CongTrans(a, x, b, c, a, y, ex, CongSymm(a, y, b, c, ey))
+    var h Cong(x, x, y, x) = FiveSegment(q, a, x, x, q, a, y, x, ne, hx, hy, CongRefl(q, a), xy, CongRefl(q, x), CongRefl(a, x))
+    exact CongIdentityLeft(y, x, x, h).Symm()
+}

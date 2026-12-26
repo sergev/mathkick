@@ -1,0 +1,133 @@
+// The order of points on a line: SST, chapter 3.
+
+// SST 3.1.
+theorem BetRight[P Tarski](a, b P) Bet(a, b, b) {
+    x, h, e := SegmentConstruction(a, b, b, b)
+    rewrite <-CongIdentity(b, x, b, e) at h
+    exact h
+}
+
+// SST 3.2.
+theorem BetSymm[P Tarski](a, b, c P, h Bet(a, b, c)) Bet(c, b, a) {
+    x, h1, h2 := InnerPasch(a, b, c, b, c, h, BetRight(b, c))
+    rewrite <-BetIdentity(b, x, h1) at h2
+    exact h2
+}
+
+// SST 3.3.
+theorem BetLeft[P Tarski](a, b P) Bet(a, a, b) { exact BetSymm(b, a, a, BetRight(b, a)) }
+
+// SST 3.4.
+theorem BetAntisymm[P Tarski](a, b, c P, h1 Bet(a, b, c), h2 Bet(b, a, c)) a == b {
+    x, hb, ha := InnerPasch(a, b, c, b, a, h1, h2)
+    exact Eq.Trans(BetIdentity(a, x, ha), BetIdentity(b, x, hb).Symm())
+}
+
+// Transitivity. Each law is named after its conclusion about the points
+// a, b, c, d in this order on a line.
+
+// SST 3.5, first part.
+theorem BetABC[P Tarski](a, b, c, d P, h1 Bet(a, b, d), h2 Bet(b, c, d)) Bet(a, b, c) {
+    x, hb, hx := InnerPasch(a, b, d, b, c, h1, h2)
+    rewrite <-BetIdentity(b, x, hb) at hx
+    exact BetSymm(c, b, a, hx)
+}
+
+// SST 3.6, first part.
+theorem BetBCD[P Tarski](a, b, c, d P, h1 Bet(a, b, c), h2 Bet(a, c, d)) Bet(b, c, d) {
+    exact BetSymm(d, c, b, BetABC(d, c, b, a, BetSymm(a, c, d, h2), BetSymm(a, b, c, h1)))
+}
+
+// SST 3.7, first part.
+theorem BetACD[P Tarski](a, b, c, d P, h1 Bet(a, b, c), h2 Bet(b, c, d), ne b != c) Bet(a, c, d) {
+    x, h, e := SegmentConstruction(a, c, c, d)
+    rewrite ConstructionUnique(b, c, c, d, x, d, ne, BetBCD(a, b, c, x, h1, h), e, h2, CongRefl(c, d)) at h
+    exact h
+}
+
+// SST 3.7, second part.
+theorem BetABD[P Tarski](a, b, c, d P, h1 Bet(a, b, c), h2 Bet(b, c, d), ne b != c) Bet(a, b, d) {
+    exact BetSymm(d, b, a, BetACD(d, c, b, a, BetSymm(b, c, d, h2), BetSymm(a, b, c, h1), func(e c == b) { ne(e.Symm()) }))
+}
+
+// SST 3.5, second part.
+theorem BetACDInner[P Tarski](a, b, c, d P, h1 Bet(a, b, d), h2 Bet(b, c, d)) Bet(a, c, d) {
+    cases EqOrNe(b, c) {
+    case Inl(e):
+        rewrite <-e
+        exact h1
+    case Inr(ne): exact BetACD(a, b, c, d, BetABC(a, b, c, d, h1, h2), h2, ne)
+    }
+}
+
+// SST 3.6, second part.
+theorem BetABDInner[P Tarski](a, b, c, d P, h1 Bet(a, b, c), h2 Bet(a, c, d)) Bet(a, b, d) {
+    exact BetSymm(d, b, a, BetACDInner(d, c, b, a, BetSymm(a, c, d, h2), BetSymm(a, b, c, h1)))
+}
+
+// SST 3.13: there are two points.
+theorem TwoPoints[P TarskiPlane]() exists(a, b P) a != b {
+    a, b, c, h := LowerDim[P]
+    exists a, b
+    intro e
+    apply h
+    left
+    rewrite <-e
+    exact BetLeft(a, c)
+}
+
+// SST 3.14: a segment can be extended.
+theorem ExistsBeyond[P TarskiPlane](a, b P) exists(c P) Bet(a, b, c) && b != c {
+    u, v, ne := TwoPoints[P]
+    x, h, e := SegmentConstruction(a, b, u, v)
+    exists x
+    constructor
+    exact h
+    intro z
+    rewrite <-z at e
+    exact ne(CongIdentityLeft(u, v, b, e))
+}
+
+// A part of a segment congruent to the whole is the whole.
+theorem BetCongEq[P Tarski](a, b, c P, h Bet(a, b, c), e Cong(a, b, a, c)) b == c {
+    cases EqOrNe(a, c) {
+    case Inl(z):
+        rewrite <-z at h
+        exact Eq.Trans(BetIdentity(a, b, h).Symm(), z)
+    case Inr(ne):
+        // Extend ca beyond a to w. Then b and c are at one distance from
+        // a, on the side away from w.
+        w, hw, ew := SegmentConstruction(c, a, a, c)
+        var wn w != a = proof {
+            intro z
+            rewrite z at ew
+            exact ne(CongIdentityLeft(a, c, a, ew))
+        }
+        var wc Bet(w, a, c) = BetSymm(c, a, w, hw)
+        exact ConstructionUnique(w, a, a, c, b, c, wn, BetABC(w, a, b, c, wc, h), e, wc, CongRefl(a, c))
+    }
+}
+
+// Collinearity does not depend on the order of the points.
+
+theorem ColRotate[P Tarski](a, b, c P, h Col(a, b, c)) Col(b, c, a) {
+    cases h {
+    case Inl(h): exact Or.Inr(Or.Inr(h))
+    case Inr(h):
+        cases h {
+        case Inl(h): exact Or.Inl(h)
+        case Inr(h): exact Or.Inr(Or.Inl(h))
+        }
+    }
+}
+
+theorem ColReverse[P Tarski](a, b, c P, h Col(a, b, c)) Col(c, b, a) {
+    cases h {
+    case Inl(h): exact Or.Inl(BetSymm(a, b, c, h))
+    case Inr(h):
+        cases h {
+        case Inl(h): exact Or.Inr(Or.Inr(BetSymm(b, c, a, h)))
+        case Inr(h): exact Or.Inr(Or.Inl(BetSymm(c, a, b, h)))
+        }
+    }
+}

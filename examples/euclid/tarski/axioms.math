@@ -1,0 +1,105 @@
+// Package tarski is Tarski's system of geometry, after W. Schwabhäuser,
+// W. Szmielew, and A. Tarski, Metamathematische Methoden in der Geometrie
+// (1983), "SST" below. Its only objects are points, with two relations,
+// betweenness and congruence. The axioms are the laws of interfaces, so
+// that a theorem holds in every model; the package euclid/tarski/plane
+// has one, the plane over an ordered field with square roots.
+
+// Tarski is the part of the system that needs neither the dimension nor
+// parallels: the axioms 1 to 7 of SST.
+type Tarski[P Type] interface {
+    // Bet(a, b, c): b is on the segment from a to c, ends included.
+    Bet(a, b, c P) Prop
+
+    // Cong(a, b, c, d): the segments ab and cd are of the same length.
+    Cong(a, b, c, d P) Prop
+
+    // Tarski's logic is classical. The proofs here are constructive, and
+    // need only that points are equal or not.
+    EqOrNe(a, b P) a == b || a != b
+
+    // Axiom 1, the symmetry of congruence.
+    CongSwap(a, b P) Cong(a, b, b, a)
+
+    // Axiom 2, its transitivity.
+    CongInner(a, b, p, q, r, s P, h1 Cong(a, b, p, q), h2 Cong(a, b, r, s)) Cong(p, q, r, s)
+
+    // Axiom 3, its identity.
+    CongIdentity(a, b, c P, h Cong(a, b, c, c)) a == b
+
+    // Axiom 4: the segment qa can be extended by the length of bc.
+    SegmentConstruction(q, a, b, c P) exists(x P) Bet(q, a, x) && Cong(a, x, b, c)
+
+    // Axiom 5, of five segments. It takes the place of the congruence of
+    // triangles by two sides and an angle.
+    FiveSegment(
+        a, b, c, d, a1, b1, c1, d1 P,
+        ne a != b,
+        h1 Bet(a, b, c),
+        h2 Bet(a1, b1, c1),
+        ab Cong(a, b, a1, b1),
+        bc Cong(b, c, b1, c1),
+        ad Cong(a, d, a1, d1),
+        bd Cong(b, d, b1, d1),
+    ) Cong(c, d, c1, d1)
+
+    // Axiom 6, the identity of betweenness.
+    BetIdentity(a, b P, h Bet(a, b, a)) a == b
+
+    // Axiom 7, of Pasch, in its inner form.
+    InnerPasch(a, b, c, p, q P, h1 Bet(a, p, c), h2 Bet(b, q, c)) exists(x P) Bet(p, x, b) && Bet(q, x, a)
+}
+
+// Col(a, b, c): the points are on one line.
+func Col[P Tarski](a, b, c P) Prop { Bet(a, b, c) || Bet(b, c, a) || Bet(c, a, b) }
+
+// TarskiPlane adds that the dimension is 2.
+type TarskiPlane[P Type] interface {
+    Tarski[P]
+
+    // Axiom 8, the lower dimension: some three points are not on a line.
+    LowerDim() exists(a, b, c P) !Col(a, b, c)
+
+    // Axiom 9, the upper dimension: points equidistant from p and q are
+    // on a line.
+    UpperDim(a, b, c, p, q P, ne p != q, ha Cong(a, p, a, q), hb Cong(b, p, b, q), hc Cong(c, p, c, q)) Col(a, b, c)
+}
+
+// TarskiEuclidean adds the axiom of parallels.
+type TarskiEuclidean[P Type] interface {
+    TarskiPlane[P]
+
+    // Axiom 10, of Euclid: through a point t inside an angle there is a
+    // line that meets both sides.
+    Euclid(a, b, c, d, t P, h1 Bet(a, d, t), h2 Bet(b, d, c), ne a != d) exists(x, y P) Bet(a, b, x) && Bet(a, c, y) && Bet(x, t, y)
+}
+
+// CircleContinuity adds what ruler and compass constructions need of
+// continuity.
+type CircleContinuity[P Type] interface {
+    Tarski[P]
+
+    // The circle about a through b and the circle about c through d meet
+    // if two points of the second, p and q, are such that p is not
+    // outside the first, and q is not inside: ap is congruent to a part
+    // ax of ab, and ab to a part ay of aq.
+    CircleCircle(
+        a, b, c, d, p, q, x, y P,
+        hp Cong(c, p, c, d),
+        hq Cong(c, q, c, d),
+        hx Bet(a, x, b),
+        px Cong(a, x, a, p),
+        hy Bet(a, y, q),
+        qy Cong(a, y, a, b),
+    ) exists(z P) Cong(a, z, a, b) && Cong(c, z, c, d)
+}
+
+// Continuity is axiom 11: if all points of F come before all points of G,
+// seen from some a, then a point b separates them. No theorem assumes it.
+// Here F and G are any predicates, so it is stronger than Tarski's schema,
+// which has only those defined by first-order formulas; the plane over a
+// field with square roots need not satisfy it.
+func Continuity[P Type, inst Tarski[P]]() Prop {
+    forall(F, G func(P) Prop) (exists(a P) forall(x, y P) F(x) -> G(y) -> Bet(a, x, y)) ->
+        exists(b P) forall(x, y P) F(x) -> G(y) -> Bet(x, b, y)
+}

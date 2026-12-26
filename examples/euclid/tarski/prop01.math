@@ -1,0 +1,31 @@
+// Euclid's Elements, Book I, Proposition 1: on a given segment ab, to
+// construct an equilateral triangle. As in Euclid, c is where the circle
+// about a through b meets the circle about b through a. That they meet,
+// which Euclid takes for granted, is the axiom CircleCircle: the second
+// circle passes through a, inside the first, and through q, outside it.
+theorem Proposition1[P CircleContinuity](a, b P, ne a != b) exists(c P) Cong(a, c, a, b) && Cong(b, c, a, b) && !Col(a, b, c) {
+    q, hq, eq := SegmentConstruction(a, b, b, a)
+    c, ac, bc := CircleCircle(a, b, b, a, a, q, a, b, CongRefl(b, a), eq, BetLeft(a, b), CongRefl(a, a), hq, CongRefl(a, b))
+    exists c
+    constructor
+    exact ac
+    constructor
+    exact CongSwapRight(b, c, b, a, bc)
+    intro h
+    cases h {
+    case Inl(h):
+        var e b == c = BetCongEq(a, b, c, h, CongSymm(a, c, a, b, ac))
+        rewrite <-e at bc
+        exact ne(CongIdentityLeft(b, a, b, bc).Symm())
+    case Inr(h):
+        cases h {
+        case Inl(h):
+            var e c == a = BetCongEq(b, c, a, h, bc)
+            rewrite e at ac
+            exact ne(CongIdentityLeft(a, b, a, ac))
+        case Inr(h):
+            var ca Cong(c, a, b, a) = CongSwapBoth(a, c, a, b, ac)
+            exact ne(BetCongEq(c, a, b, h, CongTrans(c, a, b, a, c, b, ca, CongSymm(c, b, b, a, CongSwapLeft(b, c, b, a, bc)))))
+        }
+    }
+}

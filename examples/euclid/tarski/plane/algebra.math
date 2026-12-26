@@ -1,0 +1,51 @@
+// Package plane is a model of Tarski's axioms: the plane over an ordered
+// field with square roots, with the points of euclid/model. It uses no
+// axioms.
+//
+// This file has the algebra, over elements of the field.
+
+import . "euclid/model"
+
+theorem OneSubNonneg[K EuclideanField](t K, h t <= 1) 0 <= 1 - t { linarith }
+
+theorem InvNonneg[K EuclideanField](a K, h 0 < a) 0 <= Inv(a) {
+    exact LeOfLt(K(0), Inv(a), InvPos(a, h))
+}
+
+// The square of a multiple of a vector.
+theorem ScaleSq[K EuclideanField](s, u, v, l K, h l*l == u*u + v*v) (s * l)*(s*l) == (s*u)*(s*u) + (s*v)*(s*v) {
+    apply Combine1(_, _, s*s, l*l, u*u+v*v, h)
+    ring
+}
+
+// Axiom 5: the distance from d to a point of the segment ac, by the
+// theorem of Stewart. The square of the length of ac is l * l.
+theorem Stewart[K EuclideanField](
+    ax, ay, cx, cy, dx, dy, t, l K,
+    h l*l == (cx-ax)*(cx-ax) + (cy-ay)*(cy-ay),
+) (dx-(ax+t*(cx-ax)))*(dx-(ax+t*(cx-ax))) + (dy-(ay+t*(cy-ay)))*(dy-(ay+t*(cy-ay))) == (1-t)*((dx-ax)*(dx-ax)+(dy-ay)*(dy-ay)) + t*((dx-cx)*(dx-cx)+(dy-cy)*(dy-cy)) - t*(1-t)*(l*l) {
+    rewrite h
+    ring
+}
+
+// Axiom 7: the segments from p = a + s(c-a) to b, and from
+// q = b + r(c-b) to a, meet. Here i is the inverse of r + s - rs.
+theorem PaschMeet[K EuclideanField](a, b, c, r, s, i K, h i * (r+s-r*s) == 1) a + s*(c-a) + (1-r*i)*(b-(a+s*(c-a))) == b + r*(c-b) + (1-s*i)*(a-(b+r*(c-b))) {
+    apply Combine1(_, _, a-b, i*(r+s-r*s), 1, h)
+    ring
+}
+
+// The parameter of that point is not negative.
+theorem PaschParam[K EuclideanField](r, s, i K, hs 0 <= s, hr r <= 1, hi 0 <= i, h i * (r+s-r*s) == 1) 0 <= 1 - r*i {
+    var p 0 <= s * (1-r) * i = MulNonneg(s*(1-r), i, MulNonneg(s, 1-r, hs, OneSubNonneg(r, hr)), hi)
+    var e s*(1-r)*i == i*(r+s-r*s) - r*i = proof { ring }
+    linarith
+}
+
+// Circles that may touch.
+theorem HeronNonneg[K EuclideanField](l, r, s K, h0 0 <= l + r + s, h1 l <= r + s, h2 r <= l + s, h3 s <= l + r) 0 <= Heron(l, r, s) {
+    unfold Heron
+    apply MulNonneg((r + s - l)*(r+s+l), (l + s - r)*(l+r-s))
+    exact MulNonneg(r+s-l, r+s+l, proof { linarith }, proof { linarith })
+    exact MulNonneg(l+s-r, l+r-s, proof { linarith }, proof { linarith })
+}

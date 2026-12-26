@@ -1,6 +1,6 @@
 # Euclid's Elements in System E
 
-These packages port propositions of Euclid's *Elements* from the Lean proofs of Elements-of-Euclid, which state them in System E (Avigad, Dean, and Mumma, "A formal system for Euclid's Elements", *Review of Symbolic Logic*, 2009), through its library `SystemE`, ported from [LeanEuclid](https://github.com/loganrjmurphy/LeanEuclid) (MIT).
+Most of these packages port propositions of Euclid's *Elements* from the Lean proofs of Elements-of-Euclid, which state them in System E (Avigad, Dean, and Mumma, "A formal system for Euclid's Elements", *Review of Symbolic Logic*, 2009), through its library `SystemE`, ported from [LeanEuclid](https://github.com/loganrjmurphy/LeanEuclid) (MIT).
 
 The directory is a module (`mathkick.mod`, `module euclid`):
 
@@ -9,12 +9,38 @@ The directory is a module (`mathkick.mod`, `module euclid`):
 | [systeme](systeme) | the sorts, relations, and inference rules of System E that the propositions use, as axioms; the rules that conclude facts are `@forward` |
 | [book1](book1) | Book I: Proposition 1 and 1′ |
 | [model](model) | a model of `systeme`: the plane over an ordered field with square roots, where each axiom is a theorem |
+| [tarski](tarski) | Tarski's axioms, as interfaces; the elementary theory of congruence and betweenness; Proposition 1 from these axioms |
+| [tarski/plane](tarski/plane) | the plane of `model` as an instance of these interfaces |
 
 ```
 mkick prove examples/euclid/...
 ```
 
 `TestEuclid` in `cmd/mkick` checks the packages, with no errors and no `sorry`. `#axioms` lists the rules of System E each proposition uses.
+
+## Tarski's axioms
+
+The package `tarski` is a second foundation, independent of System E, after W. Schwabhäuser, W. Szmielew, and A. Tarski, *Metamathematische Methoden in der Geometrie* (1983), "SST". Its only objects are points, with two relations: `Bet(a, b, c)`, b is on the segment ac, ends included, and `Cong(a, b, c, d)`, the segments ab and cd are congruent. Lines and circles are not objects.
+
+The axioms are laws of interfaces, so theorems hold in every model, and `#axioms` lists none:
+
+| Interface | SST | Laws |
+|:---|:---|:---|
+| `Tarski[P]` | 1-3 | `CongSwap`, `CongInner`, `CongIdentity` |
+| | 4 | `SegmentConstruction` |
+| | 5 | `FiveSegment` |
+| | 6 | `BetIdentity` |
+| | 7 | `InnerPasch` |
+| | | `EqOrNe` |
+| `TarskiPlane[P]`, with `Tarski[P]` | 8, 9 | `LowerDim`, `UpperDim` |
+| `TarskiEuclidean[P]`, with `TarskiPlane[P]` | 10 | `Euclid` |
+| `CircleContinuity[P]`, with `Tarski[P]` | | `CircleCircle` |
+
+- **`EqOrNe`** says that two points are equal or not. Tarski's logic is classical, and the proofs here are constructive, so what they need of excluded middle is a law.
+- **`CircleCircle`** says that two circles meet if one has a point inside the other and a point outside it. It is the continuity that Proposition 1 uses.
+- **`Continuity`**, axiom 11, is only stated, and no theorem uses it. It quantifies over all predicates, so it is stronger than Tarski's schema of first-order formulas. The plane over a field with square roots need not satisfy it.
+
+`congruence.math` and `betweenness.math` prove the main laws of chapters 2 and 3 of SST, and `prop01.math` proves Proposition 1. `tarski/plane` proves each axiom but `Continuity` in the plane over any `EuclideanField`, so the axioms are consistent if there is such a field, as for System E below. `TestTarski` checks that neither package depends on an axiom.
 
 ## The model
 

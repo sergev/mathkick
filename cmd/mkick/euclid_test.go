@@ -13,6 +13,8 @@ import (
 const (
 	systemE     = "euclid/systeme"
 	euclidModel = "euclid/model"
+	tarski      = "euclid/tarski"
+	tarskiPlane = "euclid/tarski/plane"
 )
 
 // interpretation replaces the constants of euclid/systeme by those of the
@@ -74,12 +76,10 @@ func (in *interpretation) expr(e *kernel.Expr) *kernel.Expr {
 	return r
 }
 
-// TestEuclidModel checks that euclid/model is a model of the axioms of
-// euclid/systeme: for each axiom, it has a declaration of the same name,
-// whose type is the axiom's, interpreted in the model, and which depends
-// on no axiom. Then the proofs of euclid/book1, interpreted, prove their
-// theorems about the model. The kernel decides all of it.
-func TestEuclidModel(t *testing.T) {
+// euclidRecords checks the module euclid, and returns its records with the
+// environment they build.
+func euclidRecords(t *testing.T) (*kernel.Env, []kernel.Record) {
+	t.Helper()
 	fset := syntax.NewFileSet()
 	list := diag.NewList(fset)
 	var recs []kernel.Record
@@ -95,6 +95,16 @@ func TestEuclidModel(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	return env, recs
+}
+
+// TestEuclidModel checks that euclid/model is a model of the axioms of
+// euclid/systeme: for each axiom, it has a declaration of the same name,
+// whose type is the axiom's, interpreted in the model, and which depends
+// on no axiom. Then the proofs of euclid/book1, interpreted, prove their
+// theorems about the model. The kernel decides all of it.
+func TestEuclidModel(t *testing.T) {
+	env, recs := euclidRecords(t)
 	k := kernel.NewLocal("K", kernel.BImplicit, kernel.Sort(kernel.LSucc(kernel.LZero())))
 	inst := kernel.NewLocal("inst", kernel.BInstImplicit, kernel.App(kernel.Const(kernel.MkName(euclidModel, "EuclideanField")), k))
 	in := &interpretation{t: t, env: env, k: k, inst: inst, memo: map[*kernel.Expr]*kernel.Expr{}}
@@ -143,4 +153,37 @@ func TestEuclidModel(t *testing.T) {
 		t.Errorf("checked %d axioms and %d theorems", axioms, theorems)
 	}
 	t.Logf("%d axioms hold in the model, and %d theorems", axioms, theorems)
+}
+
+// TestTarski checks that euclid/tarski and its model, euclid/tarski/plane,
+// declare no axioms and depend on none, and that the model has an instance
+// of each interface.
+func TestTarski(t *testing.T) {
+	env, recs := euclidRecords(t)
+	theorems := map[string]int{}
+	for _, r := range recs {
+		pkg := r.Name.Pkg()
+		if pkg != tarski && pkg != tarskiPlane {
+			continue
+		}
+		switch r.Kind {
+		case kernel.RecAxiom:
+			t.Errorf("%s is an axiom", r.Name)
+		case kernel.RecTheorem, kernel.RecDefinition:
+			if as := elab.Axioms(env, r.Name); len(as) > 0 {
+				t.Errorf("%s depends on axioms: %v", r.Name, as)
+			}
+			if r.Kind == kernel.RecTheorem {
+				theorems[pkg]++
+			}
+		}
+	}
+	if theorems[tarski] == 0 || theorems[tarskiPlane] == 0 {
+		t.Errorf("checked theorems: %v", theorems)
+	}
+	for _, class := range []string{"Tarski", "TarskiPlane", "TarskiEuclidean", "CircleContinuity"} {
+		if _, ok := env.Lookup(kernel.MkName(tarskiPlane, "Plane"+class)); !ok {
+			t.Errorf("the plane has no instance of %s", class)
+		}
+	}
 }
