@@ -97,6 +97,11 @@ func (c *client) response(id string) message {
 	}
 }
 
+// hangTimeout is how long the client waits before it takes the server for
+// hung. It is no time budget: the first check of a package takes many
+// seconds on a busy CI machine.
+const hangTimeout = time.Minute
+
 func (c *client) read() message {
 	c.t.Helper()
 	select {
@@ -105,7 +110,7 @@ func (c *client) read() message {
 			c.t.Fatal("the server closed its output")
 		}
 		return m
-	case <-time.After(10 * time.Second):
+	case <-time.After(hangTimeout):
 		c.t.Fatal("no message from the server")
 	}
 	panic("unreachable")
@@ -129,7 +134,7 @@ func (c *client) exit() int {
 	select {
 	case code := <-c.done:
 		return code
-	case <-time.After(10 * time.Second):
+	case <-time.After(hangTimeout):
 		c.t.Fatal("the server did not exit")
 	}
 	return -1
