@@ -29,6 +29,9 @@ type meta struct {
 	// mention dxs.
 	dxs   []*kernel.Expr
 	dbody *kernel.Expr
+	// The version of the assignments, plus one, at which dbody was last
+	// found incomplete, or 0.
+	tried int
 }
 
 // delayed records a delayed assignment on the trail.
@@ -52,6 +55,8 @@ type metaCtx struct {
 	lorder   []*lmeta
 	assigned int   // assignments in force: nothing to instantiate while 0
 	trail    []any // the assigned *meta and *lmeta, for undo
+	version  int   // counts the changes of the assignments
+	calls    int   // of instantiate, to poll once in a while
 
 	postponed []constraint // unification problems waiting for assignments
 }
@@ -107,6 +112,7 @@ func (e *elab) levelMetaOf(l *kernel.Level) *lmeta {
 func (e *elab) assign(m *meta, val *kernel.Expr) {
 	m.val = val
 	e.mctx.assigned++
+	e.mctx.version++
 	e.mctx.trail = append(e.mctx.trail, m)
 }
 
@@ -115,13 +121,22 @@ func (e *elab) assign(m *meta, val *kernel.Expr) {
 func (e *elab) delay(m *meta, xs []*kernel.Expr, body *kernel.Expr) {
 	m.dxs, m.dbody = xs, body
 	e.mctx.assigned++
+	e.mctx.version++
 	e.mctx.trail = append(e.mctx.trail, delayed{m})
 }
 
 // resolve makes the delayed assignment of m, if its body is complete.
+// An incomplete body is not tried again until an assignment changes: the
+// steps of a proof nest their delayed assignments, and each would try all
+// those inside it, twice, in time exponential in the length of the proof.
 func (e *elab) resolve(m *meta) {
+	version := e.mctx.version + 1
+	if m.tried == version {
+		return
+	}
 	body := e.instantiate(m.dbody)
 	if len(e.metas(body)) > 0 {
+		m.tried = version
 		return
 	}
 	e.assign(m, e.instantiate(kernel.LamOver(m.dxs, body)))
@@ -130,6 +145,7 @@ func (e *elab) resolve(m *meta) {
 func (e *elab) assignLevel(m *lmeta, val *kernel.Level) {
 	m.val = val
 	e.mctx.assigned++
+	e.mctx.version++
 	e.mctx.trail = append(e.mctx.trail, m)
 }
 
@@ -145,6 +161,7 @@ func (e *elab) mark() mark { return mark{len(e.mctx.trail), slices.Clone(e.mctx.
 
 // undo goes back to the assignments at mk.
 func (e *elab) undo(mk mark) {
+	e.mctx.version++
 	for _, x := range e.mctx.trail[mk.trail:] {
 		switch m := x.(type) {
 		case *meta:
@@ -164,6 +181,9 @@ func (e *elab) undo(mk mark) {
 func (e *elab) instantiate(t *kernel.Expr) *kernel.Expr {
 	if e.mctx.assigned == 0 || t == nil {
 		return t
+	}
+	if e.mctx.calls++; e.mctx.calls%256 == 0 {
+		e.c.poll()
 	}
 	return mapExpr(t, map[*kernel.Expr]*kernel.Expr{}, func(x *kernel.Expr) *kernel.Expr {
 		if m := e.metaOf(x); m != nil && e.metaValue(m) != nil {

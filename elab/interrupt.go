@@ -39,7 +39,7 @@ func (c *checker) timed(pos syntax.Pos, name string) func() {
 
 // poll stops the check if Config.Interrupt fails.
 func (c *checker) poll() {
-	if c.conf.Interrupt == nil {
+	if c.conf.Interrupt == nil || c.done {
 		return
 	}
 	if err := c.conf.Interrupt(); err != nil {

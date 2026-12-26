@@ -139,6 +139,10 @@ type checker struct {
 	// reusing is set while the declarations are those of Config.Prev
 	// (reuse.go).
 	reusing bool
+
+	// done is set once Check returns: the types that Info prints later
+	// are not part of it, and no interrupt stops them.
+	done bool
 }
 
 // declInfo is a top-level declaration to elaborate.
@@ -184,7 +188,7 @@ func Check(fset *syntax.FileSet, files []*syntax.SourceFile, env *kernel.Env, co
 			c.pendingDerived = append(c.pendingDerived, []*Object{obj})
 		}
 	}
-	defer func() { pkg = c.pkg }() // also when interrupted
+	defer func() { pkg, c.done = c.pkg, true }() // also when interrupted
 	defer c.stopped()
 	c.collect()
 	c.checkImports()

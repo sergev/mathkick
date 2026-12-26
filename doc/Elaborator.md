@@ -81,7 +81,7 @@ Types, instances, axioms, aliases, and variables have their own, shorter paths (
 - **`check` and `typ`** recover with an *error term*, a fresh metavariable of the expected type, so that independent errors later in the declaration are reported too. The declaration is marked as failed.
 - **`protect`** recovers per declaration. A failed declaration is not added, and the declarations that use it are skipped silently.
 
-**Interruption** (`interrupt.go`). `Config.Interrupt`, the function that `mkick prove` also gives the kernel (doc/Kernel.md §4.6), is called by `poll` in the long loops (postponed constraints, `simp`'s rewriting, `auto`'s search) and before any error is reported, since the error may follow from the interruption. A kernel error caused by it, from a query or an `Add`, is recognized too. Then `panic(interrupted{…})` passes through the recovery of declarations up to `Check`, which reports one error at the innermost tactic, directive, or declaration running (`active`, set by `at`), and checks no more of the package.
+**Interruption** (`interrupt.go`). `Config.Interrupt`, the function that `mkick prove` also gives the kernel (doc/Kernel.md §4.6), is called by `poll` in the long loops (postponed constraints, `simp`'s rewriting, `auto`'s search), every 256 calls of `instantiate`, and before any error is reported, since the error may follow from the interruption. A kernel error caused by it, from a query or an `Add`, is recognized too. Then `panic(interrupted{…})` passes through the recovery of declarations up to `Check`, which reports one error at the innermost tactic, directive, or declaration running (`active`, set by `at`), and checks no more of the package.
 
 ## 6. Terms
 
@@ -199,7 +199,7 @@ A theorem's body, or a `proof { … }` expression, is a tactic block (`tactic.go
 ![A goal is a metavariable; intro assigns it by a delayed λ.](figures/elab_goals.svg)
 
 - **Assigning goals.** A tactic assigns the main goal a term, which may contain new goals. `exact e` assigns `e`. `apply f` assigns `f(?a, ?b)` and adds the explicit arguments as goals. `constructor` applies a constructor.
-- **New locals.** A tactic that introduces locals, as `intro`, `cases`, and destructuring, creates a new goal in the larger context, and assigns the old goal `λ(xs). ?new` by a *delayed assignment* (`delay` in `meta.go`). It is resolved once `?new` is assigned, since only then is the body complete and can be abstracted.
+- **New locals.** A tactic that introduces locals, as `intro`, `cases`, and destructuring, creates a new goal in the larger context, and assigns the old goal `λ(xs). ?new` by a *delayed assignment* (`delay` in `meta.go`). It is resolved once `?new` is assigned, since only then is the body complete and can be abstracted. A body found incomplete is not tried again until an assignment changes (`tried` in `meta.go`): the steps of a proof nest their delayed assignments, so that trying them all each time would take time exponential in its length.
 - **The proof.** When no goals are left, the first goal, instantiated, is the proof term.
 - **Backtracking.** A snapshot of the proof state, with a mark of the metavariables, lets `try`, `for`, and the automation restore the state after a failure (`attempt` in `tactic_ctor.go`).
 - **Case analysis.** `cases` is a `switch` whose cases are goals. `induction` uses `T.Rec` directly, with a goal per constructor and an induction hypothesis per recursive field.
