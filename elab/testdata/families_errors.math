@@ -1,31 +1,31 @@
 // errorcheck
 
 type Vec[A Type] inductive(n Nat) {
-	Nil                     : Vec[A](0)
-	Cons(x A, xs Vec[A](n)) : Vec[A](n + 1)
+    Nil                     : Vec[A](0)
+    Cons(x A, xs Vec[A](n)) : Vec[A](n + 1)
 }
 
 func head[A Type, n Nat](v Vec[A](n + 1), d A) A {
-	switch v {
-	case Nil:        d // ERROR "case can never match"
-	case Cons(x, _): x
-	}
+    switch v {
+    case Nil:        d // ERROR "case can never match"
+    case Cons(x, _): x
+    }
 }
 
 func none[A Type, n Nat](v Vec[A](n + 1)) A {
-	switch v { // ERROR "missing case Cons\(_, _\)"
-	}
+    switch v { // ERROR "missing case Cons\(_, _\)"
+    }
 }
 
 // §8.4: a proof of a disjunction cannot produce data.
 type Or2[a, b Prop] inductive Prop {
-	L(h a)
-	R(h b)
+    L(h a)
+    R(h b)
 }
 
 func side(h Or2[True, True]) Bool {
-	switch h { // ERROR "Prop"
-	case L(_): true
-	case R(_): false
-	}
+    switch h { // ERROR "Prop"
+    case L(_): true
+    case R(_): false
+    }
 }

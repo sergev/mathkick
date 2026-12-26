@@ -3,7 +3,7 @@
 import "example.com/m/deqlib"
 
 type Seg struct {
-	a, b deqlib.Point
+    a, b deqlib.Point
 }
 
 #eval decide(deqlib.Point{1, 2} == {1, 2})            // true

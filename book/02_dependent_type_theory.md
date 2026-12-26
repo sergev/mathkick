@@ -229,7 +229,7 @@ func double(x Nat) Nat { x + x }
 
 ```go
 func double() Nat -> Nat {
-	func(x) { x + x }
+    func(x) { x + x }
 }
 
 #eval double(3) // 6
@@ -291,8 +291,8 @@ As in Go, `:=` introduces a local definition. A body is a list of local definiti
 
 ```go
 func twiceDouble(x Nat) Nat {
-	y := x + x
-	y * y
+    y := x + x
+    y * y
 }
 
 #eval twiceDouble(2) // 16
@@ -302,7 +302,7 @@ func twiceDouble(x Nat) Nat {
 
 ```go
 func t() Nat {
-	y := 2 + 2; z := y + y; z * z
+    y := 2 + 2; z := y + y; z * z
 }
 
 #eval t // 64
@@ -313,8 +313,8 @@ The meaning of the block `a := t1; t2` is very similar to the meaning of `(func(
 <!-- errors -->
 ```go
 func foo() Nat -> Nat {
-	A := Nat
-	func(x A) { x + x }
+    A := Nat
+    func(x A) { x + x }
 }
 
 func bar() Nat -> Nat { (func(A Type) { func(x A) { x + x } })(Nat) } // ERROR "cannot find an instance of Add\[A\]"
@@ -445,10 +445,10 @@ func cons(A Type, a A, as List[A]) List[A] { List.Cons(a, as) }
 func nil(A Type) List[A] { List.Nil }
 
 func append(A Type, as, bs List[A]) List[A] {
-	switch as {
-	case Nil:        bs
-	case Cons(a, t): Cons(a, append(A, t, bs))
-	}
+    switch as {
+    case Nil:        bs
+    case Cons(a, t): Cons(a, append(A, t, bs))
+    }
 }
 
 #check cons(Nat, 0, nil(Nat)) // cons(Nat, 0, nil(Nat)) : List[Nat]

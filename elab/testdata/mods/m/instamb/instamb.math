@@ -1,9 +1,9 @@
 // errorcheck
 
 import (
-	"example.com/m/cls"
-	"example.com/m/insta"
-	"example.com/m/instb"
+    "example.com/m/cls"
+    "example.com/m/insta"
+    "example.com/m/instb"
 )
 
 // §6.8: instances of unrelated packages are not ordered.

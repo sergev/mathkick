@@ -37,7 +37,7 @@ Two commands do the work:
 
 ```sh
 mkick prove .       # check the package in this directory
-mkick fmt -w .      # format the files, like gofmt
+mkick fmt -w .      # format the files, like gofmt, with 4 spaces
 ```
 
 `mkick prove` prints nothing but the output of directives such as `#eval` when everything is correct. Otherwise it prints errors, like the Go compiler: file, line, column, and message. For an unfinished proof, it also shows what is left to prove (§4.4). A package that checks is cached, so the next check is fast.
@@ -73,10 +73,10 @@ Natural numbers are built from two *constructors*: `Zero`, and `Succ(k)`, the su
 
 ```go
 func double(n Nat) Nat {
-	switch n {
-	case Zero:    Zero
-	case Succ(k): Succ(Succ(double(k)))
-	}
+    switch n {
+    case Zero:    Zero
+    case Succ(k): Succ(Succ(double(k)))
+    }
 }
 ```
 
@@ -91,7 +91,7 @@ A `theorem` looks like a function. After its parameters comes the statement, and
 #eval double(3) // 6
 
 theorem DoubleTwo() double(2) == 4 {
-	rfl
+    rfl
 }
 ```
 
@@ -102,12 +102,12 @@ The real goal is a statement for every `n`:
 <!-- continue -->
 ```go
 theorem DoubleAdd(n Nat) double(n) == n + n {
-	induction n {
-	case Zero:        rfl
-	case Succ(k, ih): show Nat.Succ(Nat.Succ(double(k))) == Nat.Succ(k) + Nat.Succ(k)
-		rewrite ih
-		omega
-	}
+    induction n {
+    case Zero:        rfl
+    case Succ(k, ih): show Nat.Succ(Nat.Succ(double(k))) == Nat.Succ(k) + Nat.Succ(k)
+        rewrite ih
+        omega
+    }
 }
 ```
 
@@ -139,27 +139,27 @@ Mistakes are normal, and the messages help. Suppose the step is attempted with `
 <!-- errors -->
 ```go
 func double(n Nat) Nat {
-	switch n {
-	case Zero:    Zero
-	case Succ(k): Succ(Succ(double(k)))
-	}
+    switch n {
+    case Zero:    Zero
+    case Succ(k): Succ(Succ(double(k)))
+    }
 }
 
 theorem DoubleAdd(n Nat) double(n) == n + n {
-	induction n {
-	case Zero:        rfl
-	case Succ(k, ih): rfl // ERROR "not definitionally equal"
-	}
+    induction n {
+    case Zero:        rfl
+    case Succ(k, ih): rfl // ERROR "not definitionally equal"
+    }
 }
 ```
 
 Mathkick reports the error, followed by the goal at that point, with its hypotheses and its target after `|-`:
 
 ```text
-first.math:11:20: error: rfl: double(Nat.Succ(k)) and Nat.Succ(k) + Nat.Succ(k) are not definitionally equal
-first.math:11:20: note: k Nat
-first.math:11:20: note: ih double(k) == k + k
-first.math:11:20: note: |- double(Nat.Succ(k)) == Nat.Succ(k) + Nat.Succ(k)
+first.math:11:23: error: rfl: double(Nat.Succ(k)) and Nat.Succ(k) + Nat.Succ(k) are not definitionally equal
+first.math:11:23: note: k Nat
+first.math:11:23: note: ih double(k) == k + k
+first.math:11:23: note: |- double(Nat.Succ(k)) == Nat.Succ(k) + Nat.Succ(k)
 ```
 
 In an editor with the extension, the goal panel shows the same goals as you move the cursor through the proof. Without one, to see the goals at any point of a proof that works, write `trace` there: it prints them in the same form, as a note, and changes nothing. A forgotten case is reported too ("missing case Succ"). And when you do not know a proof yet, write `sorry`: it closes any goal, and Mathkick warns "declaration uses sorry", so the hole is not forgotten.
@@ -171,10 +171,10 @@ Arithmetic proofs are tedious, so Mathkick has automation. `omega` proves linear
 <!-- continue -->
 ```go
 theorem DoubleAdd2(n Nat) double(n) == n + n {
-	induction n {
-	case Zero:        rfl
-	case Succ(k, ih): unfold double; omega
-	}
+    induction n {
+    case Zero:        rfl
+    case Succ(k, ih): unfold double; omega
+    }
 }
 ```
 
@@ -198,31 +198,31 @@ A proof of `P -> Q` is a function from proofs of `P` to proofs of `Q`, so using 
 
 ```go
 theorem AndSwap[P, Q Prop](h P && Q) Q && P {
-	h1, h2 := h
-	constructor
-	exact h2
-	exact h1
+    h1, h2 := h
+    constructor
+    exact h2
+    exact h1
 }
 
 theorem OrSwap[P, Q Prop](h P || Q) Q || P {
-	cases h {
-	case Inl(hp): right; exact hp
-	case Inr(hq): left; exact hq
-	}
+    cases h {
+    case Inl(hp): right; exact hp
+    case Inr(hq): left; exact hq
+    }
 }
 
 theorem Contra[P, Q Prop](hpq P -> Q, hnq !Q) !P {
-	intro hp
-	exact hnq(hpq(hp))
+    intro hp
+    exact hnq(hpq(hp))
 }
 
 theorem AllBelow() forall(n Nat) n < n + 1 {
-	intro n
-	omega
+    intro n
+    omega
 }
 
 theorem Square49() exists(n Nat) n * n == 49 {
-	exists 7
+    exists 7
 }
 ```
 
@@ -244,10 +244,10 @@ An expression is a number, a variable, a sum, or a product. In Go this would be 
 
 ```go
 type Expr inductive {
-	Num(n Nat)
-	Var(i Nat)
-	Plus(a, b Expr)
-	Times(a, b Expr)
+    Num(n Nat)
+    Var(i Nat)
+    Plus(a, b Expr)
+    Times(a, b Expr)
 }
 ```
 
@@ -262,12 +262,12 @@ The value of an expression depends on the values of its variables, given by an *
 type Env = func(i Nat) Nat
 
 func (e Expr) eval(env Env) Nat {
-	switch e {
-	case Num(n):      n
-	case Var(i):      env(i)
-	case Plus(a, b):  a.eval(env) + b.eval(env)
-	case Times(a, b): a.eval(env) * b.eval(env)
-	}
+    switch e {
+    case Num(n):      n
+    case Var(i):      env(i)
+    case Plus(a, b):  a.eval(env) + b.eval(env)
+    case Times(a, b): a.eval(env) * b.eval(env)
+    }
 }
 
 func env0(i Nat) Nat { i + 10 }
@@ -284,27 +284,27 @@ The optimizer does *constant folding*: it computes the parts of an expression th
 <!-- continue -->
 ```go
 func mkPlus(a, b Expr) Expr {
-	switch a, b {
-	case Num(x), Num(y): Num(x + y)
-	case Num(0), _:      b
-	case _, Num(0):      a
-	default:             Plus(a, b)
-	}
+    switch a, b {
+    case Num(x), Num(y): Num(x + y)
+    case Num(0), _:      b
+    case _, Num(0):      a
+    default:             Plus(a, b)
+    }
 }
 
 func mkTimes(a, b Expr) Expr {
-	switch a, b {
-	case Num(x), Num(y): Num(x * y)
-	default:             Times(a, b)
-	}
+    switch a, b {
+    case Num(x), Num(y): Num(x * y)
+    default:             Times(a, b)
+    }
 }
 
 func (e Expr) fold() Expr {
-	switch e {
-	case Plus(a, b):  mkPlus(a.fold(), b.fold())
-	case Times(a, b): mkTimes(a.fold(), b.fold())
-	default:          e
-	}
+    switch e {
+    case Plus(a, b):  mkPlus(a.fold(), b.fold())
+    case Times(a, b): mkTimes(a.fold(), b.fold())
+    default:          e
+    }
 }
 
 #eval Expr.Plus(Num(0), Times(Num(2), Num(3))).fold() // Expr.Num(6)
@@ -321,26 +321,26 @@ The optimizer is correct if it never changes the value of an expression. That is
 <!-- continue -->
 ```go
 theorem PlusEval(a, b Expr, env Env) mkPlus(a, b).eval(env) == a.eval(env) + b.eval(env) {
-	cases a {
-	case Num(x):
-		cases b {
-		case Num(y): rfl
-		default:
-			cases x {
-			case Zero: simp
-			default:   rfl
-			}
-		}
-	default:
-		cases b {
-		case Num(y):
-			cases y {
-			case Zero: simp
-			default:   rfl
-			}
-		default: rfl
-		}
-	}
+    cases a {
+    case Num(x):
+        cases b {
+        case Num(y): rfl
+        default:
+            cases x {
+            case Zero: simp
+            default:   rfl
+            }
+        }
+    default:
+        cases b {
+        case Num(y):
+            cases y {
+            case Zero: simp
+            default:   rfl
+            }
+        default: rfl
+        }
+    }
 }
 ```
 
@@ -351,15 +351,15 @@ The proof follows the `switch` of `mkPlus`. `cases a` splits on the constructor 
 <!-- continue -->
 ```go
 theorem TimesEval(a, b Expr, env Env) mkTimes(a, b).eval(env) == a.eval(env) * b.eval(env) {
-	cases a {
-	case Num(x):
-		cases b {
-		case Num(y): rfl
-		default:     rfl
-		}
-	default:
-		rfl
-	}
+    cases a {
+    case Num(x):
+        cases b {
+        case Num(y): rfl
+        default:     rfl
+        }
+    default:
+        rfl
+    }
 }
 ```
 
@@ -370,16 +370,16 @@ Now the main theorem, by induction on the expression:
 <!-- continue -->
 ```go
 theorem FoldCorrect(e Expr, env Env) e.fold().eval(env) == e.eval(env) {
-	induction e {
-	case Plus(a, b, iha, ihb):
-		show mkPlus(a.fold(), b.fold()).eval(env) == a.eval(env) + b.eval(env)
-		rewrite PlusEval, iha, ihb
-	case Times(a, b, iha, ihb):
-		show mkTimes(a.fold(), b.fold()).eval(env) == a.eval(env) * b.eval(env)
-		rewrite TimesEval, iha, ihb
-	default:
-		rfl
-	}
+    induction e {
+    case Plus(a, b, iha, ihb):
+        show mkPlus(a.fold(), b.fold()).eval(env) == a.eval(env) + b.eval(env)
+        rewrite PlusEval, iha, ihb
+    case Times(a, b, iha, ihb):
+        show mkTimes(a.fold(), b.fold()).eval(env) == a.eval(env) * b.eval(env)
+        rewrite TimesEval, iha, ihb
+    default:
+        rfl
+    }
 }
 ```
 
@@ -398,10 +398,10 @@ A real compiler translates to machine code. Here the machine has a stack of numb
 <!-- continue -->
 ```go
 type Instr inductive {
-	Push(n Nat)
-	Load(i Nat)
-	IAdd
-	IMul
+    Push(n Nat)
+    Load(i Nat)
+    IAdd
+    IMul
 }
 
 type Code = List[Instr]
@@ -415,12 +415,12 @@ The compiler emits code for the operands, then the operation. It takes the code 
 <!-- continue -->
 ```go
 func (e Expr) compileTo(rest Code) Code {
-	switch e {
-	case Num(n):      Cons(Push(n), rest)
-	case Var(i):      Cons(Load(i), rest)
-	case Plus(a, b):  a.compileTo(b.compileTo(Cons(IAdd, rest)))
-	case Times(a, b): a.compileTo(b.compileTo(Cons(IMul, rest)))
-	}
+    switch e {
+    case Num(n):      Cons(Push(n), rest)
+    case Var(i):      Cons(Load(i), rest)
+    case Plus(a, b):  a.compileTo(b.compileTo(Cons(IAdd, rest)))
+    case Times(a, b): a.compileTo(b.compileTo(Cons(IMul, rest)))
+    }
 }
 
 func (e Expr) compile() Code { e.compileTo({}) }
@@ -431,13 +431,13 @@ The machine runs the code. `Push` and `Load` push a number. `IAdd` and `IMul` po
 <!-- continue -->
 ```go
 func run(c Code, env Env, s Stack) Stack {
-	switch c, s {
-	case Cons(Push(n), rest), _:                run(rest, env, Cons(n, s))
-	case Cons(Load(i), rest), _:                run(rest, env, Cons(env(i), s))
-	case Cons(IAdd, rest), Cons(y, Cons(x, t)): run(rest, env, Cons(x+y, t))
-	case Cons(IMul, rest), Cons(y, Cons(x, t)): run(rest, env, Cons(x*y, t))
-	default:                                    s
-	}
+    switch c, s {
+    case Cons(Push(n), rest), _:                run(rest, env, Cons(n, s))
+    case Cons(Load(i), rest), _:                run(rest, env, Cons(env(i), s))
+    case Cons(IAdd, rest), Cons(y, Cons(x, t)): run(rest, env, Cons(x+y, t))
+    case Cons(IMul, rest), Cons(y, Cons(x, t)): run(rest, env, Cons(x*y, t))
+    default:                                    s
+    }
 }
 
 #eval Expr.Plus(Num(2), Times(Var(1), Num(3))).compile()
@@ -455,15 +455,15 @@ The compiled code must leave the value of the expression on the stack. Stated di
 <!-- continue -->
 ```go
 theorem CompileCorrect(e Expr, env Env, c Code, s Stack) run(e.compileTo(c), env, s) == run(c, env, Cons(e.eval(env), s)) {
-	induction e generalizing c, s {
-	case Plus(a, b, iha, ihb):  rewrite iha, ihb
-	case Times(a, b, iha, ihb): rewrite iha, ihb
-	default:                    rfl
-	}
+    induction e generalizing c, s {
+    case Plus(a, b, iha, ihb):  rewrite iha, ihb
+    case Times(a, b, iha, ihb): rewrite iha, ihb
+    default:                    rfl
+    }
 }
 
 theorem RunCompile(e Expr, env Env) run(e.compile(), env, {}) == Stack{e.eval(env)} {
-	exact CompileCorrect(e, env, {}, {})
+    exact CompileCorrect(e, env, {}, {})
 }
 ```
 
@@ -480,13 +480,13 @@ A `struct` is a type with one constructor and named fields. Values are written a
 <!-- continue -->
 ```go
 type Point struct {
-	x, y Nat
+    x, y Nat
 }
 
 func (p Point) swap() Point { Point{p.y, p.x} }
 
 theorem SwapSwap(p Point) p.swap().swap() == p {
-	rfl
+    rfl
 }
 
 #eval Point{1, 2}.swap() // Point.Mk(2, 1)
@@ -497,29 +497,29 @@ An `interface` is like a Go interface, with two differences. Its members may be 
 <!-- continue -->
 ```go
 type Sized[A Type] interface {
-	size(a A) Nat
-	sizePos(a A) 0 < size(a)
+    size(a A) Nat
+    sizePos(a A) 0 < size(a)
 }
 
 func (e Expr) nodes() Nat {
-	switch e {
-	case Plus(a, b):  a.nodes() + b.nodes() + 1
-	case Times(a, b): a.nodes() + b.nodes() + 1
-	default:          1
-	}
+    switch e {
+    case Plus(a, b):  a.nodes() + b.nodes() + 1
+    case Times(a, b): a.nodes() + b.nodes() + 1
+    default:          1
+    }
 }
 
 theorem NodesPos(e Expr) 0 < e.nodes() {
-	cases e {
-	case Plus(a, b):  show 0 < a.nodes() + b.nodes() + 1; omega
-	case Times(a, b): show 0 < a.nodes() + b.nodes() + 1; omega
-	default:          show 0 < 1; omega
-	}
+    cases e {
+    case Plus(a, b):  show 0 < a.nodes() + b.nodes() + 1; omega
+    case Times(a, b): show 0 < a.nodes() + b.nodes() + 1; omega
+    default:          show 0 < 1; omega
+    }
 }
 
 instance SizedExpr Sized[Expr] {
-	size:    Expr.nodes,
-	sizePos: NodesPos,
+    size:    Expr.nodes,
+    sizePos: NodesPos,
 }
 ```
 
@@ -530,10 +530,10 @@ Generic code states what it needs with a constraint, `[A Sized]`, as Go generics
 func sum2[A Sized](a, b A) Nat { size(a) + size(b) }
 
 theorem Sum2Pos[A Sized](a, b A) 1 < sum2(a, b) {
-	h1 := sizePos(a)
-	h2 := sizePos(b)
-	show 1 < size(a) + size(b)
-	omega
+    h1 := sizePos(a)
+    h2 := sizePos(b)
+    show 1 < size(a) + size(b)
+    omega
 }
 
 #eval sum2(Expr.Num(1), Expr.Plus(Num(1), Num(2))) // 4
@@ -549,16 +549,16 @@ The standard library holds definitions and proved facts, ready to use. Packages 
 import "std/list"
 
 func evens(n Nat) List[Nat] {
-	switch n {
-	case Zero:    Nil
-	case Succ(k): Cons(2*k, evens(k))
-	}
+    switch n {
+    case Zero:    Nil
+    case Succ(k): Cons(2*k, evens(k))
+    }
 }
 
 #eval evens(4).Reverse() // {0, 2, 4, 6}
 
 theorem EvensRevRev(n Nat) evens(n).Reverse().Reverse() == evens(n) {
-	exact evens(n).ReverseReverse()
+    exact evens(n).ReverseReverse()
 }
 ```
 
@@ -575,25 +575,25 @@ theorem EvensRevRev(n Nat) evens(n).Reverse().Reverse() == evens(n) {
 import "std/nat"
 
 theorem Divides(a, b Nat, h nat.Dvd(a, b)) nat.Dvd(a, b*3+b) {
-	exact nat.DvdAdd(nat.DvdMul(h, 3), h)
+    exact nat.DvdAdd(nat.DvdMul(h, 3), h)
 }
 
 theorem Primes() nat.Prime(97) && !nat.Prime(91) {
-	decide
+    decide
 }
 
 theorem Infinite(n Nat) exists(p Nat) p >= n && nat.Prime(p) {
-	exact nat.ExistsPrimeGe(n)
+    exact nat.ExistsPrimeGe(n)
 }
 
 @derive(DecidableEq, Inhabited)
 type Suit inductive {
-	Hearts
-	Spades
+    Hearts
+    Spades
 }
 
 theorem Different() Suit.Hearts != Suit.Spades {
-	decide
+    decide
 }
 ```
 
@@ -603,23 +603,23 @@ Six tactics do much of the routine work:
 
 ```go
 theorem Small() 2 + 3 < 10 && 7%2 == 1 {
-	decide
+    decide
 }
 
 theorem Linear(x, y Nat, h x < y) 2*x + 1 < 2*y {
-	omega
+    omega
 }
 
 theorem Simplify(x Nat) List[Nat]{x} != {} && 0 + x*1 == x {
-	simp
+    simp
 }
 
 theorem Search[P, Q Prop](hp P, hq Q) Q && P {
-	auto
+    auto
 }
 
 theorem Square(a, b Int) (a + b)^2 == a^2 + 2*a*b + b^2 {
-	ring
+    ring
 }
 ```
 
@@ -627,7 +627,7 @@ theorem Square(a, b Int) (a + b)^2 == a^2 + 2*a*b + b^2 {
 import "std/rat"
 
 theorem Mean(x, y rat.Rat, h x < y) x < (x+y) / 2 {
-	linarith
+    linarith
 }
 ```
 
@@ -659,8 +659,8 @@ When one of them fails, `mkick prove -v` shows what it tried: the steps of `auto
 <!-- continue -->
 ```go
 theorem Injective(x, y Nat, xs List[Nat], h List.Cons(x, xs) == List.Cons(y, xs)) x == y {
-	simp at h
-	exact h
+    simp at h
+    exact h
 }
 ```
 

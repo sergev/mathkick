@@ -1,8 +1,8 @@
 // errorcheck
 
 import (
-	"example.com/errors/lib"
-	"example.com/errors/lib2"
+    "example.com/errors/lib"
+    "example.com/errors/lib2"
 )
 
 // §6.5: two visible methods of one name on a type.

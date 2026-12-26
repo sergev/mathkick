@@ -1,29 +1,29 @@
 import (
-	"std/bool"
-	"std/fin"
-	"std/option"
-	"std/prod"
-	"std/strings"
-	"std/subtype"
-	"std/sum"
+    "std/bool"
+    "std/fin"
+    "std/option"
+    "std/prod"
+    "std/strings"
+    "std/subtype"
+    "std/sum"
 )
 
 // Options.
 func safeDiv(a, b Nat) option.Option[Nat] {
-	switch b {
-	case Zero:    None
-	case Succ(_): Some(a / b)
-	}
+    switch b {
+    case Zero:    None
+    case Succ(_): Some(a / b)
+    }
 }
 
 theorem SafeDivZero(a Nat) safeDiv(a, 0) == option.Option.None { rfl }
 
 theorem SafeDivMapGetD(a, b Nat) safeDiv(a, b).Map(func(n Nat) { n + 1 }).GetD(1) == safeDiv(a, b).GetD(0) + 1 {
-	exact safeDiv(a, b).GetDMap(func(n Nat) { n + 1 }, 0)
+    exact safeDiv(a, b).GetDMap(func(n Nat) { n + 1 }, 0)
 }
 
 theorem OptionMapMap(o option.Option[Nat]) o.Map(func(n Nat) { n + 1 }).Map(func(n Nat) { n * 2 }) == o.Map(func(n Nat) { (n + 1) * 2 }) {
-	simp
+    simp
 }
 
 theorem SomeNe() option.Option.Some(1) != option.Option.Some(2) { decide }
@@ -53,8 +53,8 @@ theorem BoolDeMorgan(x, y Bool) not(and(x, y)) == or(not(x), not(y)) { exact x.N
 theorem BoolOrComm(x, y Bool) or(x, y) == or(y, x) { exact x.OrComm(y) }
 
 theorem BoolAndTrue(x, y Bool, h and(x, y) == true) x == true {
-	simp at h
-	exact h.left
+    simp at h
+    exact h.left
 }
 
 theorem DecideLt() decide(2 < 3) == true { simp }

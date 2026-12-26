@@ -1,8 +1,8 @@
 type Point struct {
-	X, Y Nat
+    X, Y Nat
 }
 
 type Tagged[A Type] struct {
-	Tag String
-	Val A
+    Tag String
+    Val A
 }

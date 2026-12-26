@@ -18,12 +18,12 @@ func s(xs List[_]) List[Nat] { xs } // ERROR "cannot infer the implicit argument
 
 // Constructor types.
 type W inductive {
-	Mk(x List[_]) // ERROR "cannot infer the implicit argument A of List"
+    Mk(x List[_]) // ERROR "cannot infer the implicit argument A of List"
 }
 
 // Index types.
 type I inductive(n _) { // ERROR "cannot infer the hole"
-	Mk : I(0)
+    Mk : I(0)
 }
 
 // Two problems in one constraint.

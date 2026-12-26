@@ -2,11 +2,11 @@ func divides(d, n Nat) Bool { decide(n % d == 0) }
 
 // No divisor of n from d up to 1.
 func noDivisor(n, d Nat) Bool {
-	switch d {
-	case Zero:       true
-	case Succ(Zero): true
-	case Succ(k):    and(not(divides(d, n)), noDivisor(n, k))
-	}
+    switch d {
+    case Zero:       true
+    case Succ(Zero): true
+    case Succ(k):    and(not(divides(d, n)), noDivisor(n, k))
+    }
 }
 
 func prime(n Nat) Bool { and(decide(2 <= n), noDivisor(n, n-1)) }

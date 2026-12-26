@@ -21,17 +21,17 @@ A proof has the shape of the Lean one:
 
 ```go
 theorem Proposition1(
-	a, b Point,
-	AB Line,
-	h DistinctPointsOnLine(a, b, AB),
+    a, b Point,
+    AB Line,
+    h DistinctPointsOnLine(a, b, AB),
 ) ∃(c Point) Len(c, a) == Len(a, b) ∧
-	Len(c, b) == Len(a, b) ∧
-	¬c.OnLine(AB) {
-	BCD, ... := CircleFromPoints(a, b, ...)
-	ACE, ... := CircleFromPoints(b, a, ...)
-	c, ... := IntersectionCircles(BCD, ACE, ...)
-	exists c
-	saturate
+    Len(c, b) == Len(a, b) ∧
+    ¬c.OnLine(AB) {
+    BCD, ... := CircleFromPoints(a, b, ...)
+    ACE, ... := CircleFromPoints(b, a, ...)
+    c, ... := IntersectionCircles(BCD, ACE, ...)
+    exists c
+    saturate
 }
 ```
 

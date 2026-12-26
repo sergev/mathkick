@@ -265,57 +265,57 @@ SourceFile @1:1-41:1
           Name: "Nat"
         Body: Block @15:24-19:2
           Decls:
-            - Define @16:2-16:14
+            - Define @16:5-16:17
                 Names:
-                  - m @16:2
-                  - k @16:5
+                  - m @16:5
+                  - k @16:8
                 Rest: 0:0
                 Values:
-                  - Name @16:10-16:11
-                      Name: "n"
                   - Name @16:13-16:14
                       Name: "n"
-            - VarDef @17:2-17:15
+                  - Name @16:16-16:17
+                      Name: "n"
+            - VarDef @17:5-17:18
                 Names:
-                  - j @17:6
-                Type: Name @17:8-17:11
+                  - j @17:9
+                Type: Name @17:11-17:14
                   Name: "Nat"
                 Values:
-                  - Name @17:14-17:15
+                  - Name @17:17-17:18
                       Name: "m"
-          Value: If @18:2-18:54
-            Name: h @18:5
-            Cond: Binary @18:10-18:16
+          Value: If @18:5-18:57
+            Name: h @18:8
+            Cond: Binary @18:13-18:19
               Op: ==
-              OpPos: 18:12
-              X: Name @18:10-18:11
+              OpPos: 18:15
+              X: Name @18:13-18:14
                 Name: "j"
-              Y: IntLit @18:15-18:16
+              Y: IntLit @18:18-18:19
                 Text: "0"
                 Value: 0
-            Then: Block @18:17-18:22
-              Value: IntLit @18:19-18:20
+            Then: Block @18:20-18:25
+              Value: IntLit @18:22-18:23
                 Text: "1"
                 Value: 1
-            ElsePos: 18:23
-            Else: ElseIf @18:28-18:54
-              If: If @18:28-18:54
-                Cond: Binary @18:31-18:37
+            ElsePos: 18:26
+            Else: ElseIf @18:31-18:57
+              If: If @18:31-18:57
+                Cond: Binary @18:34-18:40
                   Op: ==
-                  OpPos: 18:33
-                  X: Name @18:31-18:32
+                  OpPos: 18:36
+                  X: Name @18:34-18:35
                     Name: "j"
-                  Y: IntLit @18:36-18:37
+                  Y: IntLit @18:39-18:40
                     Text: "1"
                     Value: 1
-                Then: Block @18:38-18:43
-                  Value: IntLit @18:40-18:41
+                Then: Block @18:41-18:46
+                  Value: IntLit @18:43-18:44
                     Text: "2"
                     Value: 2
-                ElsePos: 18:44
-                Else: ElseBlock @18:49-18:54
-                  Block: Block @18:49-18:54
-                    Value: IntLit @18:51-18:52
+                ElsePos: 18:47
+                Else: ElseBlock @18:52-18:57
+                  Block: Block @18:52-18:57
+                    Value: IntLit @18:54-18:55
                       Text: "3"
                       Value: 3
     - FuncDecl @21:1-27:2
@@ -332,66 +332,66 @@ SourceFile @1:1-41:1
         Result: Name @21:16-21:19
           Name: "Nat"
         Body: Block @21:20-27:2
-          Value: Switch @22:2-26:3
+          Value: Switch @22:5-26:6
             Scrutinees:
-              - Name @22:9-22:10
-                  Name: "n"
               - Name @22:12-22:13
+                  Name: "n"
+              - Name @22:15-22:16
                   Name: "m"
-            Lbrace: 22:14
+            Lbrace: 22:17
             Clauses:
-              - SwitchCase @23:2-23:27
+              - SwitchCase @23:5-23:30
                   Alts:
                     - PatternRow
                         Patterns:
-                          - NamePat @23:7-23:11
+                          - NamePat @23:10-23:14
                               Name: Zero
-                          - WildPat @23:13-23:14
+                          - WildPat @23:16-23:17
                     - PatternRow
                         Patterns:
-                          - WildPat @23:17-23:18
-                          - NamePat @23:20-23:24
+                          - WildPat @23:20-23:21
+                          - NamePat @23:23-23:27
                               Name: Zero
-                  Colon: 23:24
-                  Body: Block @23:26-23:27
-                    Value: IntLit @23:26-23:27
+                  Colon: 23:27
+                  Body: Block @23:29-23:30
+                    Value: IntLit @23:29-23:30
                       Text: "0"
                       Value: 0
-              - SwitchCase @24:2-24:35
+              - SwitchCase @24:5-24:38
                   Alts:
                     - PatternRow
                         Patterns:
-                          - NamePat @24:7-24:25
+                          - NamePat @24:10-24:28
                               Name: Cons
                               Implicit:
                                 - PatternArg
-                                    Pattern: NamePat @24:12-24:13
+                                    Pattern: NamePat @24:15-24:16
                                       Name: k
                               Args:
-                                - NamePat @24:15-24:16
+                                - NamePat @24:18-24:19
                                     Name: x
-                                - AnonPat @24:18-24:24
+                                - AnonPat @24:21-24:27
                                     Elems:
-                                      - NamePat @24:19-24:20
-                                          Name: a
                                       - NamePat @24:22-24:23
+                                          Name: a
+                                      - NamePat @24:25-24:26
                                           Name: b
-                          - AddPat @24:27-24:32
-                              Base: NamePat @24:27-24:28
+                          - AddPat @24:30-24:35
+                              Base: NamePat @24:30-24:31
                                 Name: n
                               Text: "1"
                               Offset: 1
-                  Colon: 24:32
-                  Body: Block @24:34-24:35
-                    Value: Name @24:34-24:35
+                  Colon: 24:35
+                  Body: Block @24:37-24:38
+                    Value: Name @24:37-24:38
                       Name: "x"
-              - SwitchDefault @25:2-25:24
-                  Colon: 25:9
-                  Body: Block @25:11-25:24
-                    Value: ProofExpr @25:11-25:24
-                      Block: TacticBlock @25:17-25:24
+              - SwitchDefault @25:5-25:27
+                  Colon: 25:12
+                  Body: Block @25:14-25:27
+                    Value: ProofExpr @25:14-25:27
+                      Block: TacticBlock @25:20-25:27
                         Tactics:
-                          - Rfl @25:19-25:22
+                          - Rfl @25:22-25:25
     - FuncDecl @30:1-30:65
         Doc: CommentGroup @29:1-29:48
           List:
@@ -497,45 +497,45 @@ SourceFile @1:1-41:1
         Result: Name @34:23-34:26
           Name: "Nat"
         Body: Block @34:27-38:2
-          Value: Switch @35:2-37:3
+          Value: Switch @35:5-37:6
             Scrutinees:
-              - CompositeLit @35:9-35:20
-                  Type: Name @35:9-35:14
+              - CompositeLit @35:12-35:23
+                  Type: Name @35:12-35:17
                     Name: "Point"
-                  Lbrace: 35:14
+                  Lbrace: 35:17
                   Elems:
                     - Element
-                        Value: Name @35:15-35:16
+                        Value: Name @35:18-35:19
                           Name: "n"
                     - Element
-                        Value: IntLit @35:18-35:19
+                        Value: IntLit @35:21-35:22
                           Text: "1"
                           Value: 1
-              - CompositeLit @35:22-35:33
-                  Type: Bracket @35:22-35:31
-                    X: Name @35:22-35:26
+              - CompositeLit @35:25-35:36
+                  Type: Bracket @35:25-35:34
+                    X: Name @35:25-35:29
                       Name: "List"
-                    Lbrack: 35:26
+                    Lbrack: 35:29
                     Args:
                       - TypeArg
-                          Value: Name @35:27-35:30
+                          Value: Name @35:30-35:33
                             Name: "Nat"
-                  Lbrace: 35:31
-            Lbrace: 35:34
+                  Lbrace: 35:34
+            Lbrace: 35:37
             Clauses:
-              - SwitchCase @36:2-36:20
+              - SwitchCase @36:5-36:23
                   Alts:
                     - PatternRow
                         Patterns:
-                          - AnonPat @36:7-36:13
+                          - AnonPat @36:10-36:16
                               Elems:
-                                - NamePat @36:8-36:9
+                                - NamePat @36:11-36:12
                                     Name: x
-                                - WildPat @36:11-36:12
-                          - AnonPat @36:15-36:17
-                  Colon: 36:17
-                  Body: Block @36:19-36:20
-                    Value: Name @36:19-36:20
+                                - WildPat @36:14-36:15
+                          - AnonPat @36:18-36:20
+                  Colon: 36:20
+                  Body: Block @36:22-36:23
+                    Value: Name @36:22-36:23
                       Name: "x"
     - FuncDecl @40:1-40:43
         Name: litEmpty @40:6

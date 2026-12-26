@@ -50,12 +50,12 @@ It asserts that when two propositions imply one another, they are actually equal
 import "std/logic"
 
 theorem Thm1(a, b, c, d, e Prop, h a <-> b) (c && a && d -> e) <-> (c && b && d -> e) {
-	rewrite logic.Propext(h)
+    rewrite logic.Propext(h)
 }
 
 theorem Thm2(a, b Prop, p func(Prop) Prop, h a <-> b, h1 p(a)) p(b) {
-	rewrite <-logic.Propext(h)
-	exact h1
+    rewrite <-logic.Propext(h)
+    exact h1
 }
 ```
 
@@ -86,7 +86,7 @@ var [A Type]
 func Mem(x A, s Set[A]) Prop { s(x) }
 
 theorem SetExt[s, t Set[A]](h forall(x A) Mem(x, s) <-> Mem(x, t)) s == t {
-	exact Funext(func(x A) { logic.Propext(h(x)) })
+    exact Funext(func(x A) { logic.Propext(h(x)) })
 }
 
 func Empty() Set[A] { func(_ A) { False } }
@@ -94,26 +94,26 @@ func Empty() Set[A] { func(_ A) { False } }
 func Inter(s, t Set[A]) Set[A] { func(x A) { Mem(x, s) && Mem(x, t) } }
 
 theorem InterSelf(s Set[A]) Inter(s, s) == s {
-	apply SetExt
-	intro x
-	constructor
-	{ intro {h, _}; exact h }
-	{ intro h; exact {h, h} }
+    apply SetExt
+    intro x
+    constructor
+    { intro {h, _}; exact h }
+    { intro h; exact {h, h} }
 }
 
 theorem InterEmpty(s Set[A]) Inter(s, Empty) == Empty {
-	apply SetExt
-	intro x
-	constructor
-	{ intro {_, h}; exact h }
-	{ intro h; contradiction }
+    apply SetExt
+    intro x
+    constructor
+    { intro {_, h}; exact h }
+    { intro h; contradiction }
 }
 
 theorem InterComm(s, t Set[A]) Inter(s, t) == Inter(t, s) {
-	apply SetExt
-	intro x
-	constructor
-	all { intro {h1, h2}; exact {h2, h1} }
+    apply SetExt
+    intro x
+    constructor
+    all { intro {h1, h2}; exact {h2, h1} }
 }
 ```
 
@@ -124,7 +124,7 @@ func F(x Nat) Nat { x }
 func G(x Nat) Nat { 0 + x }
 
 theorem FEqG() F == G {
-	exact Funext(func(x Nat) { x.ZeroAdd().Symm() })
+    exact Funext(func(x Nat) { x.ZeroAdd().Symm() })
 }
 
 func Val() Nat { Eq.Rec[motive: func(_ func(Nat) Nat, _ F == _) { Nat }](0, FEqG) }
@@ -166,12 +166,12 @@ func Mod7Rel(x, y Nat) Prop { x % 7 == y % 7 }
 func F(x Nat) Bool { decide(x % 7 == 0) }
 
 theorem FRespects(x, y Nat, h Mod7Rel(x, y)) F(x) == F(y) {
-	unfold F
-	rewrite h
+    unfold F
+    rewrite h
 }
 
 theorem LiftMk(x Nat) Quot.Lift(F, FRespects, Quot.Mk(Mod7Rel, x)) == F(x) {
-	rfl
+    rfl
 }
 
 #eval Quot.Lift(F, FRespects, Quot.Mk(Mod7Rel, 14)) // true
@@ -196,14 +196,14 @@ To support this common use case, we can define the notion of a *setoid*, which i
 import "std/logic" // for the examples below
 
 type Equivalence[A Type, r func(A, A) Prop] struct Prop {
-	refl  forall(x A) r(x, x)
-	symm  forall[x, y A]() r(x, y) -> r(y, x)
-	trans forall[x, y, z A]() r(x, y) -> r(y, z) -> r(x, z)
+    refl  forall(x A) r(x, x)
+    symm  forall[x, y A]() r(x, y) -> r(y, x)
+    trans forall[x, y, z A]() r(x, y) -> r(y, z) -> r(x, z)
 }
 
 type Setoid[A Type] interface {
-	r(x, y A) Prop
-	iseqv Equivalence[A, r]
+    r(x, y A) Prop
+    iseqv Equivalence[A, r]
 }
 
 func Quotient[A Type](s Setoid[A]) Type { Quot(s.r) }
@@ -216,7 +216,7 @@ To illustrate the use of quotients, let us define the type of *unordered* pairs 
 var [A Type, p1, p2, p3 Prod[A, A]]
 
 func Eqv(p, q Prod[A, A]) Prop {
-	(p.fst == q.fst && p.snd == q.snd) || (p.fst == q.snd && p.snd == q.fst)
+    (p.fst == q.fst && p.snd == q.snd) || (p.fst == q.snd && p.snd == q.fst)
 }
 ```
 
@@ -225,29 +225,29 @@ The next step is to prove that `Eqv` is in fact an equivalence relation, which i
 <!-- continue -->
 ```go
 theorem EqvRefl(p Prod[A, A]) Eqv(p, p) {
-	exact Or.Inl({Eq.Refl, Eq.Refl})
+    exact Or.Inl({Eq.Refl, Eq.Refl})
 }
 
 theorem EqvSymm(h Eqv(p1, p2)) Eqv(p2, p1) {
-	cases h {
-	case Inl(h): left; exact {h.left.Symm(), h.right.Symm()}
-	case Inr(h): right; exact {h.right.Symm(), h.left.Symm()}
-	}
+    cases h {
+    case Inl(h): left; exact {h.left.Symm(), h.right.Symm()}
+    case Inr(h): right; exact {h.right.Symm(), h.left.Symm()}
+    }
 }
 
 theorem EqvTrans(h1 Eqv(p1, p2), h2 Eqv(p2, p3)) Eqv(p1, p3) {
-	cases h1 {
-	case Inl(h1):
-		cases h2 {
-		case Inl(h2): left; exact {h1.left.Trans(h2.left), h1.right.Trans(h2.right)}
-		case Inr(h2): right; exact {h1.left.Trans(h2.left), h1.right.Trans(h2.right)}
-		}
-	case Inr(h1):
-		cases h2 {
-		case Inl(h2): right; exact {h1.left.Trans(h2.right), h1.right.Trans(h2.left)}
-		case Inr(h2): left; exact {h1.left.Trans(h2.right), h1.right.Trans(h2.left)}
-		}
-	}
+    cases h1 {
+    case Inl(h1):
+        cases h2 {
+        case Inl(h2): left; exact {h1.left.Trans(h2.left), h1.right.Trans(h2.right)}
+        case Inr(h2): right; exact {h1.left.Trans(h2.left), h1.right.Trans(h2.right)}
+        }
+    case Inr(h1):
+        cases h2 {
+        case Inl(h2): right; exact {h1.left.Trans(h2.right), h1.right.Trans(h2.left)}
+        case Inr(h2): left; exact {h1.left.Trans(h2.right), h1.right.Trans(h2.left)}
+        }
+    }
 }
 ```
 
@@ -256,8 +256,8 @@ Now that we have proved that `Eqv` is an equivalence relation, we can construct 
 <!-- continue -->
 ```go
 instance UProdSetoid Setoid[Prod[A, A]] {
-	r:     Eqv,
-	iseqv: {EqvRefl, EqvSymm, EqvTrans},
+    r:     Eqv,
+    iseqv: {EqvRefl, EqvSymm, EqvTrans},
 }
 
 func UProd(T Type) Type { Quotient(UProdSetoid[T]) }
@@ -265,7 +265,7 @@ func UProd(T Type) Type { Quotient(UProdSetoid[T]) }
 func MkU(a1, a2 A) UProd(A) { Quot.Mk(Eqv, Prod{a1, a2}) }
 
 theorem MkEqMk(a1, a2 A) MkU(a1, a2) == MkU(a2, a1) {
-	exact Quot.Sound(Or.Inr({Eq.Refl, Eq.Refl}))
+    exact Quot.Sound(Or.Inr({Eq.Refl, Eq.Refl}))
 }
 ```
 
@@ -276,15 +276,15 @@ To complete the example, given an element `x` of `A` and an unordered pair `u`, 
 func MemFn(x A, p Prod[A, A]) Prop { x == p.fst || x == p.snd }
 
 theorem MemRespects(x A, h Eqv(p1, p2)) MemFn(x, p1) == MemFn(x, p2) {
-	unfold MemFn
-	cases h {
-	case Inl(e): rewrite e.left, e.right
-	case Inr(e): rewrite e.left, e.right, logic.OrComm
-	}
+    unfold MemFn
+    cases h {
+    case Inl(e): rewrite e.left, e.right
+    case Inr(e): rewrite e.left, e.right, logic.OrComm
+    }
 }
 
 func MemU(x A, u UProd(A)) Prop {
-	Quot.Lift(MemFn(x), func(q1, q2 Prod[A, A], h Eqv(q1, q2)) { MemRespects(x, h) }, u)
+    Quot.Lift(MemFn(x), func(q1, q2 Prod[A, A], h Eqv(q1, q2)) { MemRespects(x, h) }, u)
 }
 
 theorem MemMkLeft(x, y A) MemU(x, MkU(x, y)) { exact Or.Inl(Eq.Refl) }
@@ -298,15 +298,15 @@ We close this section with some hints as to why the quotient construction implie
 
 ```go
 theorem FunextQuot[A Type, B func(A) Type](f1, f2 func(x A) B(x), h forall(x A) f1(x) == f2(x)) f1 == f2 {
-	eqv := func(f, g func(x A) B(x)) { forall(x A) f(x) == g(x) }
-	app := func(q Quot(eqv), x A) {
-		Quot.Lift(func(k func(x A) B(x)) { k(x) }, func(k1, k2 func(x A) B(x), e eqv(k1, k2)) { e(x) }, q)
-	}
-	calc {
-		f1 == app(Quot.Mk(eqv, f1)) : Eq.Refl
-		_ == app(Quot.Mk(eqv, f2))  : CongrArg(app, Quot.Sound[r: eqv](h))
-		_ == f2                     : Eq.Refl
-	}
+    eqv := func(f, g func(x A) B(x)) { forall(x A) f(x) == g(x) }
+    app := func(q Quot(eqv), x A) {
+        Quot.Lift(func(k func(x A) B(x)) { k(x) }, func(k1, k2 func(x A) B(x), e eqv(k1, k2)) { e(x) }, q)
+    }
+    calc {
+        f1 == app(Quot.Mk(eqv, f1)) : Eq.Refl
+        _ == app(Quot.Mk(eqv, f2))  : CongrArg(app, Quot.Sound[r: eqv](h))
+        _ == f2                     : Eq.Refl
+    }
 }
 ```
 
@@ -316,7 +316,7 @@ To state the final axiom defined in the standard library, we need the type `None
 
 ```go
 type MyNonempty[A Type] inductive Prop {
-	Intro(x A)
+    Intro(x A)
 }
 ```
 
@@ -324,14 +324,14 @@ Because `Nonempty[A]` is a proposition and its constructor contains data, it can
 
 ```go
 theorem NonemptyIff[A Type]() Nonempty[A] <-> exists(x A) True {
-	constructor
-	{
-		intro h
-		cases h {
-		case Intro(x): exact {x, True.Intro}
-		}
-	}
-	{ intro {x, _}; exact Nonempty.Intro(x) }
+    constructor
+    {
+        intro h
+        cases h {
+        case Intro(x): exact {x, True.Intro}
+        }
+    }
+    { intro {x, _}; exact Nonempty.Intro(x) }
 }
 ```
 
@@ -370,7 +370,7 @@ The choice principle also erases the distinction between the property of being `
 import "std/classical"
 
 func InhabitedOfNonempty[A Type](h Nonempty[A]) Inhabited[A] {
-	{Default: classical.Choice(h)}
+    {Default: classical.Choice(h)}
 }
 ```
 
@@ -380,13 +380,13 @@ In the next section, we will see that `Propext`, `Funext`, and `Choice`, taken t
 import "std/classical"
 
 func Epsilon[A Type, _ Inhabited[A]](p func(A) Prop) A {
-	if h := exists(x A) p(x) { classical.Choose(h) } else { Inhabited.Default }
+    if h := exists(x A) p(x) { classical.Choose(h) } else { Inhabited.Default }
 }
 
 theorem EpsilonSpec[A Type, _ Inhabited[A]](p func(A) Prop, h exists(x A) p(x)) p(Epsilon(p)) {
-	unfold Epsilon
-	rewrite DitePos(_, _, _, h)
-	exact classical.ChooseSpec(h)
+    unfold Epsilon
+    rewrite DitePos(_, _, _, h)
+    exact classical.ChooseSpec(h)
 }
 ```
 
@@ -396,50 +396,50 @@ The law of the excluded middle states that `p || !p` holds for every proposition
 
 ```go
 import (
-	"std/classical"
-	"std/logic"
+    "std/classical"
+    "std/logic"
 )
 
 theorem Em(p Prop) p || !p {
-	var exU exists(x Prop) x == True || p = {True, Or.Inl(Eq.Refl)}
-	var exV exists(x Prop) x == False || p = {False, Or.Inl(Eq.Refl)}
-	u := classical.Choose(exU)
-	v := classical.Choose(exV)
-	var uDef u == True || p = classical.ChooseSpec(exU)
-	var vDef v == False || p = classical.ChooseSpec(exV)
-	var notUvOrP u != v || p = proof {
-		cases uDef {
-		case Inr(h): right; exact h
-		case Inl(hut):
-			cases vDef {
-			case Inr(h): right; exact h
-			case Inl(hvf):
-				left
-				intro huv
-				rewrite hut, hvf at huv
-				rewrite <-huv
-				exact True.Intro
-			}
-		}
-	}
-	var pImpliesUv p -> u == v = proof {
-		intro hp
-		var hpred func(x Prop) { x == True || p } == func(x Prop) { x == False || p } = proof {
-			funext x
-			exact logic.Propext(Iff{func(_ x == True || p) { Or.Inr(hp) }, func(_ x == False || p) { Or.Inr(hp) }})
-		}
-		exact ChooseEq(hpred, exU, exV)
-	}
-	cases notUvOrP {
-	case Inl(hne): right; exact logic.Mt(pImpliesUv, hne)
-	case Inr(h):   left; exact h
-	}
+    var exU exists(x Prop) x == True || p = {True, Or.Inl(Eq.Refl)}
+    var exV exists(x Prop) x == False || p = {False, Or.Inl(Eq.Refl)}
+    u := classical.Choose(exU)
+    v := classical.Choose(exV)
+    var uDef u == True || p = classical.ChooseSpec(exU)
+    var vDef v == False || p = classical.ChooseSpec(exV)
+    var notUvOrP u != v || p = proof {
+        cases uDef {
+        case Inr(h): right; exact h
+        case Inl(hut):
+            cases vDef {
+            case Inr(h): right; exact h
+            case Inl(hvf):
+                left
+                intro huv
+                rewrite hut, hvf at huv
+                rewrite <-huv
+                exact True.Intro
+            }
+        }
+    }
+    var pImpliesUv p -> u == v = proof {
+        intro hp
+        var hpred func(x Prop) { x == True || p } == func(x Prop) { x == False || p } = proof {
+            funext x
+            exact logic.Propext(Iff{func(_ x == True || p) { Or.Inr(hp) }, func(_ x == False || p) { Or.Inr(hp) }})
+        }
+        exact ChooseEq(hpred, exU, exV)
+    }
+    cases notUvOrP {
+    case Inl(hne): right; exact logic.Mt(pImpliesUv, hne)
+    case Inr(h):   left; exact h
+    }
 }
 
 theorem ChooseEq[u Level, X Sort(u), q1, q2 func(X) Prop](h q1 == q2, e1 exists(x X) q1(x), e2 exists(x X) q2(x)) classical.Choose(e1) == classical.Choose(e2) {
-	exact switch h {
-	case Refl: Eq.Refl
-	}
+    exact switch h {
+    case Refl: Eq.Refl
+    }
 }
 ```
 
@@ -453,15 +453,15 @@ Consequences of excluded middle include double-negation elimination, proof by ca
 
 ```go
 import (
-	"std/classical"
-	"std/logic"
+    "std/classical"
+    "std/logic"
 )
 
 theorem PropComplete(p Prop) p == True || p == False {
-	cases classical.Em(p) {
-	case Inl(ha): left; exact logic.Propext(Iff{func(_ p) { True.Intro }, func(_ True) { ha }})
-	case Inr(hn): right; exact logic.Propext(Iff{hn, func(h False) { switch h {} }})
-	}
+    cases classical.Em(p) {
+    case Inl(ha): left; exact logic.Propext(Iff{func(_ p) { True.Intro }, func(_ True) { ha }})
+    case Inr(hn): right; exact logic.Propext(Iff{hn, func(h False) { switch h {} }})
+    }
 }
 ```
 
@@ -473,14 +473,14 @@ As an example of classical reasoning, we use `Choose` to show that if a function
 import "std/classical"
 
 func Linv[A, B Type, _ Inhabited[A]](f func(A) B, y B) A {
-	if ex := exists(x A) f(x) == y { classical.Choose(ex) } else { Inhabited.Default }
+    if ex := exists(x A) f(x) == y { classical.Choose(ex) } else { Inhabited.Default }
 }
 
 theorem LinvComp[A, B Type, _ Inhabited[A]](f func(A) B, inj forall[x, y A]() f(x) == f(y) -> x == y, x A) Linv(f, f(x)) == x {
-	var ex exists(x1 A) f(x1) == f(x) = {x, Eq.Refl}
-	unfold Linv
-	rewrite DitePos(_, _, _, ex)
-	exact inj(classical.ChooseSpec(ex))
+    var ex exists(x1 A) f(x1) == f(x) = {x, Eq.Refl}
+    unfold Linv
+    rewrite DitePos(_, _, _, ex)
+    exact inj(classical.ChooseSpec(ex))
 }
 ```
 

@@ -12,17 +12,17 @@ Every natural number is either `Zero` or `Succ(x)`, and so you can define a func
 
 ```go
 func Sub1(n Nat) Nat {
-	switch n {
-	case Zero:    Zero
-	case Succ(x): x
-	}
+    switch n {
+    case Zero:    Zero
+    case Succ(x): x
+    }
 }
 
 func IsZero(n Nat) Bool {
-	switch n {
-	case Zero:    true
-	case Succ(_): false
-	}
+    switch n {
+    case Zero:    true
+    case Succ(_): false
+    }
 }
 
 theorem Sub1Zero() Sub1(0) == 0 { rfl }
@@ -37,10 +37,10 @@ Instead of `Zero` and `Succ`, we can use more familiar notation:
 
 ```go
 func Sub1(n Nat) Nat {
-	switch n {
-	case 0:     0
-	case x + 1: x
-	}
+    switch n {
+    case 0:     0
+    case x + 1: x
+    }
 }
 ```
 
@@ -52,16 +52,16 @@ import "std/option"
 var [A, B Type]
 
 func Swap(p Prod[A, B]) Prod[B, A] {
-	switch p {
-	case {a, b}: {b, a}
-	}
+    switch p {
+    case {a, b}: {b, a}
+    }
 }
 
 func Bar(o option.Option[Nat]) Nat {
-	switch o {
-	case Some(n): n + 1
-	case None:    0
-	}
+    switch o {
+    case Some(n): n + 1
+    case None:    0
+    }
 }
 ```
 
@@ -69,17 +69,17 @@ Here we use it not only to define a function, but also to carry out a proof by c
 
 ```go
 func Not(b Bool) Bool {
-	switch b {
-	case true:  false
-	case false: true
-	}
+    switch b {
+    case true:  false
+    case false: true
+    }
 }
 
 theorem NotNot(b Bool) Not(Not(b)) == b {
-	exact switch b {
-	case true:  Eq.Refl
-	case false: Eq.Refl
-	}
+    exact switch b {
+    case true:  Eq.Refl
+    case false: Eq.Refl
+    }
 }
 ```
 
@@ -87,16 +87,16 @@ Pattern matching can also be used to destruct inductively defined propositions. 
 
 ```go
 theorem AndSwap(p, q Prop, h p && q) q && p {
-	exact switch h {
-	case {h1, h2}: And{h2, h1}
-	}
+    exact switch h {
+    case {h1, h2}: And{h2, h1}
+    }
 }
 
 theorem OrSwap(p, q Prop, h p || q) q || p {
-	exact switch h {
-	case Inl(hp): Or.Inr(hp)
-	case Inr(hq): Or.Inl(hq)
-	}
+    exact switch h {
+    case Inl(hp): Or.Inr(hp)
+    case Inr(hq): Or.Inl(hq)
+    }
 }
 ```
 
@@ -104,11 +104,11 @@ In all these examples, pattern matching was used to carry out a single case dist
 
 ```go
 func Sub2(n Nat) Nat {
-	switch n {
-	case 0:     0
-	case 1:     0
-	case x + 2: x
-	}
+    switch n {
+    case 0:     0
+    case 1:     0
+    case x + 2: x
+    }
 }
 
 theorem Sub2Plus2(x Nat) Sub2(x + 2) == x { rfl }
@@ -122,10 +122,10 @@ Here is another example of nested pattern matching, on a proof:
 
 ```go
 theorem ExistsOr[A Type](p, q func(A) Prop, h exists(x A) p(x) || q(x)) (exists(x A) p(x)) || (exists(x A) q(x)) {
-	exact switch h {
-	case Intro(x, Inl(px)): Or.Inl(Exists.Intro(x, px))
-	case Intro(x, Inr(qx)): Or.Inr(Exists.Intro(x, qx))
-	}
+    exact switch h {
+    case Intro(x, Inl(px)): Or.Inl(Exists.Intro(x, px))
+    case Intro(x, Inr(qx)): Or.Inr(Exists.Intro(x, qx))
+    }
 }
 ```
 
@@ -133,20 +133,20 @@ A `switch` can process several values at once. The values and the patterns are s
 
 ```go
 func Foo(m, n Nat) Nat {
-	switch m, n {
-	case 0, _:         0
-	case _ + 1, 0:     1
-	case _ + 1, _ + 1: 2
-	}
+    switch m, n {
+    case 0, _:         0
+    case _ + 1, 0:     1
+    case _ + 1, _ + 1: 2
+    }
 }
 
 func Bar(xs, ys List[Nat]) Nat {
-	switch xs, ys {
-	case Nil, Nil:               0
-	case Cons(a, _), Nil:        a
-	case Nil, Cons(b, _):        b
-	case Cons(a, _), Cons(b, _): a + b
-	}
+    switch xs, ys {
+    case Nil, Nil:               0
+    case Cons(a, _), Nil:        a
+    case Nil, Cons(b, _):        b
+    case Cons(a, _), Cons(b, _): a + b
+    }
 }
 ```
 
@@ -154,10 +154,10 @@ In the following example, splitting occurs on only the first argument, even thou
 
 ```go
 func And2(a, b Bool) Bool {
-	switch a, b {
-	case true, x:  x
-	case false, _: false
-	}
+    switch a, b {
+    case true, x:  x
+    case false, _: false
+    }
 }
 ```
 
@@ -169,11 +169,11 @@ Consider one of the examples from the last section. An alternative presentation 
 
 ```go
 func Foo(m, n Nat) Nat {
-	switch m, n {
-	case 0, _: 0
-	case _, 0: 1
-	default:   2
-	}
+    switch m, n {
+    case 0, _: 0
+    case _, 0: 1
+    default:   2
+    }
 }
 
 theorem Foo00() Foo(0, 0) == 0 { rfl }
@@ -192,21 +192,21 @@ We can also use the type `Option[A]` to simulate incomplete patterns. The idea i
 import . "std/option"
 
 func F1(m, n Nat) Nat {
-	switch m, n {
-	case 0, _: 1
-	case _, 0: 2
-	default:   Inhabited.Default // the "incomplete" case
-	}
+    switch m, n {
+    case 0, _: 1
+    case _, 0: 2
+    default:   Inhabited.Default // the "incomplete" case
+    }
 }
 
 theorem F1Default(a, b Nat) F1(a+1, b+1) == Inhabited.Default { rfl }
 
 func F2(m, n Nat) Option[Nat] {
-	switch m, n {
-	case 0, _: Some(1)
-	case _, 0: Some(2)
-	default:   None // the "incomplete" case
-	}
+    switch m, n {
+    case 0, _: Some(1)
+    case _, 0: Some(2)
+    default:   None // the "incomplete" case
+    }
 }
 
 theorem F2None(a, b Nat) F2(a+1, b+1) == Option.None { rfl }
@@ -217,13 +217,13 @@ If you leave out any of the cases in a definition, the error message will let yo
 <!-- errors -->
 ```go
 func Bar(n Nat, xs List[Nat], c Bool) Nat {
-	switch n, xs, c { // ERROR "missing case 0, {}, true"
-	case 0, _, false:          0
-	case 0, Cons(b, _), _:     b
-	case a + 1, Nil, false:    a
-	case a + 1, Nil, true:     a + 1
-	case a + 1, Cons(b, _), _: a + b
-	}
+    switch n, xs, c { // ERROR "missing case 0, {}, true"
+    case 0, _, false:          0
+    case 0, Cons(b, _), _:     b
+    case a + 1, Nil, false:    a
+    case a + 1, Nil, true:     a + 1
+    case a + 1, Cons(b, _), _: a + b
+    }
 }
 ```
 
@@ -239,27 +239,27 @@ The body of a function `f` can involve recursive calls to `f`. In this section, 
 
 ```go
 func add(m, n Nat) Nat {
-	switch n {
-	case Zero:    m
-	case Succ(k): Succ(add(m, k))
-	}
+    switch n {
+    case Zero:    m
+    case Succ(k): Succ(add(m, k))
+    }
 }
 
 theorem AddZero(m Nat) add(m, Zero) == m { rfl }
 theorem AddSucc(m, n Nat) add(m, Succ(n)) == Nat.Succ(add(m, n)) { rfl }
 
 theorem ZeroAdd(n Nat) add(Zero, n) == n {
-	exact switch n {
-	case Zero:    Eq.Refl
-	case Succ(k): CongrArg(Nat.Succ, ZeroAdd(k))
-	}
+    exact switch n {
+    case Zero:    Eq.Refl
+    case Succ(k): CongrArg(Nat.Succ, ZeroAdd(k))
+    }
 }
 
 func mul(n, m Nat) Nat {
-	switch m {
-	case Zero:    Zero
-	case Succ(k): add(mul(n, k), n)
-	}
+    switch m {
+    case Zero:    Zero
+    case Succ(k): add(mul(n, k), n)
+    }
 }
 ```
 
@@ -270,10 +270,10 @@ The example above shows that the defining equations for `add` hold definitionall
 <!-- continue -->
 ```go
 theorem ZeroAddSimp(n Nat) add(0, n) == n {
-	induction n {
-	case Zero:        simp add
-	case Succ(k, ih): simp add, ih
-	}
+    induction n {
+    case Zero:        simp add
+    case Succ(k, ih): simp add, ih
+    }
 }
 ```
 
@@ -281,11 +281,11 @@ A more interesting example of structural recursion is given by the Fibonacci fun
 
 ```go
 func Fib(n Nat) Nat {
-	switch n {
-	case 0:     1
-	case 1:     1
-	case n + 2: Fib(n + 1) + Fib(n)
-	}
+    switch n {
+    case 0:     1
+    case 1:     1
+    case n + 2: Fib(n + 1) + Fib(n)
+    }
 }
 
 theorem FibSucc(n Nat) Fib(n + 2) == Fib(n+1) + Fib(n) { rfl }
@@ -313,20 +313,20 @@ Another good example of a recursive definition is the function that appends list
 var [A Type]
 
 func Append(xs, ys List[A]) List[A] {
-	switch xs {
-	case Nil:        ys
-	case Cons(a, t): Cons(a, Append(t, ys))
-	}
+    switch xs {
+    case Nil:        ys
+    case Cons(a, t): Cons(a, Append(t, ys))
+    }
 }
 
 theorem AppendExample() Append(List[Nat]{1, 2, 3}, {4, 5}) == {1, 2, 3, 4, 5} { rfl }
 
 func ListAdd[_ Add[A]](xs, ys List[A]) List[A] {
-	switch xs, ys {
-	case Nil, _:                 Nil
-	case _, Nil:                 Nil
-	case Cons(a, s), Cons(b, t): Cons(a+b, ListAdd(s, t))
-	}
+    switch xs, ys {
+    case Nil, _:                 Nil
+    case _, Nil:                 Nil
+    case Cons(a, s), Cons(b, t): Cons(a+b, ListAdd(s, t))
+    }
 }
 
 #eval ListAdd(List[Nat]{1, 2, 3}, {4, 5, 6, 6, 9, 10}) // {5, 7, 9}
@@ -344,10 +344,10 @@ import _ "std/list"
 var [A Type]
 
 func replicateLoop(a A, n Nat, xs List[A]) List[A] {
-	switch n {
-	case 0:     xs
-	case n + 1: replicateLoop(a, n, Cons(a, xs))
-	}
+    switch n {
+    case 0:     xs
+    case n + 1: replicateLoop(a, n, Cons(a, xs))
+    }
 }
 
 func Replicate(n Nat, a A) List[A] { replicateLoop(a, n, Nil) }
@@ -360,13 +360,13 @@ To prove a property of `Replicate` by induction, we first prove a more general o
 <!-- continue -->
 ```go
 theorem lengthLoop(a A, n Nat, xs List[A]) replicateLoop(a, n, xs).Length() == n + xs.Length() {
-	induction n generalizing xs {
-	case Zero: simp replicateLoop
-	case Succ(k, ih):
-		unfold replicateLoop
-		rewrite ih
-		simp
-	}
+    induction n generalizing xs {
+    case Zero: simp replicateLoop
+    case Succ(k, ih):
+        unfold replicateLoop
+        rewrite ih
+        simp
+    }
 }
 
 theorem LengthReplicate(n Nat, a A) Replicate(n, a).Length() == n { exact lengthLoop(a, n, Nil) }
@@ -404,11 +404,11 @@ Here is division on the natural numbers, defined by hand:
 theorem DivLemma[x, y Nat](h 0 < y && y <= x) x - y < x { omega }
 
 func DivF(x Nat, f func(x1 Nat, h x1 < x) Nat -> Nat, y Nat) Nat {
-	if h := 0 < y && y <= x { f(x-y, DivLemma(h), y) + 1 } else { 0 }
+    if h := 0 < y && y <= x { f(x-y, DivLemma(h), y) + 1 } else { 0 }
 }
 
 func DivFix(x, y Nat) Nat {
-	NatLtWf().Fix[C: func(_ Nat) { Nat -> Nat }](DivF, x, y)
+    NatLtWf().Fix[C: func(_ Nat) { Nat -> Nat }](DivF, x, y)
 }
 
 #eval DivFix(8, 2) // 4
@@ -420,7 +420,7 @@ The clause `decreasing` makes definitions like this more convenient. It stands a
 
 ```go
 func Div(x, y Nat) Nat decreasing x {
-	if h := 0 < y && y <= x { Div(x-y, y) + 1 } else { 0 }
+    if h := 0 < y && y <= x { Div(x-y, y) + 1 } else { 0 }
 }
 
 #eval Div(8, 2) // 4
@@ -431,11 +431,11 @@ For the recursive call, Mathkick has to prove `x - y < x`. It does so by itself,
 <!-- errors -->
 ```go
 func NatToBin(n Nat) List[Nat] {
-	switch n {
-	case 0:     {0}
-	case 1:     {1}
-	case n + 2: Cons(n%2, NatToBin((n + 2)/2)) // ERROR "cannot prove termination of NatToBin: in this call, \(n \+ 2\)/2 is not structurally smaller than n"
-	}
+    switch n {
+    case 0:     {0}
+    case 1:     {1}
+    case n + 2: Cons(n%2, NatToBin((n + 2)/2)) // ERROR "cannot prove termination of NatToBin: in this call, \(n \+ 2\)/2 is not structurally smaller than n"
+    }
 }
 ```
 
@@ -444,12 +444,12 @@ A definition by well-founded recursion comes with its equation as well, and you 
 <!-- continue -->
 ```go
 func Div(x, y Nat) Nat decreasing x {
-	if h := 0 < y && y <= x { Div(x-y, y) + 1 } else { 0 }
+    if h := 0 < y && y <= x { Div(x-y, y) + 1 } else { 0 }
 }
 
 theorem DivEq(x, y Nat, h 0 < y && y <= x) Div(x, y) == Div(x-y, y) + 1 {
-	unfold Div
-	simp h
+    unfold Div
+    simp h
 }
 ```
 
@@ -459,11 +459,11 @@ The following example is similar: it converts any natural number to a binary exp
 import _ "std/list"
 
 func NatToBin(n Nat) List[Nat] decreasing n {
-	switch n {
-	case 0:     {0}
-	case 1:     {1}
-	case n + 2: NatToBin((n + 2) / 2).Append({n % 2})
-	}
+    switch n {
+    case 0:     {0}
+    case 1:     {1}
+    case n + 2: NatToBin((n + 2) / 2).Append({n % 2})
+    }
 }
 
 #eval NatToBin(1234567) // {1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1}
@@ -473,11 +473,11 @@ As another example, we observe that Ackermann's function can be defined directly
 
 ```go
 func Ack(x, y Nat) Nat decreasing {x, y} {
-	switch x, y {
-	case 0, y:         y + 1
-	case x + 1, 0:     Ack(x, 1)
-	case x + 1, y + 1: Ack(x, Ack(x+1, y))
-	}
+    switch x, y {
+    case 0, y:         y + 1
+    case x + 1, 0:     Ack(x, 1)
+    case x + 1, y + 1: Ack(x, Ack(x+1, y))
+    }
 }
 
 #eval Ack(3, 5) // 253
@@ -487,7 +487,7 @@ The measure can be any expression. In the following example, `i` grows, and we p
 
 ```go
 func SumUpTo(n, i Nat) Nat decreasing n - i {
-	if h := i < n { i + SumUpTo(n, i+1) } else { 0 }
+    if h := i < n { i + SumUpTo(n, i+1) } else { 0 }
 }
 
 #eval SumUpTo(11, 0) // 55
@@ -499,7 +499,7 @@ If the default proof fails, you can provide your own, in a `proof` block after t
 theorem DivLemma[x, y Nat](h 0 < y && y <= x) x - y < x { omega }
 
 func Div(x, y Nat) Nat decreasing x proof { apply DivLemma; assumption } {
-	if h := 0 < y && y <= x { Div(x-y, y) + 1 } else { 0 }
+    if h := 0 < y && y <= x { Div(x-y, y) + 1 } else { 0 }
 }
 ```
 
@@ -508,7 +508,7 @@ A proof by `sorry` instructs Mathkick to "trust" us that the function terminates
 <!-- errors -->
 ```go
 theorem Unsound(x Nat) False decreasing x proof { sorry } { // WARNING "sorry"
-	exact Unsound(x + 1)
+    exact Unsound(x + 1)
 }
 
 #axioms Unsound // Unsound depends on axioms: SorryAx
@@ -526,24 +526,24 @@ Proofs about functions typically follow the recursive structure of the function 
 
 ```go
 func Ack(x, y Nat) Nat decreasing {x, y} {
-	switch x, y {
-	case 0, y:         y + 1
-	case x + 1, 0:     Ack(x, 1)
-	case x + 1, y + 1: Ack(x, Ack(x+1, y))
-	}
+    switch x, y {
+    case 0, y:         y + 1
+    case x + 1, 0:     Ack(x, 1)
+    case x + 1, y + 1: Ack(x, Ack(x+1, y))
+    }
 }
 
 theorem AckGtZero(x, y Nat) Ack(x, y) > 0 {
-	induction x generalizing y {
-	case Zero:
-		unfold Ack
-		omega
-	case Succ(x, ih):
-		cases y {
-		case Zero:    unfold Ack; exact ih(1)
-		case Succ(y): unfold Ack; exact ih(_)
-		}
-	}
+    induction x generalizing y {
+    case Zero:
+        unfold Ack
+        omega
+    case Succ(x, ih):
+        cases y {
+        case Zero:    unfold Ack; exact ih(1)
+        case Succ(y): unfold Ack; exact ih(_)
+        }
+    }
 }
 ```
 
@@ -552,11 +552,11 @@ A theorem can also call itself, in the same way as the function does, with the s
 <!-- continue -->
 ```go
 theorem AckPos(x, y Nat) Ack(x, y) > 0 decreasing {x, y} {
-	exact switch x, y {
-	case 0, y:         proof { unfold Ack; omega }
-	case x + 1, 0:     proof { unfold Ack; exact AckPos(x, 1) }
-	case x + 1, y + 1: proof { unfold Ack; exact AckPos(x, Ack(x+1, y)) }
-	}
+    exact switch x, y {
+    case 0, y:         proof { unfold Ack; omega }
+    case x + 1, 0:     proof { unfold Ack; exact AckPos(x, 1) }
+    case x + 1, y + 1: proof { unfold Ack; exact AckPos(x, Ack(x+1, y)) }
+    }
 }
 ```
 
@@ -564,22 +564,22 @@ For functions that are not recursive, it is enough to consider all cases. This f
 
 ```go
 func F(b1, b2, b3, b4, b5 Bool) Bool {
-	switch b1, b2, b3, b4, b5 {
-	case true, _, _, _, _: true
-	case _, true, _, _, _: true
-	case _, _, true, _, _: true
-	case _, _, _, true, _: true
-	case _, _, _, _, x:    x
-	}
+    switch b1, b2, b3, b4, b5 {
+    case true, _, _, _, _: true
+    case _, true, _, _, _: true
+    case _, _, true, _, _: true
+    case _, _, _, true, _: true
+    case _, _, _, _, x:    x
+    }
 }
 
 theorem FOr(b1, b2, b3, b4, b5 Bool) F(b1, b2, b3, b4, b5) == or(b1, or(b2, or(b3, or(b4, b5)))) {
-	cases b1
-	all { cases b2 }
-	all { cases b3 }
-	all { cases b4 }
-	all { cases b5 }
-	all { rfl }
+    cases b1
+    all { cases b2 }
+    all { cases b3 }
+    all { cases b4 }
+    all { cases b5 }
+    all { rfl }
 }
 ```
 
@@ -589,30 +589,30 @@ Functions can be mutually recursive. Since declarations may come in any order, n
 
 ```go
 func Even(n Nat) Bool {
-	switch n {
-	case 0:     true
-	case n + 1: Odd(n)
-	}
+    switch n {
+    case 0:     true
+    case n + 1: Odd(n)
+    }
 }
 
 func Odd(n Nat) Bool {
-	switch n {
-	case 0:     false
-	case n + 1: Even(n)
-	}
+    switch n {
+    case 0:     false
+    case n + 1: Even(n)
+    }
 }
 
 theorem EvenSucc(a Nat) Even(a + 1) == Odd(a) { simp Even }
 theorem OddSucc(a Nat) Odd(a + 1) == Even(a) { simp Odd }
 
 theorem EvenEqNotOdd(a Nat) Even(a) == not(Odd(a)) {
-	induction a {
-	case Zero: rfl
-	case Succ(k, ih):
-		rewrite EvenSucc, OddSucc, ih
-		cases Odd(k)
-		all { rfl }
-	}
+    induction a {
+    case Zero: rfl
+    case Succ(k, ih):
+        rewrite EvenSucc, OddSucc, ih
+        cases Odd(k)
+        all { rfl }
+    }
 }
 ```
 
@@ -622,29 +622,29 @@ Now consider the mutually defined predicates from the last chapter. They have th
 
 ```go
 type Even inductive(n Nat) Prop {
-	Zero           : Even(0)
-	Succ(h Odd(n)) : Even(n + 1)
+    Zero           : Even(0)
+    Succ(h Odd(n)) : Even(n + 1)
 }
 
 type Odd inductive(n Nat) Prop {
-	Succ(h Even(n)) : Odd(n + 1)
+    Succ(h Even(n)) : Odd(n + 1)
 }
 
 theorem NotOddZero() !Odd(0) {
-	intro h
-	cases h
+    intro h
+    cases h
 }
 
 theorem EvenOfOddSucc(n Nat, h Odd(n + 1)) Even(n) {
-	cases h {
-	case Succ(h): exact h
-	}
+    cases h {
+    case Succ(h): exact h
+    }
 }
 
 theorem OddOfEvenSucc(n Nat, h Even(n + 1)) Odd(n) {
-	cases h {
-	case Succ(h): exact h
-	}
+    cases h {
+    case Succ(h): exact h
+    }
 }
 ```
 
@@ -654,22 +654,22 @@ For another example, suppose we use a nested inductive type to define a set of t
 
 ```go
 type Term inductive {
-	Const(name String)
-	App(f String, args List[Term])
+    Const(name String)
+    App(f String, args List[Term])
 }
 
 func (t Term) NumConsts() Nat {
-	switch t {
-	case Const(_):   1
-	case App(_, cs): cs.NumConsts()
-	}
+    switch t {
+    case Const(_):   1
+    case App(_, cs): cs.NumConsts()
+    }
 }
 
 func (cs Term.List) NumConsts() Nat {
-	switch cs {
-	case Nil:         0
-	case Cons(c, cs): c.NumConsts() + cs.NumConsts()
-	}
+    switch cs {
+    case Nil:         0
+    case Cons(c, cs): c.NumConsts() + cs.NumConsts()
+    }
 }
 
 func Sample() Term { Term.App("f", {Term.App("g", {Term.Const("x")}), Term.Const("y")}) }
@@ -682,33 +682,33 @@ As a final example, we define a function `ReplaceConst` that replaces a constant
 <!-- continue -->
 ```go
 func (t Term) ReplaceConst(a, b String) Term {
-	switch t {
-	case Const(c):   Term.Const(if a == c { b } else { c })
-	case App(f, cs): Term.App(f, cs.ReplaceConst(a, b))
-	}
+    switch t {
+    case Const(c):   Term.Const(if a == c { b } else { c })
+    case App(f, cs): Term.App(f, cs.ReplaceConst(a, b))
+    }
 }
 
 func (cs Term.List) ReplaceConst(a, b String) Term.List {
-	switch cs {
-	case Nil:         Nil
-	case Cons(c, cs): Cons(c.ReplaceConst(a, b), cs.ReplaceConst(a, b))
-	}
+    switch cs {
+    case Nil:         Nil
+    case Cons(c, cs): Cons(c.ReplaceConst(a, b), cs.ReplaceConst(a, b))
+    }
 }
 
 theorem (e Term) SameNumConsts(a, b String) e.ReplaceConst(a, b).NumConsts() == e.NumConsts() {
-	cases e {
-	case Const(c):   rfl
-	case App(f, cs): unfold Term.ReplaceConst, Term.NumConsts; exact cs.SameNumConsts(a, b)
-	}
+    cases e {
+    case Const(c):   rfl
+    case App(f, cs): unfold Term.ReplaceConst, Term.NumConsts; exact cs.SameNumConsts(a, b)
+    }
 }
 
 theorem (es Term.List) SameNumConsts(a, b String) es.ReplaceConst(a, b).NumConsts() == es.NumConsts() {
-	cases es {
-	case Nil: rfl
-	case Cons(c, cs):
-		unfold Term.List.ReplaceConst, Term.List.NumConsts
-		rewrite c.SameNumConsts(a, b), cs.SameNumConsts(a, b)
-	}
+    cases es {
+    case Nil: rfl
+    case Cons(c, cs):
+        unfold Term.List.ReplaceConst, Term.List.NumConsts
+        rewrite c.SameNumConsts(a, b), cs.SameNumConsts(a, b)
+    }
 }
 ```
 
@@ -722,21 +722,21 @@ One solution is to define an auxiliary function:
 
 ```go
 type Vect[A Type] inductive(n Nat) {
-	Nil                      : Vect[A](0)
-	Cons(a A, as Vect[A](n)) : Vect[A](n + 1)
+    Nil                      : Vect[A](0)
+    Cons(a A, as Vect[A](n)) : Vect[A](n + 1)
 }
 
 var [A, B, C Type, n Nat]
 
 func TailAux[m Nat](v Vect[A](m), h m == n + 1) Vect[A](n) {
-	Vect.CasesOn[motive: func(x Nat, _ Vect[A](x)) { x == n + 1 -> Vect[A](n) }](
-		v,
-		func(h 0 == n + 1) { Nat.NoConfusion(h) },
-		func[k Nat](a A, as Vect[A](k), h k + 1 == n + 1) {
-			Nat.NoConfusion(h, func(h1 k == n) { Cast(CongrArg(Vect[A], h1), as) })
-		},
-		h,
-	)
+    Vect.CasesOn[motive: func(x Nat, _ Vect[A](x)) { x == n + 1 -> Vect[A](n) }](
+        v,
+        func(h 0 == n + 1) { Nat.NoConfusion(h) },
+        func[k Nat](a A, as Vect[A](k), h k + 1 == n + 1) {
+            Nat.NoConfusion(h, func(h1 k == n) { Cast(CongrArg(Vect[A], h1), as) })
+        },
+        h,
+    )
 }
 ```
 
@@ -747,35 +747,35 @@ The function `Tail` is, however, easy to define using `switch`, which generates 
 <!-- continue -->
 ```go
 func (v Vect[A](n + 1)) Head() A {
-	switch v {
-	case Cons(a, _): a
-	}
+    switch v {
+    case Cons(a, _): a
+    }
 }
 
 func (v Vect[A](n + 1)) Tail() Vect[A](n) {
-	switch v {
-	case Cons(_, as): as
-	}
+    switch v {
+    case Cons(_, as): as
+    }
 }
 
 theorem (v Vect[A](n + 1)) Eta() Vect.Cons(v.Head(), v.Tail()) == v {
-	exact switch v {
-	case Cons(_, _): Eq.Refl
-	}
+    exact switch v {
+    case Cons(_, _): Eq.Refl
+    }
 }
 
 func (v Vect[A](n)) Map(f func(A, B) C, w Vect[B](n)) Vect[C](n) {
-	switch v, w {
-	case Nil, Nil:                 Nil
-	case Cons(a, as), Cons(b, bs): Cons(f(a, b), as.Map(f, bs))
-	}
+    switch v, w {
+    case Nil, Nil:                 Nil
+    case Cons(a, as), Cons(b, bs): Cons(f(a, b), as.Map(f, bs))
+    }
 }
 
 func (v Vect[A](n)) Zip(w Vect[B](n)) Vect[Prod[A, B]](n) {
-	switch v, w {
-	case Nil, Nil:                 Nil
-	case Cons(a, as), Cons(b, bs): Cons({a, b}, as.Zip(bs))
-	}
+    switch v, w {
+    case Nil, Nil:                 Nil
+    case Cons(a, as), Cons(b, bs): Cons({a, b}, as.Zip(bs))
+    }
 }
 ```
 
@@ -789,13 +789,13 @@ The index of a type does not even need to be a variable or a constructor. In the
 
 ```go
 type ImageOf[A, B Type, f func(A) B] inductive(b B) {
-	Imf(a A) : ImageOf[A, B, f](f(a))
+    Imf(a A) : ImageOf[A, B, f](f(a))
 }
 
 func Inverse[A, B Type, f func(A) B](b B, im ImageOf[A, B, f](b)) A {
-	switch im {
-	case Imf(a): a
-	}
+    switch im {
+    case Imf(a): a
+    }
 }
 ```
 
@@ -807,32 +807,32 @@ So far, the `switch` was the whole body of a function. But it can be used anywhe
 
 ```go
 func IsNotZero(m Nat) Bool {
-	switch m {
-	case 0:     false
-	case _ + 1: true
-	}
+    switch m {
+    case 0:     false
+    case _ + 1: true
+    }
 }
 
 func Filter[A Type](p func(A) Bool, xs List[A]) List[A] {
-	switch xs {
-	case Nil: Nil
-	case Cons(a, as):
-		switch p(a) {
-		case true:  Cons(a, Filter(p, as))
-		case false: Filter(p, as)
-		}
-	}
+    switch xs {
+    case Nil: Nil
+    case Cons(a, as):
+        switch p(a) {
+        case true:  Cons(a, Filter(p, as))
+        case false: Filter(p, as)
+        }
+    }
 }
 
 #eval Filter(IsNotZero, {1, 0, 0, 3, 0}) // {1, 3}
 
 func Foo(n Nat, b, c Bool) Nat {
-	5 + switch n - 5, and(b, c) {
-	case 0, true:      0
-	case m + 1, true:  m + 7
-	case 0, false:     5
-	case m + 1, false: m + 3
-	}
+    5 + switch n - 5, and(b, c) {
+    case 0, true:      0
+    case m + 1, true:  m + 7
+    case 0, false:     5
+    case m + 1, false: m + 3
+    }
 }
 
 #eval Foo(7, true, false) // 9
@@ -842,14 +842,14 @@ A `switch` with a single case can be written as an assignment. These two definit
 
 ```go
 func Bar1(p Prod[Nat, Nat]) Nat {
-	switch p {
-	case {m, n}: m + n
-	}
+    switch p {
+    case {m, n}: m + n
+    }
 }
 
 func Bar2(p Prod[Nat, Nat]) Nat {
-	m, n := p
-	m + n
+    m, n := p
+    m + n
 }
 ```
 
@@ -859,20 +859,20 @@ These variations are equally useful for destructing propositions:
 var p, q func(Nat) Prop
 
 theorem Exists1(h1 exists(x Nat) p(x), h2 exists(y Nat) q(y)) exists(x, y Nat) p(x) && q(y) {
-	exact switch h1, h2 {
-	case {x, px}, {y, qy}: {x, y, px, qy}
-	}
+    exact switch h1, h2 {
+    case {x, px}, {y, qy}: {x, y, px, qy}
+    }
 }
 
 theorem Exists2(h1 exists(x Nat) p(x), h2 exists(y Nat) q(y)) exists(x, y Nat) p(x) && q(y) {
-	x, px := h1
-	y, qy := h2
-	exact {x, y, px, qy}
+    x, px := h1
+    y, qy := h2
+    exact {x, y, px, qy}
 }
 
 theorem Exists3() (exists(x Nat) p(x)) -> (exists(y Nat) q(y)) -> exists(x, y Nat) p(x) && q(y) {
-	intro {x, px}, {y, qy}
-	exact {x, y, px, qy}
+    intro {x, px}, {y, qy}
+    exact {x, y, px, qy}
 }
 ```
 
@@ -892,14 +892,14 @@ Consider the following type of arithmetic expressions. The idea is that `Var(n)`
 
 ```go
 type Expr inductive {
-	Const(n Nat)
-	Var(n Nat)
-	Plus(a, b Expr)
-	Times(a, b Expr)
+    Const(n Nat)
+    Var(n Nat)
+    Plus(a, b Expr)
+    Times(a, b Expr)
 }
 
 func SampleExpr() Expr {
-	Expr.Plus(Expr.Times(Expr.Var(0), Expr.Const(7)), Expr.Times(Expr.Const(2), Expr.Var(1)))
+    Expr.Plus(Expr.Times(Expr.Var(0), Expr.Const(7)), Expr.Times(Expr.Const(2), Expr.Var(1)))
 }
 ```
 

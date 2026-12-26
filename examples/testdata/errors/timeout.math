@@ -4,10 +4,10 @@
 // and the rest of the package is not checked.
 
 func count(n Nat) Nat {
-	switch n {
-	case 0:     0
-	case k + 1: count(k)
-	}
+    switch n {
+    case 0:     0
+    case k + 1: count(k)
+    }
 }
 
 theorem Small() count(3) == 0 { rfl }

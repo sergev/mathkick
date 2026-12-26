@@ -12,7 +12,7 @@ A `struct` declaration is essentially a "front end" for defining inductive data 
 
 ```go
 type Point[A Type] struct {
-	x, y A
+    x, y A
 }
 
 #check Point    // Point[A Type]() Type
@@ -51,7 +51,7 @@ The dot notation is convenient not just for accessing the fields of a record, bu
 
 ```go
 type Point[A Type] struct {
-	x, y A
+    x, y A
 }
 
 func (p Point[Nat]) Add(q Point[Nat]) Point[Nat] { {p.x + q.x, p.y + q.y} }
@@ -83,7 +83,7 @@ We have been listing the values of all fields to create elements of a structure 
 
 ```go
 type Point[A Type] struct {
-	x, y A
+    x, y A
 }
 
 #check Point[Nat]{10, 20}       // Point.Mk(10, 20) : Point[Nat]
@@ -98,7 +98,7 @@ Unlike in Go, you have to give a value to every field: a type may have no "zero"
 <!-- errors -->
 ```go
 type Point[A Type] struct {
-	x, y A
+    x, y A
 }
 
 func P() Point[Nat] { {x: 10} } // ERROR "missing field y in Point\[Nat\]"
@@ -108,7 +108,7 @@ func P() Point[Nat] { {x: 10} } // ERROR "missing field y in Point\[Nat\]"
 
 ```go
 type Point[A Type] struct {
-	x, y A
+    x, y A
 }
 
 func P() Point[Nat] { {x: 1, y: 2} }
@@ -130,8 +130,8 @@ The fields of a structure can depend on earlier ones. In particular, a field can
 
 ```go
 type Interval struct {
-	low, high Nat
-	valid     low <= high
+    low, high Nat
+    valid     low <= high
 }
 
 func (i Interval) Size() Nat { i.high - i.low }
@@ -141,9 +141,9 @@ func Teens() Interval { {13, 19, proof { decide }} }
 #eval Teens.Size() // 6
 
 theorem LowAddSize(i Interval) i.low + i.Size() == i.high {
-	h := i.valid
-	unfold Interval.Size
-	omega
+    h := i.valid
+    unfold Interval.Size
+    omega
 }
 ```
 
@@ -153,18 +153,18 @@ We can *extend* existing structures by adding new fields. This feature allows us
 
 ```go
 type Point[A Type] struct {
-	x, y A
+    x, y A
 }
 
 type Color inductive {
-	Red
-	Green
-	Blue
+    Red
+    Green
+    Blue
 }
 
 type ColorPoint[A Type] struct {
-	Point[A]
-	c Color
+    Point[A]
+    c Color
 }
 
 func Cp() ColorPoint[Nat] { {Point: {1, 2}, c: Color.Red} }
@@ -179,23 +179,23 @@ In the next example, we define a structure using multiple inheritance, and then 
 
 ```go
 type Point3[A Type] struct {
-	x, y, z A
+    x, y, z A
 }
 
 type RGBValue struct {
-	red, green, blue Nat
+    red, green, blue Nat
 }
 
 type RedGreenPoint[A Type] struct {
-	Point3[A]
-	RGBValue
-	noBlue blue == 0
+    Point3[A]
+    RGBValue
+    noBlue blue == 0
 }
 
 func P() Point3[Nat] { {10, 10, 20} }
 
 func Rgp() RedGreenPoint[Nat] {
-	{Point3: P, RGBValue: {200, 40, 0}, noBlue: Eq.Refl}
+    {Point3: P, RGBValue: {200, 40, 0}, noBlue: Eq.Refl}
 }
 
 theorem RgpX() Rgp.x == 10 { rfl }

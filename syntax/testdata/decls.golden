@@ -13,21 +13,21 @@ SourceFile @1:1-71:1
               Path: "std/nat"
     - ImportDecl @4:1-8:2
         Specs:
-          - ImportSpec @5:2-5:13
-              Name: NamedImport @5:2-5:3
-                Name: n @5:2
-              PathPos: 5:4
+          - ImportSpec @5:5-5:16
+              Name: NamedImport @5:5-5:6
+                Name: n @5:5
+              PathPos: 5:7
               PathText: "\"std/nat\""
               Path: "std/nat"
-          - ImportSpec @6:2-6:15
-              Name: DotImport @6:2-6:3
-              PathPos: 6:4
+          - ImportSpec @6:5-6:18
+              Name: DotImport @6:5-6:6
+              PathPos: 6:7
               PathText: "\"std/logic\""
               Path: "std/logic"
-          - ImportSpec @7:2-7:14
-              Name: NamedImport @7:2-7:3
-                Name: _ @7:2
-              PathPos: 7:4
+          - ImportSpec @7:5-7:17
+              Name: NamedImport @7:5-7:6
+                Name: _ @7:5
+              PathPos: 7:7
               PathText: "\"std/inst\""
               Path: "std/inst"
         Grouped: true
@@ -51,24 +51,24 @@ SourceFile @1:1-71:1
                     Level: true
     - VarDecl @12:1-15:2
         Specs:
-          - ExplicitVar @13:2-13:16
+          - ExplicitVar @13:5-13:19
               Names:
-                - xs @13:2
-                - ys @13:6
-              Type: Bracket @13:9-13:16
-                X: Name @13:9-13:13
+                - xs @13:5
+                - ys @13:9
+              Type: Bracket @13:12-13:19
+                X: Name @13:12-13:16
                   Name: "List"
-                Lbrack: 13:13
+                Lbrack: 13:16
                 Args:
                   - TypeArg
-                      Value: Name @13:14-13:15
+                      Value: Name @13:17-13:18
                         Name: "A"
-          - ImplicitVar @14:2-14:12
+          - ImplicitVar @14:5-14:15
               Params:
                 - ParamDecl
                     Names:
-                      - M @14:3
-                    Type: Name @14:5-14:11
+                      - M @14:6
+                    Type: Name @14:8-14:14
                       Name: "Monoid"
         Grouped: true
     - FuncDecl @18:1-21:2
@@ -96,7 +96,7 @@ SourceFile @1:1-71:1
           Measure: Name @19:35-19:36
             Name: "n"
         Body: Block @19:37-21:2
-          Value: Name @20:2-20:3
+          Value: Name @20:5-20:6
             Name: "m"
     - FuncDecl @23:1-23:37
         Recv: Receiver
@@ -219,67 +219,67 @@ SourceFile @1:1-71:1
                   Name: "Nat"
           Rparen: 33:33
           Ctors:
-            - Ctor @34:2-34:37
-                Name: Nil @34:2
+            - Ctor @34:5-34:40
+                Name: Nil @34:5
                 Rbrack: 0:0
                 Rparen: 0:0
-                Result: Call @34:28-34:37
-                  Fun: Bracket @34:28-34:34
-                    X: Name @34:28-34:31
+                Result: Call @34:31-34:40
+                  Fun: Bracket @34:31-34:37
+                    X: Name @34:31-34:34
                       Name: "Vec"
-                    Lbrack: 34:31
+                    Lbrack: 34:34
                     Args:
                       - TypeArg
-                          Value: Name @34:32-34:33
+                          Value: Name @34:35-34:36
                             Name: "A"
-                  Lparen: 34:34
+                  Lparen: 34:37
                   Args:
-                    - IntLit @34:35-34:36
+                    - IntLit @34:38-34:39
                         Text: "0"
                         Value: 0
-            - Ctor @35:2-35:41
-                Name: Cons @35:2
+            - Ctor @35:5-35:44
+                Name: Cons @35:5
                 Rbrack: 0:0
                 Fields:
                   - ParamDecl
                       Names:
-                        - x @35:7
-                      Type: Name @35:9-35:10
+                        - x @35:10
+                      Type: Name @35:12-35:13
                         Name: "A"
                   - ParamDecl
                       Names:
-                        - xs @35:12
-                      Type: Call @35:15-35:24
-                        Fun: Bracket @35:15-35:21
-                          X: Name @35:15-35:18
+                        - xs @35:15
+                      Type: Call @35:18-35:27
+                        Fun: Bracket @35:18-35:24
+                          X: Name @35:18-35:21
                             Name: "Vec"
-                          Lbrack: 35:18
+                          Lbrack: 35:21
                           Args:
                             - TypeArg
-                                Value: Name @35:19-35:20
+                                Value: Name @35:22-35:23
                                   Name: "A"
-                        Lparen: 35:21
+                        Lparen: 35:24
                         Args:
-                          - Name @35:22-35:23
+                          - Name @35:25-35:26
                               Name: "n"
-                Rparen: 35:24
-                Result: Call @35:28-35:41
-                  Fun: Bracket @35:28-35:34
-                    X: Name @35:28-35:31
+                Rparen: 35:27
+                Result: Call @35:31-35:44
+                  Fun: Bracket @35:31-35:37
+                    X: Name @35:31-35:34
                       Name: "Vec"
-                    Lbrack: 35:31
+                    Lbrack: 35:34
                     Args:
                       - TypeArg
-                          Value: Name @35:32-35:33
+                          Value: Name @35:35-35:36
                             Name: "A"
-                  Lparen: 35:34
+                  Lparen: 35:37
                   Args:
-                    - Binary @35:35-35:40
+                    - Binary @35:38-35:43
                         Op: +
-                        OpPos: 35:37
-                        X: Name @35:35-35:36
+                        OpPos: 35:40
+                        X: Name @35:38-35:39
                           Name: "n"
-                        Y: IntLit @35:39-35:40
+                        Y: IntLit @35:42-35:43
                           Text: "1"
                           Value: 1
     - TypeDecl @38:1-41:2
@@ -287,20 +287,20 @@ SourceFile @1:1-71:1
         Rbrack: 0:0
         Spec: Struct @38:10-41:2
           Fields:
-            - NamedField @39:2-39:7
+            - NamedField @39:5-39:10
                 Names:
-                  - n @39:2
-                Type: Name @39:4-39:7
+                  - n @39:5
+                Type: Name @39:7-39:10
                   Name: "Nat"
-            - NamedField @40:2-40:9
+            - NamedField @40:5-40:12
                 Names:
-                  - h @40:2
-                Type: Binary @40:4-40:9
+                  - h @40:5
+                Type: Binary @40:7-40:12
                   Op: >
-                  OpPos: 40:6
-                  X: Name @40:4-40:5
+                  OpPos: 40:9
+                  X: Name @40:7-40:8
                     Name: "n"
-                  Y: IntLit @40:8-40:9
+                  Y: IntLit @40:11-40:12
                     Text: "0"
                     Value: 0
     - TypeDecl @43:1-47:2
@@ -313,46 +313,46 @@ SourceFile @1:1-71:1
         Rbrack: 43:19
         Spec: Interface @43:21-47:2
           Members:
-            - FieldMember @44:2-44:14
-                Field: EmbeddedField @44:2-44:14
-                  Type: Bracket @44:2-44:14
-                    X: Name @44:2-44:11
+            - FieldMember @44:5-44:17
+                Field: EmbeddedField @44:5-44:17
+                  Type: Bracket @44:5-44:17
+                    X: Name @44:5-44:14
                       Name: "Semigroup"
-                    Lbrack: 44:11
+                    Lbrack: 44:14
                     Args:
                       - TypeArg
-                          Value: Name @44:12-44:13
+                          Value: Name @44:15-44:16
                             Name: "M"
-            - FieldMember @45:2-45:7
-                Field: NamedField @45:2-45:7
+            - FieldMember @45:5-45:10
+                Field: NamedField @45:5-45:10
                   Names:
-                    - one @45:2
-                  Type: Name @45:6-45:7
+                    - one @45:5
+                  Type: Name @45:9-45:10
                     Name: "M"
-            - Method @46:2-46:30
-                Name: mulOne @46:2
+            - Method @46:5-46:33
+                Name: mulOne @46:5
                 Sig: Signature
                   Rbrack: 0:0
                   Explicit:
                     - ParamDecl
                         Names:
-                          - a @46:9
-                        Type: Name @46:11-46:12
+                          - a @46:12
+                        Type: Name @46:14-46:15
                           Name: "M"
-                  Rparen: 46:12
-                Result: Binary @46:14-46:30
+                  Rparen: 46:15
+                Result: Binary @46:17-46:33
                   Op: ==
-                  OpPos: 46:26
-                  X: Call @46:14-46:25
-                    Fun: Name @46:14-46:17
+                  OpPos: 46:29
+                  X: Call @46:17-46:28
+                    Fun: Name @46:17-46:20
                       Name: "mul"
-                    Lparen: 46:17
+                    Lparen: 46:20
                     Args:
-                      - Name @46:18-46:19
+                      - Name @46:21-46:22
                           Name: "a"
-                      - Name @46:21-46:24
+                      - Name @46:24-46:27
                           Name: "one"
-                  Y: Name @46:29-46:30
+                  Y: Name @46:32-46:33
                     Name: "a"
     - InstanceDecl @49:1-53:2
         Attrs:
@@ -386,12 +386,12 @@ SourceFile @1:1-71:1
         Lbrace: 50:45
         Members:
           - Element
-              Key: Semigroup @51:2
-              Value: Name @51:13-51:14
+              Key: Semigroup @51:5
+              Value: Name @51:16-51:17
                 Name: "s"
           - Element
-              Key: one @52:2
-              Value: Name @52:13-52:16
+              Key: one @52:5
+              Value: Name @52:16-52:19
                 Name: "Nil"
     - Directive @55:1-55:11
         Name: check @55:2

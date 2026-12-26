@@ -21,235 +21,235 @@ SourceFile @1:1-63:1
                 Name: "n"
         Body: TacticBlock @1:23-27:2
           Tactics:
-            - Intro @2:2-2:18
+            - Intro @2:5-2:21
                 Patterns:
-                  - NamePat @2:8-2:9
+                  - NamePat @2:11-2:12
                       Name: x
-                  - AnonPat @2:11-2:18
+                  - AnonPat @2:14-2:21
                       Elems:
-                        - NamePat @2:12-2:13
+                        - NamePat @2:15-2:16
                             Name: y
-                        - NamePat @2:15-2:17
+                        - NamePat @2:18-2:20
                             Name: hy
-            - Local @3:2-3:15
-                Decl: Define @3:2-3:15
+            - Local @3:5-3:18
+                Decl: Define @3:5-3:18
                   Names:
-                    - h @3:2
+                    - h @3:5
                   Rest: 0:0
                   Values:
-                    - Call @3:7-3:15
-                        Fun: Name @3:7-3:12
+                    - Call @3:10-3:18
+                        Fun: Name @3:10-3:15
                           Name: "Lemma"
-                        Lparen: 3:12
+                        Lparen: 3:15
                         Args:
-                          - Name @3:13-3:14
+                          - Name @3:16-3:17
                               Name: "x"
-            - Local @4:2-4:30
-                Decl: VarDef @4:2-4:30
+            - Local @4:5-4:33
+                Decl: VarDef @4:5-4:33
                   Names:
-                    - h2 @4:6
-                  Type: Name @4:9-4:10
+                    - h2 @4:9
+                  Type: Name @4:12-4:13
                     Name: "P"
                   Values:
-                    - ProofExpr @4:13-4:30
-                        Block: TacticBlock @4:19-4:30
+                    - ProofExpr @4:16-4:33
+                        Block: TacticBlock @4:22-4:33
                           Tactics:
-                            - Exact @4:21-4:28
-                                E: Name @4:27-4:28
+                            - Exact @4:24-4:31
+                                E: Name @4:30-4:31
                                   Name: "h"
-            - Rewrite @5:2-5:23
+            - Rewrite @5:5-5:26
                 Rules:
-                  - RewriteRule @5:10-5:11
-                      Rule: Name @5:10-5:11
+                  - RewriteRule @5:13-5:14
+                      Rule: Name @5:13-5:14
                         Name: "h"
-                  - RewriteRule @5:13-5:17
+                  - RewriteRule @5:16-5:20
                       Reverse: true
-                      Rule: Name @5:15-5:17
+                      Rule: Name @5:18-5:20
                         Name: "h2"
-                At: Location @5:18-5:23
+                At: Location @5:21-5:26
                   Items:
-                    - LocationItem @5:21-5:23
-                        Name: h3 @5:21
-            - Unfold @6:2-6:28
+                    - LocationItem @5:24-5:26
+                        Name: h3 @5:24
+            - Unfold @6:5-6:31
                 Names:
                   - f
                   - List.append
-                At: Location @6:24-6:28
+                At: Location @6:27-6:31
                   Items:
-                    - LocationItem @6:27-6:28
-                        Name: h @6:27
-            - Simp @7:2-7:20
+                    - LocationItem @6:30-6:31
+                        Name: h @6:30
+            - Simp @7:5-7:23
                 Only: true
                 Star: 0:0
                 Lemmas:
-                  - Name @7:12-7:15
+                  - Name @7:15-7:18
                       Name: "add"
-                At: Location @7:16-7:20
+                At: Location @7:19-7:23
                   Items:
-                    - LocationItem @7:19-7:20
-                        Name: h @7:19
-            - Decide @7:22-7:28
-            - Omega @7:30-7:35
-            - Auto @7:37-7:41
-            - Auto @7:43-7:52
+                    - LocationItem @7:22-7:23
+                        Name: h @7:22
+            - Decide @7:25-7:31
+            - Omega @7:33-7:38
+            - Auto @7:40-7:44
+            - Auto @7:46-7:55
                 Lemmas:
-                  - Name @7:48-7:49
-                      Name: "f"
                   - Name @7:51-7:52
+                      Name: "f"
+                  - Name @7:54-7:55
                       Name: "g"
-            - ExistsTactic @8:2-8:13
+            - ExistsTactic @8:5-8:16
                 Witnesses:
-                  - IntLit @8:9-8:10
+                  - IntLit @8:12-8:13
                       Text: "1"
                       Value: 1
-                  - Name @8:12-8:13
+                  - Name @8:15-8:16
                       Name: "h"
-            - Cases @9:2-12:3
-                E: Name @9:8-9:9
+            - Cases @9:5-12:6
+                E: Name @9:11-9:12
                   Name: "h"
-                Block: CaseBlock @9:10-12:3
+                Block: CaseBlock @9:13-12:6
                   Cases:
-                    - CtorCase @10:2-10:22
-                        Ctor: Inl @10:7
+                    - CtorCase @10:5-10:25
+                        Ctor: Inl @10:10
                         Names:
-                          - a @10:11
-                        Colon: 10:13
+                          - a @10:14
+                        Colon: 10:16
                         Body:
-                          - Exact @10:15-10:22
-                              E: Name @10:21-10:22
+                          - Exact @10:18-10:25
+                              E: Name @10:24-10:25
                                 Name: "a"
-                    - DefaultCase @11:2-11:20
-                        Colon: 11:9
+                    - DefaultCase @11:5-11:23
+                        Colon: 11:12
                         Body:
-                          - SorryTactic @11:15-11:20
-            - Induction @13:2-17:3
-                Var: n @13:12
+                          - SorryTactic @11:18-11:23
+            - Induction @13:5-17:6
+                Var: n @13:15
                 Generalizing:
-                  - m @13:27
-                Block: CaseBlock @13:29-17:3
+                  - m @13:30
+                Block: CaseBlock @13:32-17:6
                   Cases:
-                    - CtorCase @14:2-15:6
-                        Ctor: Zero @14:7
-                        Colon: 14:11
+                    - CtorCase @14:5-15:12
+                        Ctor: Zero @14:10
+                        Colon: 14:14
                         Body:
-                          - Rfl @15:3-15:6
-                    - CtorCase @16:2-16:28
-                        Ctor: Succ @16:7
+                          - Rfl @15:9-15:12
+                    - CtorCase @16:5-16:31
+                        Ctor: Succ @16:10
                         Names:
-                          - k @16:12
-                          - ih @16:15
-                        Colon: 16:18
+                          - k @16:15
+                          - ih @16:18
+                        Colon: 16:21
                         Body:
-                          - Apply @16:20-16:28
-                              E: Name @16:26-16:28
+                          - Apply @16:23-16:31
+                              E: Name @16:29-16:31
                                 Name: "ih"
-            - Calc @18:2-21:3
+            - Calc @18:5-21:6
                 Steps:
-                  - CalcStep @19:3-19:13
-                      Relation: Binary @19:3-19:9
+                  - CalcStep @19:9-19:19
+                      Relation: Binary @19:9-19:15
                         Op: ==
-                        OpPos: 19:5
-                        X: Name @19:3-19:4
+                        OpPos: 19:11
+                        X: Name @19:9-19:10
                           Name: "a"
-                        Y: Name @19:8-19:9
+                        Y: Name @19:14-19:15
                           Name: "b"
-                      Colon: 19:10
-                      Proof: Name @19:12-19:13
+                      Colon: 19:16
+                      Proof: Name @19:18-19:19
                         Name: "h"
-                  - CalcStep @20:3-20:13
-                      Relation: Binary @20:3-20:9
+                  - CalcStep @20:9-20:19
+                      Relation: Binary @20:9-20:15
                         Op: ==
-                        OpPos: 20:5
-                        X: Hole @20:3-20:4
-                        Y: Name @20:8-20:9
+                        OpPos: 20:11
+                        X: Hole @20:9-20:10
+                        Y: Name @20:14-20:15
                           Name: "c"
-                      Colon: 20:10
-                      Proof: Name @20:12-20:13
+                      Colon: 20:16
+                      Proof: Name @20:18-20:19
                         Name: "g"
-            - Try @22:2-22:60
-                Block: TacticBlock @22:6-22:13
+            - Try @22:5-22:63
+                Block: TacticBlock @22:9-22:16
                   Tactics:
-                    - Rfl @22:8-22:11
-                OrElse: Try @22:19-22:60
-                  Block: TacticBlock @22:23-22:37
+                    - Rfl @22:11-22:14
+                OrElse: Try @22:22-22:63
+                  Block: TacticBlock @22:26-22:40
                     Tactics:
-                      - Assumption @22:25-22:35
-                  OrElse: Focus @22:43-22:60
-                    Block: TacticBlock @22:43-22:60
+                      - Assumption @22:28-22:38
+                  OrElse: Focus @22:46-22:63
+                    Block: TacticBlock @22:46-22:63
                       Tactics:
-                        - Contradiction @22:45-22:58
-            - For @23:2-23:21
-                Block: TacticBlock @23:6-23:21
+                        - Contradiction @22:48-22:61
+            - For @23:5-23:24
+                Block: TacticBlock @23:9-23:24
                   Tactics:
-                    - Constructor @23:8-23:19
-            - IfTactic @24:2-24:66
-                Name: h @24:5
-                Cond: Binary @24:10-24:16
+                    - Constructor @23:11-23:22
+            - IfTactic @24:5-24:69
+                Name: h @24:8
+                Cond: Binary @24:13-24:19
                   Op: <=
-                  OpPos: 24:12
-                  X: Name @24:10-24:11
+                  OpPos: 24:15
+                  X: Name @24:13-24:14
                     Name: "x"
-                  Y: Name @24:15-24:16
+                  Y: Name @24:18-24:19
                     Name: "y"
-                Then: TacticBlock @24:17-24:28
+                Then: TacticBlock @24:20-24:31
                   Tactics:
-                    - Exact @24:19-24:26
-                        E: Name @24:25-24:26
+                    - Exact @24:22-24:29
+                        E: Name @24:28-24:29
                           Name: "h"
-                ElsePos: 24:29
-                Else: IfTactic @24:34-24:66
-                  Cond: Binary @24:37-24:43
+                ElsePos: 24:32
+                Else: IfTactic @24:37-24:69
+                  Cond: Binary @24:40-24:46
                     Op: ==
-                    OpPos: 24:39
-                    X: Name @24:37-24:38
+                    OpPos: 24:42
+                    X: Name @24:40-24:41
                       Name: "x"
-                    Y: Name @24:42-24:43
+                    Y: Name @24:45-24:46
                       Name: "y"
-                  Then: TacticBlock @24:44-24:51
+                  Then: TacticBlock @24:47-24:54
                     Tactics:
-                      - Rfl @24:46-24:49
-                  ElsePos: 24:52
-                  Else: Focus @24:57-24:66
-                    Block: TacticBlock @24:57-24:66
+                      - Rfl @24:49-24:52
+                  ElsePos: 24:55
+                  Else: Focus @24:60-24:69
+                    Block: TacticBlock @24:60-24:69
                       Tactics:
-                        - Omega @24:59-24:64
-            - IfTactic @25:2-25:46
-                Cond: Binary @25:5-25:21
+                        - Omega @24:62-24:67
+            - IfTactic @25:5-25:49
+                Cond: Binary @25:8-25:24
                   Op: ==
-                  OpPos: 25:17
-                  X: CompositeLit @25:5-25:16
-                    Type: Name @25:5-25:10
+                  OpPos: 25:20
+                  X: CompositeLit @25:8-25:19
+                    Type: Name @25:8-25:13
                       Name: "Point"
-                    Lbrace: 25:10
+                    Lbrace: 25:13
                     Elems:
                       - Element
-                          Value: Name @25:11-25:12
+                          Value: Name @25:14-25:15
                             Name: "x"
                       - Element
-                          Value: Name @25:14-25:15
+                          Value: Name @25:17-25:18
                             Name: "y"
-                  Y: Name @25:20-25:21
+                  Y: Name @25:23-25:24
                     Name: "p"
-                Then: TacticBlock @25:22-25:29
+                Then: TacticBlock @25:25-25:32
                   Tactics:
-                    - Rfl @25:24-25:27
-                ElsePos: 25:30
-                Else: Focus @25:35-25:46
-                  Block: TacticBlock @25:35-25:46
+                    - Rfl @25:27-25:30
+                ElsePos: 25:33
+                Else: Focus @25:38-25:49
+                  Block: TacticBlock @25:38-25:49
                     Tactics:
-                      - Exfalso @25:37-25:44
-            - All @26:2-26:51
-                Block: TacticBlock @26:6-26:51
+                      - Exfalso @25:40-25:47
+            - All @26:5-26:54
+                Block: TacticBlock @26:9-26:54
                   Tactics:
-                    - Left @26:8-26:12
-                    - Right @26:14-26:19
-                    - Exfalso @26:21-26:28
-                    - Revert @26:30-26:41
+                    - Left @26:11-26:15
+                    - Right @26:17-26:22
+                    - Exfalso @26:24-26:31
+                    - Revert @26:33-26:44
                         Names:
-                          - x @26:37
-                          - h @26:40
-                    - Show @26:43-26:49
-                        E: Name @26:48-26:49
+                          - x @26:40
+                          - h @26:43
+                    - Show @26:46-26:52
+                        E: Name @26:51-26:52
                           Name: "P"
     - TheoremDecl @30:1-37:2
         Doc: CommentGroup @29:1-29:49
@@ -270,51 +270,51 @@ SourceFile @1:1-63:1
           Name: "P"
         Body: TacticBlock @30:27-37:2
           Tactics:
-            - Cases @31:2-34:3
-                E: CompositeLit @31:8-31:20
-                  Type: Bracket @31:8-31:17
-                    X: Name @31:8-31:12
+            - Cases @31:5-34:6
+                E: CompositeLit @31:11-31:23
+                  Type: Bracket @31:11-31:20
+                    X: Name @31:11-31:15
                       Name: "List"
-                    Lbrack: 31:12
+                    Lbrack: 31:15
                     Args:
                       - TypeArg
-                          Value: Name @31:13-31:16
+                          Value: Name @31:16-31:19
                             Name: "Nat"
-                  Lbrace: 31:17
+                  Lbrace: 31:20
                   Elems:
                     - Element
-                        Value: Name @31:18-31:19
+                        Value: Name @31:21-31:22
                           Name: "x"
-                Block: CaseBlock @31:21-34:3
+                Block: CaseBlock @31:24-34:6
                   Cases:
-                    - CtorCase @32:2-32:29
-                        Ctor: Cons @32:7
+                    - CtorCase @32:5-32:32
+                        Ctor: Cons @32:10
                         Names:
-                          - y @32:12
-                          - t @32:15
-                        Colon: 32:17
+                          - y @32:15
+                          - t @32:18
+                        Colon: 32:20
                         Body:
-                          - Assumption @32:19-32:29
-                    - DefaultCase @33:2-33:21
-                        Colon: 33:9
+                          - Assumption @32:22-32:32
+                    - DefaultCase @33:5-33:24
+                        Colon: 33:12
                         Body:
-                          - Assumption @33:11-33:21
-            - Cases @35:2-35:19
-                E: CompositeLit @35:8-35:19
-                  Type: Name @35:8-35:13
+                          - Assumption @33:14-33:24
+            - Cases @35:5-35:22
+                E: CompositeLit @35:11-35:22
+                  Type: Name @35:11-35:16
                     Name: "Point"
-                  Lbrace: 35:13
+                  Lbrace: 35:16
                   Elems:
-                    - Element
-                        Value: Name @35:14-35:15
-                          Name: "x"
                     - Element
                         Value: Name @35:17-35:18
                           Name: "x"
-            - Cases @36:2-36:12
-                E: Name @36:8-36:9
+                    - Element
+                        Value: Name @35:20-35:21
+                          Name: "x"
+            - Cases @36:5-36:15
+                E: Name @36:11-36:12
                   Name: "h"
-                Block: CaseBlock @36:10-36:12
+                Block: CaseBlock @36:13-36:15
     - TheoremDecl @40:1-55:2
         Doc: CommentGroup @39:1-39:57
           List:
@@ -334,95 +334,95 @@ SourceFile @1:1-63:1
           Name: "P"
         Body: TacticBlock @40:22-55:2
           Tactics:
-            - Clear @41:2-41:14
+            - Clear @41:5-41:17
                 Names:
-                  - h1 @41:8
-                  - h2 @41:12
-            - Rename @42:2-42:15
-                Old: x @42:9
-                New: y @42:14
-            - Specialize @43:2-43:20
-                App: Call @43:13-43:20
-                  Fun: Name @43:13-43:14
+                  - h1 @41:11
+                  - h2 @41:15
+            - Rename @42:5-42:18
+                Old: x @42:12
+                New: y @42:17
+            - Specialize @43:5-43:23
+                App: Call @43:16-43:23
+                  Fun: Name @43:16-43:17
                     Name: "h"
-                  Lparen: 43:14
+                  Lparen: 43:17
                   Args:
-                    - IntLit @43:15-43:16
+                    - IntLit @43:18-43:19
                         Text: "3"
                         Value: 3
-                    - Name @43:18-43:19
+                    - Name @43:21-43:22
                         Name: "y"
-            - Generalize @44:2-44:32
-                E: Binary @44:13-44:21
+            - Generalize @44:5-44:35
+                E: Binary @44:16-44:24
                   Op: +
-                  OpPos: 44:18
-                  X: Call @44:13-44:17
-                    Fun: Name @44:13-44:14
+                  OpPos: 44:21
+                  X: Call @44:16-44:20
+                    Fun: Name @44:16-44:17
                       Name: "f"
-                    Lparen: 44:14
+                    Lparen: 44:17
                     Args:
-                      - Name @44:15-44:16
+                      - Name @44:18-44:19
                           Name: "y"
-                  Y: IntLit @44:20-44:21
+                  Y: IntLit @44:23-44:24
                     Text: "1"
                     Value: 1
-                Var: z @44:25
-                Hyp: hz @44:30
-            - Subst @45:2-45:10
-                Name: hz @45:8
-            - Injection @46:2-46:23
-                Hyp: h @46:12
+                Var: z @44:28
+                Hyp: hz @44:33
+            - Subst @45:5-45:13
+                Name: hz @45:11
+            - Injection @46:5-46:26
+                Hyp: h @46:15
                 Names:
-                  - h1 @46:17
-                  - h2 @46:21
-            - Funext @47:2-47:13
+                  - h1 @46:20
+                  - h2 @46:24
+            - Funext @47:5-47:16
                 Names:
-                  - a @47:9
-                  - b @47:12
-            - Trace @48:2-48:7
-            - Simp @49:2-49:11
+                  - a @47:12
+                  - b @47:15
+            - Trace @48:5-48:10
+            - Simp @49:5-49:14
                 Star: 0:0
-                At: Location @49:7-49:11
+                At: Location @49:10-49:14
                   All: true
-            - Rewrite @50:2-50:21
+            - Rewrite @50:5-50:24
                 Rules:
-                  - RewriteRule @50:10-50:11
-                      Rule: Name @50:10-50:11
+                  - RewriteRule @50:13-50:14
+                      Rule: Name @50:13-50:14
                         Name: "h"
-                At: Location @50:12-50:21
+                At: Location @50:15-50:24
                   Items:
-                    - LocationItem @50:15-50:17
-                        Name: h2 @50:15
-                    - LocationItem @50:19-50:21
-            - Unfold @51:2-51:16
+                    - LocationItem @50:18-50:20
+                        Name: h2 @50:18
+                    - LocationItem @50:22-50:24
+            - Unfold @51:5-51:19
                 Names:
                   - f
-                At: Location @51:11-51:16
+                At: Location @51:14-51:19
                   Items:
-                    - LocationItem @51:14-51:16
-            - Induction @52:2-54:3
-                Var: n @52:12
-                Using: Bracket @52:20-52:40
-                  X: Name @52:20-52:29
+                    - LocationItem @51:17-51:19
+            - Induction @52:5-54:6
+                Var: n @52:15
+                Using: Bracket @52:23-52:43
+                  X: Name @52:23-52:32
                     Name: "StrongRec"
-                  Lbrack: 52:29
+                  Lbrack: 52:32
                   Args:
                     - TypeArg
-                        Key: motive @52:30
-                        Value: Name @52:38-52:39
+                        Key: motive @52:33
+                        Value: Name @52:41-52:42
                           Name: "P"
                 Generalizing:
-                  - m @52:54
-                Block: CaseBlock @52:56-54:3
+                  - m @52:57
+                Block: CaseBlock @52:59-54:6
                   Cases:
-                    - CtorCase @53:2-53:25
-                        Ctor: step @53:7
+                    - CtorCase @53:5-53:28
+                        Ctor: step @53:10
                         Names:
-                          - n @53:12
-                          - ih @53:15
-                        Colon: 53:18
+                          - n @53:15
+                          - ih @53:18
+                        Colon: 53:21
                         Body:
-                          - Omega @53:20-53:25
+                          - Omega @53:23-53:28
     - TheoremDecl @58:1-62:2
         Doc: CommentGroup @57:1-57:33
           List:
@@ -442,36 +442,36 @@ SourceFile @1:1-63:1
           Name: "P"
         Body: TacticBlock @58:20-62:2
           Tactics:
-            - Simp @59:2-59:22
+            - Simp @59:5-59:25
                 Suggest: true
                 Only: true
-                Star: 59:13
+                Star: 59:16
                 Lemmas:
-                  - Name @59:16-59:17
+                  - Name @59:19-59:20
                       Name: "f"
-                At: Location @59:18-59:22
+                At: Location @59:21-59:25
                   Items:
-                    - LocationItem @59:21-59:22
-                        Name: h @59:21
-            - Ring @60:2-60:6
-            - Linarith @60:8-60:16
-            - Linarith @60:18-60:33
+                    - LocationItem @59:24-59:25
+                        Name: h @59:24
+            - Ring @60:5-60:9
+            - Linarith @60:11-60:19
+            - Linarith @60:21-60:36
                 Facts:
-                  - Name @60:27-60:29
+                  - Name @60:30-60:32
                       Name: "h1"
-                  - Name @60:31-60:33
+                  - Name @60:34-60:36
                       Name: "h2"
-            - Auto @61:2-61:21
+            - Auto @61:5-61:24
                 Options:
-                  - AutoOption @61:7-61:15
-                      Key: depth @61:7
-                      Value: IntLit @61:14-61:15
+                  - AutoOption @61:10-61:18
+                      Key: depth @61:10
+                      Value: IntLit @61:17-61:18
                         Text: "8"
                         Value: 8
                 Lemmas:
-                  - Name @61:17-61:18
-                      Name: "f"
                   - Name @61:20-61:21
+                      Name: "f"
+                  - Name @61:23-61:24
                       Name: "g"
   Comments:
     - CommentGroup @29:1-29:49

@@ -5,7 +5,7 @@ import "std/nat"
 theorem GcdZero(a Nat) nat.Gcd(a, 0) == a { exact nat.GcdZeroRight(a) }
 
 theorem GcdDivides(a, b Nat) nat.Dvd(nat.Gcd(a, b), a) && nat.Dvd(nat.Gcd(a, b), b) {
-	exact And.Mk(nat.GcdDvdLeft(a, b), nat.GcdDvdRight(a, b))
+    exact And.Mk(nat.GcdDvdLeft(a, b), nat.GcdDvdRight(a, b))
 }
 
 theorem DvdSum(a, b, c Nat, h1 nat.Dvd(a, b), h2 nat.Dvd(a, c)) nat.Dvd(a, b+c) { exact nat.DvdAdd(h1, h2) }
@@ -19,17 +19,17 @@ theorem Infinite(n Nat) exists(p Nat) p >= n && nat.Prime(p) { exact nat.ExistsP
 
 // The obligation n / 2 < n, given h: !(n < 2), proved explicitly.
 func log2(n Nat) Nat decreasing n proof { omega } {
-	if h := n < 2 { 0 } else { log2(n / 2) + 1 }
+    if h := n < 2 { 0 } else { log2(n / 2) + 1 }
 }
 
 // A lexicographic measure. It is parenthesized because the measure is a
 // header context.
 func ack(m, n Nat) Nat decreasing {m, n} {
-	switch m, n {
-	case Zero, _:          n + 1
-	case Succ(i), Zero:    ack(i, 1)
-	case Succ(i), Succ(j): ack(i, ack(Succ(i), j))
-	}
+    switch m, n {
+    case Zero, _:          n + 1
+    case Succ(i), Zero:    ack(i, 1)
+    case Succ(i), Succ(j): ack(i, ack(Succ(i), j))
+    }
 }
 
 #eval nat.Gcd(12, 18) // 6

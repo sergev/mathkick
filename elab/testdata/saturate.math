@@ -19,7 +19,7 @@ theorem Chain(a, b Pt, h a.Red(b)) b.Green() { saturate }
 
 // Conjunctions in hypotheses and targets; negation by introduction.
 theorem Split(a, b Pt, h a.Red(b) && b.Red(a), n !a.Green()) a.Blue(b) && (b.Green() -> False) && !a.Red(b) {
-	saturate
+    saturate
 }
 
 // Case splits on a derived disjunction.
@@ -51,18 +51,18 @@ axiom R() Type
 axiom rf() LinearOrderedField[R]
 
 instance RField LinearOrderedField[R] {
-	Field:      rf.Field,
-	LE:         rf.LE,
-	LT:         rf.LT,
-	LeRefl:     rf.LeRefl,
-	LeTrans:    rf.LeTrans,
-	LeAntisymm: rf.LeAntisymm,
-	LeTotal:    rf.LeTotal,
-	LtIffLe:    rf.LtIffLe,
-	LeOrLt:     rf.LeOrLt,
-	AddLeAdd:   rf.AddLeAdd,
-	MulPos:     rf.MulPos,
-	ZeroLtOne:  rf.ZeroLtOne,
+    Field:      rf.Field,
+    LE:         rf.LE,
+    LT:         rf.LT,
+    LeRefl:     rf.LeRefl,
+    LeTrans:    rf.LeTrans,
+    LeAntisymm: rf.LeAntisymm,
+    LeTotal:    rf.LeTotal,
+    LtIffLe:    rf.LtIffLe,
+    LeOrLt:     rf.LeOrLt,
+    AddLeAdd:   rf.AddLeAdd,
+    MulPos:     rf.MulPos,
+    ZeroLtOne:  rf.ZeroLtOne,
 }
 
 axiom D(p, q Pt) R

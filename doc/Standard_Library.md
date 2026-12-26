@@ -29,8 +29,8 @@ The standard library is a set of packages that come with Mathkick, under `std/`.
 
 ```go
 import (
-	"std/list"
-	"std/nat"
+    "std/list"
+    "std/nat"
 )
 
 #eval List.Length({7, 8, 9})         // 3
@@ -104,8 +104,8 @@ import "std/logic"
 theorem Neither(p, q Prop, h !(p || q)) !q { exact logic.NotOr().mp(h).right }
 
 theorem Swapped(p, q, r Prop, h p && q -> r) q && p -> r {
-	rewrite logic.AndComm()
-	exact h
+    rewrite logic.AndComm()
+    exact h
 }
 ```
 
@@ -153,14 +153,14 @@ Classical logic: every proposition is true or false, even if no one can decide w
 import "std/classical"
 
 theorem Premise(p, q Prop, h !(p -> q)) p {
-	cases classical.Em(p) {
-	case Inl(hp): exact hp
-	case Inr(hn):
-		exfalso
-		apply h
-		intro hp
-		contradiction
-	}
+    cases classical.Em(p) {
+    case Inl(hp): exact hp
+    case Inr(hn):
+        exfalso
+        apply h
+        intro hp
+        contradiction
+    }
 }
 ```
 
@@ -193,8 +193,8 @@ The laws of `not`, `and`, `or`, and `decide`. Import it for `simp`, which then t
 import _ "std/bool"
 
 theorem Both(x, y Bool, h and(x, y) == true) y == true {
-	simp at h
-	exact h.right
+    simp at h
+    exact h.right
 }
 ```
 
@@ -451,9 +451,9 @@ func sumOf(xs List[Nat]) Nat { xs.Foldr(func(x, acc Nat) { x + acc }, 0) }
 theorem Long(xs, ys List[Nat]) xs.Append(ys).Reverse().Length() == xs.Length() + ys.Length() { simp }
 
 theorem In(a Nat, xs, ys List[Nat], h list.Mem(a, ys)) list.Mem(a, xs.Append(ys)) {
-	simp
-	right
-	exact h
+    simp
+    right
+    exact h
 }
 ```
 
@@ -968,20 +968,20 @@ func big() set.Set[Nat] { set.Set[Nat]{func(n Nat) { n > 100 }} }
 theorem HasBig() big().Has(200) { decide }
 
 theorem Absorb(s, t set.Set[Nat]) s.Union(s.Inter(t)) == s {
-	apply s.Union(s.Inter(t)).Ext(s)
-	intro x
-	simp
-	constructor
-	{
-		intro h
-		cases h {
-		case Inl(a): exact a
-		case Inr(b): exact b.left
-		}
-	}
-	intro h
-	left
-	exact h
+    apply s.Union(s.Inter(t)).Ext(s)
+    intro x
+    simp
+    constructor
+    {
+        intro h
+        cases h {
+        case Inl(a): exact a
+        case Inr(b): exact b.left
+        }
+    }
+    intro h
+    left
+    exact h
 }
 ```
 
@@ -1067,7 +1067,7 @@ The package `algebra` has the classes of abstract algebra. Unlike the prelude's 
 import "std/algebra"
 
 theorem CancelLeft[G algebra.Group](a, b G) algebra.Op(algebra.Inv(a), algebra.Op(a, b)) == b {
-	rewrite algebra.OpAssoc(algebra.Inv(a), a, b).Symm(), algebra.InvOp(a), algebra.UnitOp(b)
+    rewrite algebra.OpAssoc(algebra.Inv(a), a, b).Symm(), algebra.InvOp(a), algebra.UnitOp(b)
 }
 
 #eval algebra.Npow(2, 5) // 10

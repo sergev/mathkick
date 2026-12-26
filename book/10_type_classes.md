@@ -4,7 +4,7 @@ Type classes were introduced as a principled way of enabling ad-hoc polymorphism
 
 ```go
 type Plus[A Type] struct {
-	plus func(a, b A) A
+    plus func(a, b A) A
 }
 
 func Double[A Type](s Plus[A], x A) A { s.plus(x, x) }
@@ -20,7 +20,7 @@ The main idea behind type classes is to make arguments such as `Plus[A]` implici
 
 ```go
 type Plus[A Type] interface {
-	plus(a, b A) A
+    plus(a, b A) A
 }
 
 #check plus // plus[A Type, inst Plus[A]](a, b A) A
@@ -51,15 +51,15 @@ A type does not satisfy an interface by having the right methods, as it does in 
 <!-- continue -->
 ```go
 type PlusZero[A Type] interface {
-	Plus[A]
-	zero     A
-	plusZero forall(a A) plus(a, zero) == a
+    Plus[A]
+    zero     A
+    plusZero forall(a A) plus(a, zero) == a
 }
 
 instance PlusZeroNat PlusZero[Nat] {Plus: PlusNat, zero: 0, plusZero: Nat.AddZero}
 
 theorem PlusZeroTwice[A PlusZero](a A) plus(plus(a, zero), zero) == a {
-	rewrite plusZero, plusZero
+    rewrite plusZero, plusZero
 }
 ```
 
@@ -70,10 +70,10 @@ In general, instances may depend on other instances in complicated ways. For exa
 <!-- continue -->
 ```go
 func ZipWith[A Type](f func(a, b A) A, xs, ys List[A]) List[A] {
-	switch xs, ys {
-	case Cons(a, s), Cons(b, t): Cons(f(a, b), ZipWith(f, s, t))
-	default:                     Nil
-	}
+    switch xs, ys {
+    case Cons(a, s), Cons(b, t): Cons(f(a, b), ZipWith(f, s, t))
+    default:                     Nil
+    }
 }
 
 instance PlusList[A Plus] Plus[List[A]] {plus: func(xs, ys List[A]) { ZipWith(plus, xs, ys) }}
@@ -85,11 +85,11 @@ The operators work in just this way. The prelude declares an interface `Add` wit
 
 ```go
 type Point[A Type] struct {
-	x, y A
+    x, y A
 }
 
 instance AddPoint[A Add] Add[Point[A]] {
-	add: func(p, q Point[A]) { Point{p.x + q.x, p.y + q.y} },
+    add: func(p, q Point[A]) { Point{p.x + q.x, p.y + q.y} },
 }
 
 #eval Point[Nat]{1, 2} + {3, 4} // Point.Mk(4, 6)
@@ -99,7 +99,7 @@ The example above demonstrates how type classes are used to overload notation. N
 
 ```go
 type MyInhabited[A Type] interface {
-	MyDefault A
+    MyDefault A
 }
 
 instance InhabitedBool MyInhabited[Bool] {MyDefault: true}
@@ -134,8 +134,8 @@ For the class `Inhabited` of the prelude, and for decidable equality, which is d
 ```go
 @derive(Inhabited, DecidableEq)
 type Shape inductive {
-	Circle(radius Nat)
-	Rectangle(width, height Nat)
+    Circle(radius Nat)
+    Rectangle(width, height Nat)
 }
 
 #eval Shape(Inhabited.Default)                         // Shape.Circle(0)
@@ -148,13 +148,13 @@ Numerals are polymorphic. You can use a numeral (such as `2`) to denote an eleme
 
 ```go
 type Rational struct {
-	num Int
-	den Nat
-	inv den != 0
+    num Int
+    den Nat
+    inv den != 0
 }
 
 instance RationalOfNat OfNat[Rational] {
-	ofNat: func(n Nat) { Rational{num: Int(n), den: 1, inv: proof { decide }} },
+    ofNat: func(n Nat) { Rational{num: Int(n), den: 1, inv: proof { decide }} },
 }
 
 func Two() Rational { 2 }
@@ -173,13 +173,13 @@ A type class can have several parameters. In the following example, we use this 
 import _ "std/list"
 
 type HMul[A, B, C Type] interface {
-	hMul(a A, b B) C
+    hMul(a A, b B) C
 }
 
 instance HMulNat HMul[Nat, Nat, Nat] {hMul: Nat.Mul}
 
 instance HMulList[A, B, C Type, _ HMul[A, B, C]] HMul[A, List[B], List[C]] {
-	hMul: func(a A, bs List[B]) { bs.Map(func(b B) { hMul(a, b) }) },
+    hMul: func(a A, bs List[B]) { bs.Map(func(b B) { hMul(a, b) }) },
 }
 
 #eval hMul(4, 3)                               // 12
@@ -193,17 +193,17 @@ Two classes of the prelude work in the same way. An instance of `Index[C, I, E]`
 
 ```go
 type Triple struct {
-	a, b, c Nat
+    a, b, c Nat
 }
 
 instance TripleIndex Index[Triple, Nat, Nat] {
-	index: func(t Triple, i Nat) {
-		switch i {
-		case 0:  t.a
-		case 1:  t.b
-		default: t.c
-		}
-	},
+    index: func(t Triple, i Nat) {
+        switch i {
+        case 0:  t.a
+        case 1:  t.b
+        default: t.c
+        }
+    },
 }
 
 #eval Triple{7, 8, 9}[1] // 8
@@ -215,9 +215,9 @@ Instances have names, and an instance is an ordinary value of a structure type. 
 
 ```go
 type Monoid[A Type] interface {
-	op(a, b A) A
-	one   A
-	opOne forall(a A) op(a, one) == a
+    op(a, b A) A
+    one   A
+    opOne forall(a A) op(a, one) == a
 }
 
 instance NatMul Monoid[Nat] {op: Nat.Mul, one: 1, opOne: Nat.MulOne}
@@ -226,10 +226,10 @@ instance NatMul Monoid[Nat] {op: Nat.Mul, one: 1, opOne: Nat.MulOne}
 func NatAdd() Monoid[Nat] { {op: Nat.Add, one: 0, opOne: Nat.AddZero} }
 
 func Fold[A Type, m Monoid[A]](xs List[A]) A {
-	switch xs {
-	case Nil:        one
-	case Cons(a, t): op(a, Fold(t))
-	}
+    switch xs {
+    case Nil:        one
+    case Cons(a, t): op(a, Fold(t))
+    }
 }
 
 #eval Fold(List[Nat]{2, 3, 4})            // 24
@@ -247,8 +247,8 @@ In the prelude, `Decidable` is defined as an inductive type with two constructor
 ```go
 @class
 type MyDecidable[p Prop] inductive {
-	IsFalse(h !p)
-	IsTrue(h p)
+    IsFalse(h !p)
+    IsTrue(h p)
 }
 ```
 
@@ -257,10 +257,10 @@ Logically speaking, having an element of `Decidable[p]` is stronger than having 
 <!-- continue -->
 ```go
 func MyIte[A Type](c Prop, d MyDecidable[c], t, e A) A {
-	switch d {
-	case IsTrue(_):  t
-	case IsFalse(_): e
-	}
+    switch d {
+    case IsTrue(_):  t
+    case IsFalse(_): e
+    }
 }
 ```
 
@@ -270,7 +270,7 @@ Without classical logic, we cannot prove that every proposition is decidable. Bu
 
 ```go
 func Step(a, b, x Nat) Nat {
-	if x < a || x > b { 0 } else { 1 }
+    if x < a || x > b { 0 } else { 1 }
 }
 
 #eval Step(2, 5, 1) // 0
@@ -285,7 +285,7 @@ With the classical axioms, we can prove that every proposition is decidable. If 
 import _ "std/classical"
 
 func Same[A Type](x, y A) Nat {
-	if x == y { 1 } else { 0 }
+    if x == y { 1 } else { 0 }
 }
 ```
 
@@ -311,7 +311,7 @@ If you want to know which instance Mathkick finds, you can ask for a value of th
 <!-- errors -->
 ```go
 type Point struct {
-	x, y Nat
+    x, y Nat
 }
 
 func Double(p Point) Point { p + p } // ERROR "cannot find an instance of Add\[Point\]"
@@ -340,7 +340,7 @@ If these rules do not decide between two instances of a package, that is an erro
 
 ```go
 type Foo interface {
-	a, b Nat
+    a, b Nat
 }
 
 @priority(110)
@@ -365,10 +365,10 @@ Coercions are implemented on top of type classes. We define a coercion from `A` 
 func Set(A Type) Type { A -> Prop }
 
 func toSet[A Type](xs List[A]) Set(A) {
-	switch xs {
-	case Nil:        func(_ A) { False }
-	case Cons(a, t): func(x A) { x == a || toSet(t)(x) }
-	}
+    switch xs {
+    case Nil:        func(_ A) { False }
+    case Cons(a, t): func(x A) { x == a || toSet(t)(x) }
+    }
 }
 
 instance ListToSet[A Type] Coe[List[A], Set(A)] {coe: toSet}
@@ -382,7 +382,7 @@ Here the target type is not a name but the call `Set(Nat)`, so we apply the memb
 
 ```go
 type Percent struct {
-	value Nat
+    value Nat
 }
 
 instance PercentToNat Coe[Percent, Nat] {coe: func(p Percent) { p.value }}
@@ -398,15 +398,15 @@ Some structures are close to a type, or to a function. In algebra, one often say
 
 ```go
 type Semigroup struct {
-	carrier  Type
-	mul      func(a, b carrier) carrier
-	mulAssoc forall(a, b, c carrier) mul(mul(a, b), c) == mul(a, mul(b, c))
+    carrier  Type
+    mul      func(a, b carrier) carrier
+    mulAssoc forall(a, b, c carrier) mul(mul(a, b), c) == mul(a, mul(b, c))
 }
 
 instance SemigroupMul[S Semigroup] Mul[S.carrier] {mul: S.mul}
 
 theorem (S Semigroup) Assoc(a, b, c S.carrier) (a * b) * c == a * (b*c) {
-	exact S.mulAssoc(a, b, c)
+    exact S.mulAssoc(a, b, c)
 }
 ```
 
@@ -417,15 +417,15 @@ Continuing the example, we can define the notion of a morphism between semigroup
 <!-- continue -->
 ```go
 type Morphism[S1, S2 Semigroup] struct {
-	mor     func(S1.carrier) S2.carrier
-	respMul forall(a, b S1.carrier) mor(a * b) == mor(a) * mor(b)
+    mor     func(S1.carrier) S2.carrier
+    respMul forall(a, b S1.carrier) mor(a * b) == mor(a) * mor(b)
 }
 
 theorem RespMul3[S1, S2 Semigroup](f Morphism[S1, S2], a S1.carrier) f.mor(a * a * a) == f.mor(a) * f.mor(a) * f.mor(a) {
-	calc {
-		f.mor(a * a * a) == f.mor(a*a) * f.mor(a) : f.respMul(a*a, a)
-		_ == f.mor(a) * f.mor(a) * f.mor(a)       : proof { rewrite f.respMul }
-	}
+    calc {
+        f.mor(a * a * a) == f.mor(a*a) * f.mor(a) : f.respMul(a*a, a)
+        _ == f.mor(a) * f.mor(a) * f.mor(a)       : proof { rewrite f.respMul }
+    }
 }
 ```
 

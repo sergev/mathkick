@@ -2,34 +2,34 @@
 // for structures (§6.7.3).
 
 type Point struct {
-	x, y Nat
+    x, y Nat
 }
 
 type Pair[A, B Type] struct {
-	fst A
-	snd B
+    fst A
+    snd B
 }
 
 // A proof field takes no part.
 type Pos struct {
-	n Nat
-	h n > 0
+    n Nat
+    h n > 0
 }
 
 type Empty struct {
 }
 
 type Outer struct {
-	p  Point
-	q  Pair[Nat, Bool]
-	ps List[Point]
+    p  Point
+    q  Pair[Nat, Bool]
+    ps List[Point]
 }
 
 var [A Type]
 
 // A parameter from a variable.
 type Box struct {
-	v A
+    v A
 }
 
 #eval decide(List[Nat]{1, 2} == {1, 2})
@@ -52,10 +52,10 @@ func isOrigin(p Point) Bool { if p == Point{0, 0} { true } else { false } }
 #eval isOrigin({0, 1})
 
 func count(xs List[Nat], x Nat) Nat {
-	switch xs {
-	case {}:         0
-	case Cons(y, t): if x == y { 1 + count(t, x) } else { count(t, x) }
-	}
+    switch xs {
+    case {}:         0
+    case Cons(y, t): if x == y { 1 + count(t, x) } else { count(t, x) }
+    }
 }
 
 #eval count({1, 2, 1}, 1)
@@ -64,7 +64,7 @@ theorem PointNe() Point{1, 2} != {1, 3} { decide }
 
 // A declared instance takes precedence over the derived one.
 type Mod2 struct {
-	n Nat
+    n Nat
 }
 
 instance Mod2Eq DecidableEq[Mod2] {decEq: Mod2.DecidableEq.decEq}

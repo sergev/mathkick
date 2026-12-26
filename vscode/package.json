@@ -65,7 +65,7 @@
     "configurationDefaults": {
       "[mathkick]": {
         "editor.formatOnSave": true,
-        "editor.insertSpaces": false,
+        "editor.insertSpaces": true,
         "editor.tabSize": 4
       }
     }

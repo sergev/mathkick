@@ -40,10 +40,10 @@ Throughout the text you will find examples of code like the one below:
 
 ```go
 theorem AndCommutative(p, q Prop) p && q -> q && p {
-	intro hpq
-	hp := hpq.left
-	hq := hpq.right
-	exact {hq, hp}
+    intro hpq
+    hp := hpq.left
+    hq := hpq.right
+    exact {hq, hp}
 }
 ```
 
@@ -51,8 +51,8 @@ To run an example, put it into a file, and check the file:
 
 ```go
 theorem AndCommutative(p, q Prop) p && q -> q && p {
-	intro {hp, hq}
-	exact {hq, hp}
+    intro {hp, hq}
+    exact {hq, hp}
 }
 
 #check AndCommutative // AndCommutative(p, q Prop, x p && q) q && p

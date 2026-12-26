@@ -1,7 +1,7 @@
 // errorcheck
 
 type Point struct {
-	x, y Nat
+    x, y Nat
 }
 
 func (p Point) x() Nat { 0 } // ERROR "x redeclared in Point"
@@ -24,7 +24,7 @@ func (p Point) twice(p Nat) Nat { p } // ERROR "duplicate|redeclared|shadows"
 
 // Receivers of auxiliary types (§6.7.2).
 type Rose inductive {
-	Node(cs List[Rose])
+    Node(cs List[Rose])
 }
 
 func (x Rose.Vec) bad() Nat { 0 } // ERROR "undefined: Rose.Vec"

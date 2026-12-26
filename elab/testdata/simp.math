@@ -1,10 +1,10 @@
 // simp (§7.8).
 
 func add(m, n Nat) Nat {
-	switch n {
-	case Zero:    m
-	case Succ(k): Succ(add(m, k))
-	}
+    switch n {
+    case Zero:    m
+    case Succ(k): Succ(add(m, k))
+    }
 }
 
 @simp
@@ -12,10 +12,10 @@ theorem AddZeroL(n Nat) add(n, Zero) == n { rfl }
 
 @simp
 theorem ZeroAddL(n Nat) add(Zero, n) == n {
-	induction n {
-	case Zero:        rfl
-	case Succ(k, ih): exact CongrArg(Nat.Succ, ih)
-	}
+    induction n {
+    case Zero:        rfl
+    case Succ(k, ih): exact CongrArg(Nat.Succ, ih)
+    }
 }
 
 // Equations, inside applications, to a closed goal.
@@ -23,8 +23,8 @@ theorem nested(n Nat) add(add(Zero, n), Zero) == n { simp }
 
 // Equivalences of the prelude, under the connectives.
 theorem connectives(a Prop, h a) (a && True) || False {
-	simp
-	exact h
+    simp
+    exact h
 }
 
 theorem bools(b Bool) and(b, true) == b && (False || True) { simp }
@@ -51,37 +51,37 @@ theorem onlyListed(n Nat) add(Zero, n) == n && True { simp only ZeroAddL, AndTru
 
 // The new target, when simp does not close it.
 theorem leaves(n, m Nat, h n == m) add(n, Zero) == m {
-	simp
-	exact h
+    simp
+    exact h
 }
 
 // simp at a hypothesis, which closes the goal if it becomes False.
 theorem atHyp(b Bool, h and(b, true) == false) b == false {
-	simp at h
-	exact h
+    simp at h
+    exact h
 }
 
 theorem atFalse(a Prop, h a && False) a {
-	simp at h
+    simp at h
 }
 
 // A conditional rule: its hypothesis is discharged by one in scope.
 theorem conditional(f func(n Nat) Nat, hf forall(n Nat) n == 0 -> f(n) == 7, h 3 == 0) f(3) == 7 {
-	simp hf
+    simp hf
 }
 
 // A permutation rule applies only when it makes the term smaller, so
 // that both sides reach the same form.
 theorem permutation(a, b Nat, c forall(x, y Nat) x + y == y + x) b + a == a + b {
-	simp only c
+    simp only c
 }
 
 // Closed arithmetic, and closed decidable propositions.
 theorem ground() 2 + 3*4 == 14 && !(3 < 2) { simp }
 
 theorem groundAt(n Nat, h n == 2 + 3) n == 5 {
-	simp at h
-	exact h
+    simp at h
+    exact h
 }
 
 // Equations between constructors: different ones are False, the same
@@ -93,8 +93,8 @@ theorem succNe(n Nat) n + 1 != 0 { simp }
 theorem ctorAt(xs List[Nat], h List.Cons(1, xs) == List.Nil) False { simp at h }
 
 theorem injAt(x, y Nat, s, t List[Nat], h List.Cons(x, s) == List.Cons(y, t)) x == y {
-	simp at h
-	exact h.left
+    simp at h
+    exact h.left
 }
 
 theorem injField(xs List[Nat]) List.Cons(1, xs) != List.Cons(2, xs) { simp }
@@ -102,19 +102,19 @@ theorem injField(xs List[Nat]) List.Cons(1, xs) != List.Cons(2, xs) { simp }
 theorem injIff(xs, ys List[Nat]) (List.Cons(1, xs) == List.Cons(1, ys)) <-> xs == ys { simp }
 
 type pair struct {
-	a Nat
-	b Bool
+    a Nat
+    b Bool
 }
 
 theorem injStruct(x, y Nat, h pair.Mk(x, true) == pair.Mk(y, true)) x == y {
-	simp at h
-	exact h
+    simp at h
+    exact h
 }
 
 // A proof field may depend on an earlier field.
 type pos struct {
-	n Nat
-	h n > 0
+    n Nat
+    h n > 0
 }
 
 theorem injDep(m, n Nat, hm m > 0, hn n > 0) pos.Mk(m, hm) == pos.Mk(n, hn) <-> m == n { simp }
@@ -134,13 +134,13 @@ theorem IffTrueFalse(p Prop, hp p) (p <-> True) && ((1 == 2) <-> False) { simp h
 // Ordered rewriting: with left commutativity, commutativity and
 // associativity give one form, and do not undo each other.
 theorem Canonical(
-	f func(Nat, Nat) Nat,
-	c forall(x, y Nat) f(x, y) == f(y, x),
-	a forall(x, y, z Nat) f(f(x, y), z) == f(x, f(y, z)),
-	l forall(x, y, z Nat) f(x, f(y, z)) == f(y, f(x, z)),
-	w, x, y, z Nat,
+    f func(Nat, Nat) Nat,
+    c forall(x, y Nat) f(x, y) == f(y, x),
+    a forall(x, y, z Nat) f(f(x, y), z) == f(x, f(y, z)),
+    l forall(x, y, z Nat) f(x, f(y, z)) == f(y, f(x, z)),
+    w, x, y, z Nat,
 ) f(f(x, y), f(z, w)) == f(f(w, z), f(y, x)) {
-	simp c, a, l
+    simp c, a, l
 }
 
 // A premise proves the conclusion, with no rules.

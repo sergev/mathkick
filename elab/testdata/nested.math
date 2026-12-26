@@ -3,7 +3,7 @@
 
 // Rose trees.
 type Tree[A Type] inductive {
-	Node(label A, children List[Tree[A]])
+    Node(label A, children List[Tree[A]])
 }
 
 #check Tree.Node
@@ -21,8 +21,8 @@ func two() Tree[Nat] { Node(1, Cons(leaf(2), Cons(leaf(3), Nil))) }
 
 // Children in pairs.
 type PTree inductive {
-	Leaf
-	Branch(kids Prod[PTree, PTree])
+    Leaf
+    Branch(kids Prod[PTree, PTree])
 }
 
 #check PTree.Branch
@@ -30,7 +30,7 @@ type PTree inductive {
 
 // Occurrences that nest.
 type LTree inductive {
-	Node(rows List[List[LTree]])
+    Node(rows List[List[LTree]])
 }
 
 #check LTree.Node
@@ -65,63 +65,63 @@ type LTree inductive {
 var [A Type]
 
 func (t Tree[A]) size() Nat {
-	switch t {
-	case Node(_, cs): cs.size() + 1
-	}
+    switch t {
+    case Node(_, cs): cs.size() + 1
+    }
 }
 
 func (cs Tree.List[A]) size() Nat {
-	switch cs {
-	case Nil:        0
-	case Cons(t, r): t.size() + r.size()
-	}
+    switch cs {
+    case Nil:        0
+    case Cons(t, r): t.size() + r.size()
+    }
 }
 
 func (xs List[A]) app(ys List[A]) List[A] {
-	switch xs {
-	case Nil:        ys
-	case Cons(x, r): Cons(x, r.app(ys))
-	}
+    switch xs {
+    case Nil:        ys
+    case Cons(x, r): Cons(x, r.app(ys))
+    }
 }
 
 func (t Tree[A]) flatten() List[A] {
-	switch t {
-	case Node(a, cs): Cons(a, flattenAll(cs))
-	}
+    switch t {
+    case Node(a, cs): Cons(a, flattenAll(cs))
+    }
 }
 
 func flattenAll(cs Tree.List[A]) List[A] {
-	switch cs {
-	case Nil:        Nil
-	case Cons(t, r): t.flatten().app(flattenAll(r))
-	}
+    switch cs {
+    case Nil:        Nil
+    case Cons(t, r): t.flatten().app(flattenAll(r))
+    }
 }
 
 func (t Tree[A]) mirror() Tree[A] {
-	switch t {
-	case Node(a, cs): Node(a, mirrorAll(cs, Nil))
-	}
+    switch t {
+    case Node(a, cs): Node(a, mirrorAll(cs, Nil))
+    }
 }
 
 func mirrorAll(cs, acc Tree.List[A]) Tree.List[A] {
-	switch cs {
-	case Nil:        acc
-	case Cons(t, r): mirrorAll(r, Cons(t.mirror(), acc))
-	}
+    switch cs {
+    case Nil:        acc
+    case Cons(t, r): mirrorAll(r, Cons(t.mirror(), acc))
+    }
 }
 
 // A List function applies to the children through ToList.
 func (xs List[A]) length() Nat {
-	switch xs {
-	case Nil:        0
-	case Cons(_, r): r.length() + 1
-	}
+    switch xs {
+    case Nil:        0
+    case Cons(_, r): r.length() + 1
+    }
 }
 
 func (t Tree[A]) degree() Nat {
-	switch t {
-	case Node(_, cs): Tree.List.ToList(cs).length()
-	}
+    switch t {
+    case Node(_, cs): Tree.List.ToList(cs).length()
+    }
 }
 
 func three() Tree[Nat] { Node(1, Cons(two(), Cons(leaf(4), Nil))) }
@@ -139,19 +139,19 @@ func three() Tree[Nat] { Node(1, Cons(two(), Cons(leaf(4), Nil))) }
 #check mirrorAll.Unfold
 
 theorem sizePos(t Tree[A]) 0 < t.size() {
-	cases t {
-	case Node(_, cs): rfl
-	}
+    cases t {
+    case Node(_, cs): rfl
+    }
 }
 
 theorem MirrorNode(a A, cs Tree.List[A]) Tree.Node(a, cs).mirror() == Tree.Node(a, mirrorAll(cs, Nil)) { exact Tree.mirror.Eq1 }
 
 // Patterns go through the auxiliary type.
 func firstChild(t, d Tree[A]) Tree[A] {
-	switch t {
-	case Node(_, Cons(c, _)): c
-	default:                  d
-	}
+    switch t {
+    case Node(_, Cons(c, _)): c
+    default:                  d
+    }
 }
 
 #eval firstChild(three(), leaf(0)).flatten()
@@ -163,17 +163,17 @@ theorem PasteNested() Tree.List.ToList(Cons(leaf(2), Nil)) == (List[Tree[Nat]]{T
 
 // List patterns and literals on nested occurrences.
 func isLeaf(t Tree[A]) Bool {
-	switch t {
-	case Node(_, {}): true
-	default:          false
-	}
+    switch t {
+    case Node(_, {}): true
+    default:          false
+    }
 }
 
 func onlyChild(t Tree[A], d A) A {
-	switch t {
-	case Node(_, {Node(x, _)}): x
-	default:                    d
-	}
+    switch t {
+    case Node(_, {Node(x, _)}): x
+    default:                    d
+    }
 }
 
 #eval List{isLeaf(leaf(1)), isLeaf(Tree.Node(1, {leaf(2)}))}

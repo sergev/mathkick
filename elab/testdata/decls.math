@@ -9,17 +9,17 @@ func id[u Level, A Sort(u)](x A) A { x }
 func idNat(n Nat) Nat { id[Nat](n) }
 
 func compose[A, B, C Type](g func(B) C, f func(A) B) func(A) C {
-	func(x A) { g(f(x)) }
+    func(x A) { g(f(x)) }
 }
 
 func twice(f func(Nat) Nat) Nat -> Nat { compose[Nat, Nat, Nat](f, f) }
 
 theorem DoubleZero() double(Nat.Zero) == Nat.Zero {
-	exact Eq.Refl[Nat, Nat.Zero]
+    exact Eq.Refl[Nat, Nat.Zero]
 }
 
 theorem FourIsFour() four() == double(double(Nat.Succ(Nat.Zero))) {
-	exact Eq.Refl[Nat, four]
+    exact Eq.Refl[Nat, four]
 }
 
 theorem Refl[A Type](x A) x == x { exact Eq.Refl[A, x] }
@@ -42,7 +42,7 @@ theorem EqRel(n Nat) eqRel[Nat](n, n) { exact Refl[Nat](n) }
 
 // Local definitions are lets: the kernel sees their values.
 theorem Let() Nat.Zero == Nat.Zero {
-	exact func() { z := Nat.Zero; Eq.Refl[Nat, z] }
+    exact func() { z := Nat.Zero; Eq.Refl[Nat, z] }
 }
 
 #check double

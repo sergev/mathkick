@@ -2,11 +2,11 @@ Tree.Node[A Type](label A, children List[Tree[A]]) Tree[A]
 Tree.List[A Type]() Type
 Tree.List.Cons[A Type](head Tree[A], tail List[Tree[A]]) List[Tree[A]]
 type Tree[A Type]() Type {
-	Node[A Type](label A, children List[Tree[A]]) Tree[A]
+    Node[A Type](label A, children List[Tree[A]]) Tree[A]
 }
 type Tree.List[A Type]() Type {
-	Nil[A Type]() List[Tree[A]]
-	Cons[A Type](head Tree[A], tail List[Tree[A]]) List[Tree[A]]
+    Nil[A Type]() List[Tree[A]]
+    Cons[A Type](head Tree[A], tail List[Tree[A]]) List[Tree[A]]
 }
 two : Tree[Nat]
 PTree.Branch(kids Prod[PTree, PTree]) PTree

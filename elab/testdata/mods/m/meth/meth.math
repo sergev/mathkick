@@ -8,8 +8,8 @@ theorem F() Nat.Fact(3) == 6 { exact Eq.Refl }
 theorem FactSucc(k Nat) (k + 1).Fact() == k.Fact() * (k+1) { exact Nat.Fact.Eq2 }
 
 theorem Unfolded(k Nat) (k + 1).Fact() == k.Fact() * (k+1) {
-	unfold Nat.Fact
-	rfl
+    unfold Nat.Fact
+    rfl
 }
 
 // A nested type of lib, with its auxiliary type.

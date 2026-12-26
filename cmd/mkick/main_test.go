@@ -38,12 +38,12 @@ func TestCheck(t *testing.T) {
 	}
 	// trace prints the proof state as notes, and the check succeeds.
 	code, _, stderr = runCmd(t, "", "prove", "-cache=false", "-color=never", "testdata/trace.math")
-	wantTrace := "testdata/trace.math:2:2: note: trace: 1 goal\n" +
-		"    2 | \ttrace\n" +
-		"      | \t^\n" +
-		"testdata/trace.math:2:2: note: n Nat\n" +
-		"testdata/trace.math:2:2: note: h 0 < n\n" +
-		"testdata/trace.math:2:2: note: |- n != 0\n"
+	wantTrace := "testdata/trace.math:2:5: note: trace: 1 goal\n" +
+		"    2 |     trace\n" +
+		"      |     ^\n" +
+		"testdata/trace.math:2:5: note: n Nat\n" +
+		"testdata/trace.math:2:5: note: h 0 < n\n" +
+		"testdata/trace.math:2:5: note: |- n != 0\n"
 	if code != 0 || stderr != wantTrace {
 		t.Errorf("prove trace.math: exit %d\n%s", code, stderr)
 	}
@@ -60,12 +60,12 @@ func TestCheck(t *testing.T) {
 	}
 	// -v shows what auto, simp, and omega tried.
 	verboseNotes := []string{
-		"verbose.math:2:2: note: depth 5: |- a -> c: tried assumption, rfl, contradiction, intro\n",
-		"verbose.math:2:2: note:   depth 4: |- c: tried assumption, rfl, contradiction, omega, apply f, simp\n",
-		"verbose.math:6:2: note: h1: a ~> b\n",
-		"verbose.math:6:2: note: … 4981 more rewrites …\n",
-		"verbose.math:10:2: note: case right of x < y || y < x: y < x\n",
-		"verbose.math:10:2: note: fact: -1*x + y + 1 >= 0\n",
+		"verbose.math:2:5: note: depth 5: |- a -> c: tried assumption, rfl, contradiction, intro\n",
+		"verbose.math:2:5: note:   depth 4: |- c: tried assumption, rfl, contradiction, omega, apply f, simp\n",
+		"verbose.math:6:5: note: h1: a ~> b\n",
+		"verbose.math:6:5: note: … 4981 more rewrites …\n",
+		"verbose.math:10:5: note: case right of x < y || y < x: y < x\n",
+		"verbose.math:10:5: note: fact: -1*x + y + 1 >= 0\n",
 	}
 	for _, v := range []bool{false, true} {
 		args := []string{"prove", "-cache=false", "-color=never", "testdata/verbose.math"}

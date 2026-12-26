@@ -1,13 +1,13 @@
 import (
-	"std/bool"
-	"std/fin"
-	"std/nat"
-	"std/option"
-	"std/order"
-	"std/prod"
-	"std/set"
-	"std/strings"
-	"std/sum"
+    "std/bool"
+    "std/fin"
+    "std/nat"
+    "std/option"
+    "std/order"
+    "std/prod"
+    "std/set"
+    "std/strings"
+    "std/sum"
 )
 
 // simp closes routine goals of each package with its @simp lemmas alone.

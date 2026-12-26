@@ -3,7 +3,7 @@
 // From records to classes: first, the operation is passed by hand.
 
 type AddRec[A Type] struct {
-	add func(a, b A) A
+    add func(a, b A) A
 }
 
 func DoubleRec[A Type](s AddRec[A], x A) A { s.add(x, x) }
@@ -16,7 +16,7 @@ func DoubleRec[A Type](s AddRec[A], x A) A { s.add(x, x) }
 // Add, behind +, is such an interface; this one is a copy.
 
 type Plus[A Type] interface {
-	plus(a, b A) A
+    plus(a, b A) A
 }
 
 instance PlusNat Plus[Nat] {plus: Nat.Add}
@@ -33,10 +33,10 @@ func Double[A Type, inst Plus[A]](x A) A { plus(x, x) }
 // Instances with instance parameters: lists, added elementwise.
 
 func (xs List[A]) ZipWith[A Type](f func(a, b A) A, ys List[A]) List[A] {
-	switch xs, ys {
-	case Cons(a, s), Cons(b, t): Cons(f(a, b), s.ZipWith(f, t))
-	default:                     Nil
-	}
+    switch xs, ys {
+    case Cons(a, s), Cons(b, t): Cons(f(a, b), s.ZipWith(f, t))
+    default:                     Nil
+    }
 }
 
 instance PlusList[A Plus] Plus[List[A]] {plus: func(xs, ys List[A]) { xs.ZipWith(plus, ys) }}
@@ -46,7 +46,7 @@ instance PlusList[A Plus] Plus[List[A]] {plus: func(xs, ys List[A]) { xs.ZipWith
 // Inhabited types.
 
 type Inhabited[A Type] interface {
-	Default A
+    Default A
 }
 
 instance InhabitedBool Inhabited[Bool] {Default: true}
@@ -72,7 +72,7 @@ theorem Ex() Foo.Default == Prod[Nat, Nat]{Default, Default} { rfl }
 // Local instances: an instance is named, and can be passed explicitly.
 
 type Point struct {
-	x, y Nat
+    x, y Nat
 }
 
 func AddPoint() Plus[Point] { {plus: func(a, b Point) { Point{a.x + b.x, a.y + b.y} }} }
@@ -84,7 +84,7 @@ func DoublePoint(p Point) Point { Double[inst: AddPoint](p) }
 // Decidable propositions: if takes a decidable condition.
 
 func Step(a, b, x Nat) Nat {
-	if x < a || x > b { 0 } else { 1 }
+    if x < a || x > b { 0 } else { 1 }
 }
 
 #eval Step(2, 5, 1) // 0
@@ -99,29 +99,29 @@ theorem Decide4() True && 2 == 1 + 1 { decide }
 // no CoeSort or CoeFun, so S.carrier and f.mor are written out.
 
 type Semigroup struct {
-	carrier  Type
-	mul      func(a, b carrier) carrier
-	mulAssoc forall(a, b, c carrier) mul(mul(a, b), c) == mul(a, mul(b, c))
+    carrier  Type
+    mul      func(a, b carrier) carrier
+    mulAssoc forall(a, b, c carrier) mul(mul(a, b), c) == mul(a, mul(b, c))
 }
 
 theorem (S Semigroup) Assoc(a, b, c S.carrier) S.mul(S.mul(a, b), c) == S.mul(a, S.mul(b, c)) {
-	exact S.mulAssoc(a, b, c)
+    exact S.mulAssoc(a, b, c)
 }
 
 type Morphism[S1, S2 Semigroup] struct {
-	mor     func(S1.carrier) S2.carrier
-	respMul forall(a, b S1.carrier) mor(S1.mul(a, b)) == S2.mul(mor(a), mor(b))
+    mor     func(S1.carrier) S2.carrier
+    respMul forall(a, b S1.carrier) mor(S1.mul(a, b)) == S2.mul(mor(a), mor(b))
 }
 
 theorem RespMul[S1, S2 Semigroup](f Morphism[S1, S2], a, b S1.carrier) f.mor(S1.mul(a, b)) == S2.mul(f.mor(a), f.mor(b)) {
-	exact f.respMul(a, b)
+    exact f.respMul(a, b)
 }
 
 theorem RespMul3[S1, S2 Semigroup](f Morphism[S1, S2], a S1.carrier) f.mor(S1.mul(S1.mul(a, a), a)) == S2.mul(S2.mul(f.mor(a), f.mor(a)), f.mor(a)) {
-	calc {
-		f.mor(S1.mul(S1.mul(a, a), a)) == S2.mul(f.mor(S1.mul(a, a)), f.mor(a)) : proof { rewrite RespMul(f) }
-		_ == S2.mul(S2.mul(f.mor(a), f.mor(a)), f.mor(a))                       : proof { rewrite RespMul(f) }
-	}
+    calc {
+        f.mor(S1.mul(S1.mul(a, a), a)) == S2.mul(f.mor(S1.mul(a, a)), f.mor(a)) : proof { rewrite RespMul(f) }
+        _ == S2.mul(S2.mul(f.mor(a), f.mor(a)), f.mor(a))                       : proof { rewrite RespMul(f) }
+    }
 }
 
 // The natural numbers under addition, and doubling as a morphism.
@@ -129,7 +129,7 @@ theorem RespMul3[S1, S2 Semigroup](f Morphism[S1, S2], a S1.carrier) f.mor(S1.mu
 func NatAdd() Semigroup { {Nat, Nat.Add, func(a, b, c Nat) { a.AddAssoc(b, c) }} }
 
 func DoubleMor() Morphism[NatAdd, NatAdd] {
-	{func(n Nat) { 2 * n }, func(a, b Nat) { proof { show 2*(a+b) == 2*a + 2*b; omega } }}
+    {func(n Nat) { 2 * n }, func(a, b Nat) { proof { show 2*(a+b) == 2*a + 2*b; omega } }}
 }
 
 #eval DoubleMor.mor(21) // 42

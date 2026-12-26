@@ -1,7 +1,7 @@
 // errorcheck
 
 type Point struct {
-	x, y Nat
+    x, y Nat
 }
 
 // §5.7: logical operators take propositions.
@@ -30,8 +30,8 @@ func few() Point { Point{1} }              // ERROR "too few values"
 func notOne() Nat { Nat{} }                // ERROR "not a type with one constructor"
 
 func anon() Nat {
-	p := {1, 2} // ERROR "cannot infer the type of \{…\}"
-	0
+    p := {1, 2} // ERROR "cannot infer the type of \{…\}"
+    0
 }
 
 // A conversion without a coercion (§5.6).
@@ -39,11 +39,11 @@ func toNat(i Int) Nat { Nat(i) } // ERROR "cannot convert i to Nat"
 
 // Conditions (§5.11).
 func undecidable(p Prop) Nat {
-	if p { 1 } else { 2 } // ERROR "cannot find an instance of Decidable\[p\]"
+    if p { 1 } else { 2 } // ERROR "cannot find an instance of Decidable\[p\]"
 }
 
 func notProp(n Nat) Nat {
-	if n { 1 } else { 2 } // ERROR "n is not a proposition"
+    if n { 1 } else { 2 } // ERROR "n is not a proposition"
 }
 
 func decideNat(n Nat) Bool { decide(n) } // ERROR "decide takes a proposition"

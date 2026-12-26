@@ -5,8 +5,8 @@ var [n Nat]
 
 // A natural number below n.
 type Fin struct {
-	Val  Nat
-	IsLt Val < n
+    Val  Nat
+    IsLt Val < n
 }
 
 // Numerals: k is k % (n + 1) in Fin[n + 1].
@@ -23,21 +23,21 @@ func (i Fin[n]) CastSucc() Fin[n+1] { Fin.Mk[n: n+1](i.Val, proof { var h i.Val 
 
 // Values are equal when their numbers are.
 theorem (i Fin[n]) Ext(j Fin[n], h i.Val == j.Val) i == j {
-	cases i {
-	case Mk(a, ha):
-		cases j {
-		case Mk(b, hb):
-			var e a == b = h
-			subst e
-			rfl
-		}
-	}
+    cases i {
+    case Mk(a, ha):
+        cases j {
+        case Mk(b, hb):
+            var e a == b = h
+            subst e
+            rfl
+        }
+    }
 }
 
 theorem (i Fin[n]) ExtIff(j Fin[n]) i == j <-> i.Val == j.Val {
-	constructor
-	intro h; rewrite h
-	intro h; exact i.Ext(j, h)
+    constructor
+    intro h; rewrite h
+    intro h; exact i.Ext(j, h)
 }
 
 @simp
@@ -55,15 +55,15 @@ theorem ValLast(m Nat) Last(m).Val == m { rfl }
 theorem (i Fin[n]) ValLt() i.Val < n { exact i.IsLt }
 
 theorem (i Fin[n+1]) LeLast() i.Val <= Last(n).Val {
-	show i.Val <= n
-	var h i.Val < n + 1 = i.IsLt
-	omega
+    show i.Val <= n
+    var h i.Val < n + 1 = i.IsLt
+    omega
 }
 
 // Fin[0] is empty.
 theorem (i Fin[0]) Elim0() False {
-	var h i.Val < 0 = i.IsLt
-	omega
+    var h i.Val < 0 = i.IsLt
+    omega
 }
 
 // Decidable equality, by the numbers.

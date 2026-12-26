@@ -18,7 +18,7 @@ func TestFormatting(t *testing.T) {
 	c.initialize()
 	format := func(uri string) json.RawMessage {
 		t.Helper()
-		m := c.request("textDocument/formatting", map[string]any{"textDocument": map[string]any{"uri": uri}, "options": map[string]any{"tabSize": 4, "insertSpaces": false}})
+		m := c.request("textDocument/formatting", map[string]any{"textDocument": map[string]any{"uri": uri}, "options": map[string]any{"tabSize": 4, "insertSpaces": true}})
 		if m.Error != nil {
 			t.Fatalf("formatting: %v", m.Error)
 		}
@@ -153,7 +153,7 @@ func TestCompletionExercises(t *testing.T) {
 		return out
 	}
 	// At the start of the tactic after "simp at h".
-	i := strings.Index(text, "\texact h.right") + 1
+	i := strings.Index(text, "exact h.right")
 	ls := labels(w.complete(path, text, i, ""))
 	for _, want := range []string{"a", "xs", "h", "exact", "simp", "list", "MapLength"} {
 		if !slices.Contains(ls, want) {

@@ -2,57 +2,57 @@ import "std/nat"
 
 // Gauss: twice the sum of 0, …, n is n(n + 1).
 func sumTo(n Nat) Nat {
-	switch n {
-	case Zero:    0
-	case Succ(k): sumTo(k) + (k + 1)
-	}
+    switch n {
+    case Zero:    0
+    case Succ(k): sumTo(k) + (k + 1)
+    }
 }
 
 theorem Gauss(n Nat) 2 * sumTo(n) == n * (n+1) {
-	induction n {
-	case Zero: rfl
-	case Succ(k, ih):
-		show 2 * (sumTo(k)+(k+1)) == (k+1) * (k+1+1)
-		rewrite Nat.LeftDistrib(2, sumTo(k), k+1), ih
-		ring
-	}
+    induction n {
+    case Zero: rfl
+    case Succ(k, ih):
+        show 2 * (sumTo(k)+(k+1)) == (k+1) * (k+1+1)
+        rewrite Nat.LeftDistrib(2, sumTo(k), k+1), ih
+        ring
+    }
 }
 
 // The sum of the first n odd numbers is n * n.
 func sumOdd(n Nat) Nat {
-	switch n {
-	case Zero:    0
-	case Succ(k): sumOdd(k) + (2*k + 1)
-	}
+    switch n {
+    case Zero:    0
+    case Succ(k): sumOdd(k) + (2*k + 1)
+    }
 }
 
 theorem SumOdd(n Nat) sumOdd(n) == n * n {
-	induction n {
-	case Zero: rfl
-	case Succ(k, ih):
-		show sumOdd(k) + (2*k+1) == (k+1)*(k+1)
-		rewrite ih
-		ring
-	}
+    induction n {
+    case Zero: rfl
+    case Succ(k, ih):
+        show sumOdd(k) + (2*k+1) == (k+1)*(k+1)
+        rewrite ih
+        ring
+    }
 }
 
 // Parity: one of two consecutive numbers is even, so their product is.
 theorem EvenOrOdd(n Nat) nat.Dvd(2, n) || nat.Dvd(2, n+1) {
-	if h := n % 2 == 0 {
-		left; exact n.DvdOfModEqZero(2, h)
-	} else {
-		right
-		exists n/2 + 1
-		var e 2*(n/2) + n%2 == n = n.DivAddMod(2)
-		omega
-	}
+    if h := n % 2 == 0 {
+        left; exact n.DvdOfModEqZero(2, h)
+    } else {
+        right
+        exists n/2 + 1
+        var e 2*(n/2) + n%2 == n = n.DivAddMod(2)
+        omega
+    }
 }
 
 theorem EvenProduct(n Nat) nat.Dvd(2, n*(n+1)) {
-	cases EvenOrOdd(n) {
-	case Inl(h): exact nat.DvdMul(h, n+1)
-	case Inr(h): rewrite n.MulComm(n + 1); exact nat.DvdMul(h, n)
-	}
+    cases EvenOrOdd(n) {
+    case Inl(h): exact nat.DvdMul(h, n+1)
+    case Inr(h): rewrite n.MulComm(n + 1); exact nat.DvdMul(h, n)
+    }
 }
 
 theorem EvenSum(a, b Nat, ha nat.Dvd(2, a), hb nat.Dvd(2, b)) nat.Dvd(2, a+b) { exact nat.DvdAdd(ha, hb) }
@@ -66,14 +66,14 @@ theorem DvdTransEx(a, b, c Nat, h1 nat.Dvd(a, b), h2 nat.Dvd(b, c)) nat.Dvd(a, c
 
 // Consecutive numbers are coprime.
 theorem GcdSucc(n Nat) nat.Gcd(n, n+1) == 1 {
-	exact nat.DvdOne(nat.DvdAddRight[c: 1](nat.GcdDvdLeft(n, n+1), nat.GcdDvdRight(n, n+1)))
+    exact nat.DvdOne(nat.DvdAddRight[c: 1](nat.GcdDvdLeft(n, n+1), nat.GcdDvdRight(n, n+1)))
 }
 
 theorem GcdValue() nat.Gcd(84, 36) == 12 { rfl }
 
 // The gcd divides every combination.
 theorem GcdDvdComb(a, b, x, y Nat) nat.Dvd(nat.Gcd(a, b), a*x+b*y) {
-	exact nat.DvdAdd(nat.DvdMul(nat.GcdDvdLeft(a, b), x), nat.DvdMul(nat.GcdDvdRight(a, b), y))
+    exact nat.DvdAdd(nat.DvdMul(nat.GcdDvdLeft(a, b), x), nat.DvdMul(nat.GcdDvdRight(a, b), y))
 }
 
 // Primes.

@@ -28,7 +28,7 @@ We could then introduce, for each proposition `p`, another type `Proof[p]`, for 
 <!-- continue -->
 ```go
 type Proof[p1 Prop] struct {
-	pf p1
+    pf p1
 }
 
 axiom AndCommut() Proof[Implies(p && q, q && p)]
@@ -86,7 +86,7 @@ In the propositions-as-types paradigm, theorems involving only `->` can be prove
 var [p, q Prop]
 
 theorem T1() p -> q -> p {
-	exact func(hp p) { func(hq q) { hp } }
+    exact func(hp p) { func(hq q) { hp } }
 }
 ```
 
@@ -102,7 +102,7 @@ The parameters `hp` and `hq` can be viewed as temporary assumptions in the proof
 var [p, q Prop]
 
 theorem T1() p -> q -> p {
-	exact func(hp p, hq q) { p(hp) }
+    exact func(hp p, hq q) { p(hp) }
 }
 ```
 
@@ -155,7 +155,7 @@ As another example, let us consider the composition function discussed in the la
 var [p, q, r Prop]
 
 theorem T2(h1 q -> r, h2 p -> q) p -> r {
-	exact func(h3 p) { h1(h2(h3)) }
+    exact func(h3 p) { h1(h2(h3)) }
 }
 ```
 
@@ -254,10 +254,10 @@ The *or-elimination* rule is slightly more complicated. The idea is that we can 
 <!-- continue -->
 ```go
 theorem OrSwap(h p || q) q || p {
-	exact switch h {
-	case Inl(hp): Or.Inr(hp)
-	case Inr(hq): Or.Inl(hq)
-	}
+    exact switch h {
+    case Inl(hp): Or.Inr(hp)
+    case Inr(hq): Or.Inl(hq)
+    }
 }
 ```
 
@@ -271,7 +271,7 @@ Negation, `!p`, is actually defined to be `p -> False`, so we prove `!p` by deri
 var [p, q, r Prop]
 
 theorem ModusTollens(hpq p -> q, hnq !q) !p {
-	exact func(hp p) { hnq(hpq(hp)) }
+    exact func(hp p) { hnq(hpq(hp)) }
 }
 ```
 
@@ -299,10 +299,10 @@ The expression `Iff{h1, h2}` produces a proof of `p <-> q` from proofs `h1` of `
 var [p, q Prop]
 
 theorem AndSwap() p && q <-> q && p {
-	exact Iff{
-		func(h p && q) { And{h.right, h.left} },
-		func(h q && p) { And{h.right, h.left} },
-	}
+    exact Iff{
+        func(h p && q) { And{h.right, h.left} },
+        func(h q && p) { And{h.right, h.left} },
+    }
 }
 
 #check AndSwap[p, q] // AndSwap : p && q <-> q && p
@@ -320,9 +320,9 @@ Long proofs are easier to write and to read in steps. A local definition introdu
 var [p, q Prop]
 
 theorem AndSwap(h p && q) q && p {
-	hp := h.left
-	hq := h.right
-	exact {hq, hp}
+    hp := h.left
+    hq := h.right
+    exact {hq, hp}
 }
 ```
 
@@ -331,9 +331,9 @@ The type of the fact can be stated as well, and that often makes a proof clearer
 <!-- continue -->
 ```go
 theorem AndSwap2(h p && q) q && p {
-	var hp p = h.left
-	var hq q = h.right
-	exact {hq, hp}
+    var hp p = h.left
+    var hq q = h.right
+    exact {hq, hp}
 }
 ```
 
@@ -342,11 +342,11 @@ This simple device is extremely useful when it comes to structuring long proofs,
 <!-- continue -->
 ```go
 theorem AndSwap3() p && q -> q && p {
-	exact func(h) {
-		hp := h.left
-		hq := h.right
-		{hq, hp}
-	}
+    exact func(h) {
+        hp := h.left
+        hq := h.right
+        {hq, hp}
+    }
 }
 ```
 
@@ -355,10 +355,10 @@ There is also a structured way of reasoning backwards from a goal, which models 
 <!-- continue -->
 ```go
 theorem AndSwap4(h p && q) q && p {
-	hp := h.left
-	apply func(hq q) { And{hq, hp} }
-	show q
-	exact h.right
+    hp := h.left
+    apply func(hq q) { And{hq, hp} }
+    show q
+    exact h.right
 }
 ```
 
@@ -383,10 +383,10 @@ One consequence of the law of the excluded middle is the principle of double-neg
 var [p, q Prop]
 
 theorem Dne(h !!p) p {
-	exact switch classical.Em(p) {
-	case Inl(hp):  hp
-	case Inr(hnp): switch h(hnp) {}
-	}
+    exact switch classical.Em(p) {
+    case Inl(hp):  hp
+    case Inr(hnp): switch h(hnp) {}
+    }
 }
 ```
 
@@ -397,7 +397,7 @@ The package also has the proof by contradiction as a theorem, `ByContradiction`:
 <!-- continue -->
 ```go
 theorem Dne2(h !!p) p {
-	exact classical.ByContradiction(func(h1 !p) { h(h1) })
+    exact classical.ByContradiction(func(h1 !p) { h(h1) })
 }
 ```
 
@@ -406,10 +406,10 @@ If you are not used to thinking constructively, it may take some time for you to
 <!-- continue -->
 ```go
 theorem NotAnd(h !(p && q)) !p || !q {
-	exact switch classical.Em(p) {
-	case Inl(hp):  Or.Inr(func(hq q) { h({hp, hq}) })
-	case Inr(hnp): Or.Inl(hnp)
-	}
+    exact switch classical.Em(p) {
+    case Inl(hp):  Or.Inr(func(hq q) { h({hp, hq}) })
+    case Inr(hnp): Or.Inl(hnp)
+    }
 }
 ```
 
@@ -482,31 +482,31 @@ var [p, q, r Prop]
 
 // Distributivity.
 theorem Distrib() p && (q || r) <-> (p && q) || (p && r) {
-	exact Iff{
-		func(h p && (q || r)) {
-			hp := h.left
-			switch h.right {
-			case Inl(hq): Or.Inl(And{hp, hq})
-			case Inr(hr): Or.Inr(And{hp, hr})
-			}
-		},
-		func(h p && q || p && r) {
-			switch h {
-			case Inl(hpq): And{hpq.left, Or.Inl(hpq.right)}
-			case Inr(hpr): And{hpr.left, Or.Inr(hpr.right)}
-			}
-		},
-	}
+    exact Iff{
+        func(h p && (q || r)) {
+            hp := h.left
+            switch h.right {
+            case Inl(hq): Or.Inl(And{hp, hq})
+            case Inr(hr): Or.Inr(And{hp, hr})
+            }
+        },
+        func(h p && q || p && r) {
+            switch h {
+            case Inl(hpq): And{hpq.left, Or.Inl(hpq.right)}
+            case Inr(hpr): And{hpr.left, Or.Inr(hpr.right)}
+            }
+        },
+    }
 }
 
 // An example that requires classical reasoning.
 theorem NotAndNot(h !(p && !q)) p -> q {
-	exact func(hp p) {
-		switch classical.Em(q) {
-		case Inl(hq):  hq
-		case Inr(hnq): switch h({hp, hnq}) {}
-		}
-	}
+    exact func(hp p) {
+        switch classical.Em(q) {
+        case Inl(hq):  hq
+        case Inr(hnq): switch h({hp, hnq}) {}
+        }
+    }
 }
 ```
 

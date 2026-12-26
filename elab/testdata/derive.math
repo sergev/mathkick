@@ -1,9 +1,9 @@
 // @derive (§6.10): an enumeration.
 @derive(DecidableEq, Inhabited)
 type Color inductive {
-	Red
-	Green
-	Blue
+    Red
+    Green
+    Blue
 }
 
 theorem Distinct() Color.Red != Color.Blue { decide }
@@ -17,8 +17,8 @@ theorem Same() Color.Green == Color.Green { decide }
 // takes an instance for A.
 @derive(DecidableEq, Inhabited)
 type Tree[A Type] inductive {
-	Leaf
-	Node(l Tree[A], x A, r Tree[A])
+    Leaf
+    Node(l Tree[A], x A, r Tree[A])
 }
 
 theorem TreeNe() Tree.Node(Tree.Leaf, 1, Tree.Leaf) != Tree.Node(Tree.Leaf, 2, Tree.Leaf) { decide }
@@ -32,7 +32,7 @@ theorem TreeEq() Tree.Node(Tree.Leaf, Bool.true, Tree.Leaf) == Tree.Node(Tree.Le
 // for the parameters only if it needs them.
 @derive(Inhabited)
 type Box[A Type] inductive {
-	Mk(x A)
+    Mk(x A)
 }
 
 #check Box.Inhabited
@@ -40,8 +40,8 @@ type Box[A Type] inductive {
 
 @derive(Inhabited)
 type Stream2 inductive {
-	More(x Nat, s Stream2)
-	Done(x Bool)
+    More(x Nat, s Stream2)
+    Done(x Bool)
 }
 
 #eval Default[A: Stream2]
@@ -49,7 +49,7 @@ type Stream2 inductive {
 // Structures: DecidableEq replaces the automatic instance.
 @derive(DecidableEq, Inhabited)
 type Point struct {
-	x, y Nat
+    x, y Nat
 }
 
 theorem PointNe() Point{1, 2} != Point{2, 1} { decide }
@@ -59,7 +59,7 @@ theorem PointNe() Point{1, 2} != Point{2, 1} { decide }
 // Proof fields are skipped.
 @derive(DecidableEq)
 type Pos inductive {
-	Mk(n Nat, h 0 < n)
+    Mk(n Nat, h 0 < n)
 }
 
 theorem PosEq() Pos.Mk(1, proof { decide }) == Pos.Mk(1, proof { omega }) { decide }

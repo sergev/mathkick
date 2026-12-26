@@ -1,10 +1,10 @@
 // Package exercises holds textbook exercises proved with the standard
 // library (Roadmap M15): each a theorem with a short proof.
 //
-//	arith.math    sums, parity, divisibility, gcd, primes, powers (std/nat)
-//	lists.math    reverse, length, membership, map, filter, take, folds (std/list)
-//	sort.math     insertion sort returns a sorted permutation
-//	options.math  safe division, map, bind, decidable equality (std/option)
-//	sets.math     the distributive and De Morgan laws, set-builder notation (std/set)
-//	orders.math   min, max, trichotomy, and calc (std/order)
-//	simp.math     goals of each package that simp closes alone
+//    arith.math    sums, parity, divisibility, gcd, primes, powers (std/nat)
+//    lists.math    reverse, length, membership, map, filter, take, folds (std/list)
+//    sort.math     insertion sort returns a sorted permutation
+//    options.math  safe division, map, bind, decidable equality (std/option)
+//    sets.math     the distributive and De Morgan laws, set-builder notation (std/set)
+//    orders.math   min, max, trichotomy, and calc (std/order)
+//    simp.math     goals of each package that simp closes alone

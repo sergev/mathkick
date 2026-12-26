@@ -5,8 +5,8 @@ axiom A() Prop
 axiom A() Prop // ERROR "A redeclared in this package"
 
 type T inductive {
-	C
-	C // ERROR "C redeclared in T"
+    C
+    C // ERROR "C redeclared in T"
 }
 
 // Attributes.

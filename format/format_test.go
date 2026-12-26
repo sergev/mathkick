@@ -84,31 +84,31 @@ func TestExamples(t *testing.T) {
 
 func TestFormat(t *testing.T) {
 	tests := []struct{ src, want string }{
-		// Indentation with tabs; Unicode spellings become ASCII (§4.6).
-		{"func f(x ℕ) Prop {\n    ∀(y ℕ) x ≤ y ∧ ¬(x ≠ y) → x ≥ y ↔ ∃(z ℕ) True\n}\n",
-			"func f(x ℕ) Prop {\n\tforall(y ℕ) x <= y && !(x != y) -> x >= y <-> exists(z ℕ) True\n}\n"},
+		// Indentation with four spaces, also from tabs; Unicode spellings become ASCII (§4.6).
+		{"func f(x ℕ) Prop {\n\t∀(y ℕ) x ≤ y ∧ ¬(x ≠ y) → x ≥ y ↔ ∃(z ℕ) True\n}\n",
+			"func f(x ℕ) Prop {\n    forall(y ℕ) x <= y && !(x != y) -> x >= y <-> exists(z ℕ) True\n}\n"},
 		// Operator spacing by precedence, as gofmt does.
 		{"func f() Nat { a+b*c }\nfunc g() Nat { f(a+b, c*d) }\nfunc h() Nat { x ^ 2 + 1 }\nfunc k() Nat { a - -b }\n",
 			"func f() Nat { a + b*c }\nfunc g() Nat { f(a+b, c*d) }\nfunc h() Nat { x^2 + 1 }\nfunc k() Nat { a - -b }\n"},
 		// Blank lines: runs collapse to one, and none start a block.
 		{"func f() Nat {\n\n\tx := 1\n\n\n\tx\n}\n",
-			"func f() Nat {\n\tx := 1\n\n\tx\n}\n"},
+			"func f() Nat {\n    x := 1\n\n    x\n}\n"},
 		// Items that share a line stay joined with "; ".
 		{"theorem T() P {\n\tcases a; all { rfl }\n\tsimp add;   rewrite ih\n}\n",
-			"theorem T() P {\n\tcases a; all { rfl }\n\tsimp add; rewrite ih\n}\n"},
+			"theorem T() P {\n    cases a; all { rfl }\n    simp add; rewrite ih\n}\n"},
 		// Alignment of fields, cases, keyed elements, and comments.
 		{"type S struct {\n\tx Nat // a\n\tlonger Nat // b\n}\n",
-			"type S struct {\n\tx      Nat // a\n\tlonger Nat // b\n}\n"},
+			"type S struct {\n    x      Nat // a\n    longer Nat // b\n}\n"},
 		{"func f(n Nat) Nat {\n\tswitch n { // c\n\tcase Zero: 1\n\tcase Succ(k): k\n\t}\n}\n",
-			"func f(n Nat) Nat {\n\tswitch n { // c\n\tcase Zero:    1\n\tcase Succ(k): k\n\t}\n}\n"},
+			"func f(n Nat) Nat {\n    switch n { // c\n    case Zero:    1\n    case Succ(k): k\n    }\n}\n"},
 		{"instance I M[Nat] {\n\ta: 1,\n\tlonger: 2}\n",
-			"instance I M[Nat] {\n\ta:      1,\n\tlonger: 2,\n}\n"},
+			"instance I M[Nat] {\n    a:      1,\n    longer: 2,\n}\n"},
 		// Multi-line argument lists get trailing commas.
 		{"func f() Nat {\n\tg(a,\n\t\tb)\n}\n",
-			"func f() Nat {\n\tg(\n\t\ta,\n\t\tb,\n\t)\n}\n"},
+			"func f() Nat {\n    g(\n        a,\n        b,\n    )\n}\n"},
 		// Attributes on lines of their own; line breaks after operators kept.
 		{"@simp theorem T() a ==\n    b { rfl }\n",
-			"@simp\ntheorem T() a ==\n\tb { rfl }\n"},
+			"@simp\ntheorem T() a ==\n    b { rfl }\n"},
 		// The start of a file: no blank line; comments and imports.
 		{"", ""},
 		{"\n\n", ""},

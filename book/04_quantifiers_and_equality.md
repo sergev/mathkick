@@ -31,7 +31,7 @@ var [A Type]
 var p, q func(A) Prop
 
 theorem AllLeft() (forall(x A) p(x) && q(x)) -> forall(y A) p(y) {
-	exact func(h forall(x A) p(x) && q(x), y A) { h(y).left }
+    exact func(h forall(x A) p(x) && q(x), y A) { h(y).left }
 }
 ```
 
@@ -42,7 +42,7 @@ Remember that expressions that differ up to renaming of bound variables are cons
 <!-- continue -->
 ```go
 theorem AllLeft2() (forall(x A) p(x) && q(x)) -> forall(x A) p(x) {
-	exact func(h, z) { h(z).left }
+    exact func(h, z) { h(z).left }
 }
 ```
 
@@ -83,14 +83,14 @@ Here is an example of how we can carry out elementary reasoning with an equivale
 var [A Type, r func(A, A) Prop]
 
 theorem Chain(
-	symmR forall[x, y A]() r(x, y) -> r(y, x),
-	transR forall[x, y, z A]() r(x, y) -> r(y, z) -> r(x, z),
-	a, b, c, d A,
-	hab r(a, b),
-	hcb r(c, b),
-	hcd r(c, d),
+    symmR forall[x, y A]() r(x, y) -> r(y, x),
+    transR forall[x, y, z A]() r(x, y) -> r(y, z) -> r(x, z),
+    a, b, c, d A,
+    hab r(a, b),
+    hcb r(c, b),
+    hcd r(c, d),
 ) r(a, d) {
-	exact transR(transR(hab, symmR(hcb)), hcd)
+    exact transR(transR(hab, symmR(hcb)), hcd)
 }
 ```
 
@@ -120,11 +120,11 @@ Thus, for example, we can specialize the example from the previous section to th
 var [A Type, a, b, c, d A]
 
 theorem Chain(hab a == b, hcb c == b, hcd c == d) a == d {
-	exact Eq.Trans(Eq.Trans(hab, Eq.Symm(hcb)), hcd)
+    exact Eq.Trans(Eq.Trans(hab, Eq.Symm(hcb)), hcd)
 }
 
 theorem Chain2(hab a == b, hcb c == b, hcd c == d) a == d {
-	exact hab.Trans(hcb.Symm()).Trans(hcd)
+    exact hab.Trans(hcb.Symm()).Trans(hcd)
 }
 ```
 
@@ -154,7 +154,7 @@ import "std/eq"
 var [A Type]
 
 theorem Substitution(a, b A, p func(A) Prop, h1 a == b, h2 p(a)) p(b) {
-	exact eq.Subst(h1, h2)
+    exact eq.Subst(h1, h2)
 }
 ```
 
@@ -202,9 +202,9 @@ Here is an example of a calculation in the natural numbers that uses substitutio
 
 ```go
 theorem Square(x, y Nat) (x + y)*(x+y) == x*x + y*x + x*y + y*y {
-	var h1 (x + y)*(x+y) == (x+y)*x + (x+y)*y = (x + y).LeftDistrib(x, y)
-	rewrite x.RightDistrib(y, x), x.RightDistrib(y, y) at h1
-	exact h1.Trans((x*x + y*x).AddAssoc(x*y, y*y).Symm())
+    var h1 (x + y)*(x+y) == (x+y)*x + (x+y)*y = (x + y).LeftDistrib(x, y)
+    rewrite x.RightDistrib(y, x), x.RightDistrib(y, y) at h1
+    exact h1.Trans((x*x + y*x).AddAssoc(x*y, y*y).Symm())
 }
 ```
 
@@ -219,10 +219,10 @@ A calculational proof is just a chain of intermediate results that are meant to 
 <!-- fragment -->
 ```go
 calc {
-	expr0 op1 expr1 : proof1
-	_ op2 expr2     : proof2
-	…
-	_ opN exprN     : proofN
+    expr0 op1 expr1 : proof1
+    _ op2 expr2     : proof2
+    …
+    _ opN exprN     : proofN
 }
 ```
 
@@ -230,13 +230,13 @@ Each step is a relation and its proof, separated by a colon. After the first ste
 
 ```go
 theorem T(a, b, c, d, e Nat, h1 a == b, h2 b == c + 1, h3 c == d, h4 e == 1 + d) a == e {
-	calc {
-		a == b     : h1
-		_ == c + 1 : h2
-		_ == d + 1 : CongrArg(Nat.Succ, h3)
-		_ == 1 + d : d.AddComm(1)
-		_ == e     : h4.Symm()
-	}
+    calc {
+        a == b     : h1
+        _ == c + 1 : h2
+        _ == d + 1 : CongrArg(Nat.Succ, h3)
+        _ == 1 + d : d.AddComm(1)
+        _ == e     : h4.Symm()
+    }
 }
 ```
 
@@ -244,13 +244,13 @@ This style of writing proofs is most effective when it is used in conjunction wi
 
 ```go
 theorem T(a, b, c, d, e Nat, h1 a == b, h2 b == c + 1, h3 c == d, h4 e == 1 + d) a == e {
-	calc {
-		a == b     : proof { rewrite h1 }
-		_ == c + 1 : proof { rewrite h2 }
-		_ == d + 1 : proof { rewrite h3 }
-		_ == 1 + d : proof { rewrite Nat.AddComm }
-		_ == e     : proof { rewrite h4 }
-	}
+    calc {
+        a == b     : proof { rewrite h1 }
+        _ == c + 1 : proof { rewrite h2 }
+        _ == d + 1 : proof { rewrite h3 }
+        _ == 1 + d : proof { rewrite Nat.AddComm }
+        _ == e     : proof { rewrite h4 }
+    }
 }
 ```
 
@@ -260,11 +260,11 @@ Rewrites can be applied sequentially, so that the proof above can be shortened t
 
 ```go
 theorem T(a, b, c, d, e Nat, h1 a == b, h2 b == c + 1, h3 c == d, h4 e == 1 + d) a == e {
-	calc {
-		a == d + 1 : proof { rewrite h1, h2, h3 }
-		_ == 1 + d : proof { rewrite Nat.AddComm }
-		_ == e     : proof { rewrite h4 }
-	}
+    calc {
+        a == d + 1 : proof { rewrite h1, h2, h3 }
+        _ == 1 + d : proof { rewrite Nat.AddComm }
+        _ == e     : proof { rewrite h4 }
+    }
 }
 ```
 
@@ -272,7 +272,7 @@ Or even this:
 
 ```go
 theorem T(a, b, c, d, e Nat, h1 a == b, h2 b == c + 1, h3 c == d, h4 e == 1 + d) a == e {
-	rewrite h1, h2, h3, Nat.AddComm, h4
+    rewrite h1, h2, h3, Nat.AddComm, h4
 }
 ```
 
@@ -280,7 +280,7 @@ The tactic `simp`, instead, rewrites the goal by applying the given identities r
 
 ```go
 theorem T(a, b, c, d, e Nat, h1 a == b, h2 b == c + 1, h3 c == d, h4 e == 1 + d) a == e {
-	simp h1, h2, h3, h4, Nat.AddComm
+    simp h1, h2, h3, h4, Nat.AddComm
 }
 ```
 
@@ -288,12 +288,12 @@ theorem T(a, b, c, d, e Nat, h1 a == b, h2 b == c + 1, h3 c == d, h4 e == 1 + d)
 
 ```go
 theorem Lt(a, b, c, d Nat, h1 a == b, h2 b <= c, h3 c + 1 < d) a < d {
-	calc {
-		a == b     : h1
-		_ < b + 1  : b.LtSuccSelf()
-		_ <= c + 1 : b.SuccLeSucc(c, h2)
-		_ < d      : h3
-	}
+    calc {
+        a == b     : h1
+        _ < b + 1  : b.LtSuccSelf()
+        _ <= c + 1 : b.SuccLeSucc(c, h2)
+        _ < d      : h3
+    }
 }
 ```
 
@@ -303,10 +303,10 @@ You can "teach" `calc` new transitivity theorems by declaring instances of the i
 func Divides(x, y Nat) Prop { exists(k Nat) k * x == y }
 
 theorem DividesTrans(x, y, z Nat, h1 Divides(x, y), h2 Divides(y, z)) Divides(x, z) {
-	k1, d1 := h1
-	k2, d2 := h2
-	exists k1 * k2
-	rewrite k1.MulComm(k2), k2.MulAssoc(k1, x), d1, d2
+    k1, d1 := h1
+    k2, d2 := h2
+    exists k1 * k2
+    rewrite k1.MulComm(k2), k2.MulAssoc(k1, x), d1, d2
 }
 
 theorem DividesMul(x, k Nat) Divides(x, k*x) { exists k }
@@ -314,11 +314,11 @@ theorem DividesMul(x, k Nat) Divides(x, k*x) { exists k }
 instance DividesDivides Trans[Nat, Divides, Divides, Divides] {trans: DividesTrans}
 
 theorem DividesDouble(x, y, z Nat, h1 Divides(x, y), h2 y == z) Divides(x, 2*z) {
-	calc {
-		Divides(x, y)   : h1
-		_ == z          : h2
-		Divides(_, 2*z) : DividesMul(z, 2)
-	}
+    calc {
+        Divides(x, y)   : h1
+        _ == z          : h2
+        Divides(_, 2*z) : DividesMul(z, 2)
+    }
 }
 ```
 
@@ -326,12 +326,12 @@ With `calc`, we can write the proof of `Square` in the last section in a more na
 
 ```go
 theorem Square(x, y Nat) (x + y)*(x+y) == x*x + y*x + x*y + y*y {
-	calc {
-		(x + y)*(x+y) == (x+y)*x + (x+y)*y : proof { rewrite Nat.LeftDistrib }
-		_ == x*x + y*x + (x+y)*y           : proof { rewrite Nat.RightDistrib }
-		_ == x*x + y*x + (x*y+y*y)         : proof { rewrite Nat.RightDistrib }
-		_ == x*x + y*x + x*y + y*y         : proof { rewrite <-Nat.AddAssoc }
-	}
+    calc {
+        (x + y)*(x+y) == (x+y)*x + (x+y)*y : proof { rewrite Nat.LeftDistrib }
+        _ == x*x + y*x + (x+y)*y           : proof { rewrite Nat.RightDistrib }
+        _ == x*x + y*x + (x*y+y*y)         : proof { rewrite Nat.RightDistrib }
+        _ == x*x + y*x + x*y + y*y         : proof { rewrite <-Nat.AddAssoc }
+    }
 }
 ```
 
@@ -339,7 +339,7 @@ Here the left arrow before `Nat.AddAssoc` tells `rewrite` to use the identity in
 
 ```go
 theorem Square(x, y Nat) (x + y)*(x+y) == x*x + y*x + x*y + y*y {
-	rewrite Nat.LeftDistrib, Nat.RightDistrib, Nat.RightDistrib, <-Nat.AddAssoc
+    rewrite Nat.LeftDistrib, Nat.RightDistrib, Nat.RightDistrib, <-Nat.AddAssoc
 }
 
 theorem Square2(x, y Nat) (x + y)*(x+y) == x*x + y*x + x*y + y*y { ring }
@@ -353,14 +353,14 @@ As you should by now expect, there are both an introduction rule and an eliminat
 
 ```go
 theorem Pos() exists(x Nat) x > 0 {
-	var h 1 > 0 = Nat.LtSuccSelf(0)
-	exact Exists.Intro(1, h)
+    var h 1 > 0 = Nat.LtSuccSelf(0)
+    exact Exists.Intro(1, h)
 }
 
 theorem Smaller(x Nat, h x > 0) exists(y Nat) y < x { exact Exists.Intro(0, h) }
 
 theorem Between(x, y, z Nat, hxy x < y, hyz y < z) exists(w Nat) x < w && w < z {
-	exact Exists.Intro(y, And{hxy, hyz})
+    exact Exists.Intro(y, And{hxy, hyz})
 }
 
 #check Exists.Intro // Exists.Intro[u Level, A Sort(u), p A -> Prop](w A, h p(w)) Exists[A, p]
@@ -372,7 +372,7 @@ We can write `{t, h}` for `Exists.Intro(t, h)`, when the type is clear from the 
 theorem Smaller(x Nat, h x > 0) exists(y Nat) y < x { exact {0, h} }
 
 theorem Between(x, y, z Nat, hxy x < y, hyz y < z) exists(w Nat) x < w && w < z {
-	exact {y, hxy, hyz}
+    exact {y, hxy, hyz}
 }
 ```
 
@@ -396,9 +396,9 @@ We can view `Exists.Intro` as an information-hiding operation, since it hides th
 var [A Type, p, q func(A) Prop]
 
 theorem ExistsSwap(h exists(x A) p(x) && q(x)) exists(x A) q(x) && p(x) {
-	exact switch h {
-	case Intro(w, hw): Exists.Intro(w, And{hw.right, hw.left})
-	}
+    exact switch h {
+    case Intro(w, hw): Exists.Intro(w, And{hw.right, hw.left})
+    }
 }
 ```
 
@@ -411,9 +411,9 @@ The `switch` "destructs" the existential assertion into the components `w` and `
 <!-- continue -->
 ```go
 theorem ExistsSwap2(h exists(x A) p(x) && q(x)) exists(x A) q(x) && p(x) {
-	exact switch h {
-	case {w, hpw, hqw}: {w, hqw, hpw}
-	}
+    exact switch h {
+    case {w, hpw, hqw}: {w, hqw, hpw}
+    }
 }
 ```
 
@@ -422,13 +422,13 @@ When there is only one case, a local definition with several names does the same
 <!-- continue -->
 ```go
 theorem ExistsSwap3(h exists(x A) p(x) && q(x)) exists(x A) q(x) && p(x) {
-	w, hpw, hqw := h
-	exact {w, hqw, hpw}
+    w, hpw, hqw := h
+    exact {w, hqw, hpw}
 }
 
 theorem ExistsSwap4() (exists(x A) p(x) && q(x)) -> exists(x A) q(x) && p(x) {
-	intro {w, hpw, hqw}
-	exact {w, hqw, hpw}
+    intro {w, hpw, hqw}
+    exact {w, hqw, hpw}
 }
 ```
 
@@ -440,13 +440,13 @@ In the following example, we define `IsEven(a)` as `exists(b Nat) a == 2 * b`, a
 func IsEven(a Nat) Prop { exists(b Nat) a == 2 * b }
 
 theorem EvenPlusEven(a, b Nat, h1 IsEven(a), h2 IsEven(b)) IsEven(a + b) {
-	w1, hw1 := h1
-	w2, hw2 := h2
-	exists w1 + w2
-	calc {
-		a + b == 2*w1 + 2*w2 : proof { rewrite hw1, hw2 }
-		_ == 2 * (w1+w2)     : proof { rewrite Nat.LeftDistrib }
-	}
+    w1, hw1 := h1
+    w2, hw2 := h2
+    exists w1 + w2
+    calc {
+        a + b == 2*w1 + 2*w2 : proof { rewrite hw1, hw2 }
+        _ == 2 * (w1+w2)     : proof { rewrite Nat.LeftDistrib }
+    }
 }
 ```
 
@@ -455,10 +455,10 @@ The tactic `exists` gives the witness, and leaves the rest to prove. The calcula
 <!-- continue -->
 ```go
 theorem EvenPlusEven2(a, b Nat, h1 IsEven(a), h2 IsEven(b)) IsEven(a + b) {
-	w1, hw1 := h1
-	w2, hw2 := h2
-	exists w1 + w2
-	rewrite hw1, hw2, Nat.LeftDistrib
+    w1, hw1 := h1
+    w2, hw2 := h2
+    exists w1 + w2
+    rewrite hw1, hw2, Nat.LeftDistrib
 }
 ```
 
@@ -470,12 +470,12 @@ import "std/classical"
 var [A Type, p func(A) Prop]
 
 theorem ExistsOfNotAllNot(h !(forall(x A) !p(x))) exists(x A) p(x) {
-	exact classical.ByContradiction(
-		func(h1 !(exists(x A) p(x))) {
-			var h2 forall(x A) !p(x) = func(x A, h3 p(x)) { h1({x, h3}) }
-			h(h2)
-		},
-	)
+    exact classical.ByContradiction(
+        func(h1 !(exists(x A) p(x))) {
+            var h2 forall(x A) !p(x) = func(x A, h3 p(x)) { h1({x, h3}) }
+            h(h2)
+        },
+    )
 }
 ```
 
@@ -521,43 +521,43 @@ var p, q func(A) Prop
 var r Prop
 
 theorem X4() (exists(x A) p(x) || q(x)) <-> (exists(x A) p(x)) || (exists(x A) q(x)) {
-	constructor
-	{
-		intro {a, h}
-		exact switch h {
-		case Inl(hpa): Or.Inl({a, hpa})
-		case Inr(hqa): Or.Inr({a, hqa})
-		}
-	}
-	{
-		intro h
-		exact switch h {
-		case Inl({a, hpa}): {a, Or.Inl(hpa)}
-		case Inr({a, hqa}): {a, Or.Inr(hqa)}
-		}
-	}
+    constructor
+    {
+        intro {a, h}
+        exact switch h {
+        case Inl(hpa): Or.Inl({a, hpa})
+        case Inr(hqa): Or.Inr({a, hqa})
+        }
+    }
+    {
+        intro h
+        exact switch h {
+        case Inl({a, hpa}): {a, Or.Inl(hpa)}
+        case Inr({a, hqa}): {a, Or.Inr(hqa)}
+        }
+    }
 }
 
 theorem X10(a A) (exists(x A) p(x) -> r) <-> ((forall(x A) p(x)) -> r) {
-	constructor
-	{
-		intro {b, hb}, h2
-		exact hb(h2(b))
-	}
-	{
-		intro h1
-		cases classical.Em(forall(x A) p(x)) {
-		case Inl(hap): exact {a, func(_) { h1(hap) }}
-		case Inr(hnap):
-			apply classical.ByContradiction
-			intro hnex
-			apply hnap
-			intro x
-			apply classical.ByContradiction
-			intro hnp
-			exact hnex({x, func(hp) { switch hnp(hp) {} }})
-		}
-	}
+    constructor
+    {
+        intro {b, hb}, h2
+        exact hb(h2(b))
+    }
+    {
+        intro h1
+        cases classical.Em(forall(x A) p(x)) {
+        case Inl(hap): exact {a, func(_) { h1(hap) }}
+        case Inr(hnap):
+            apply classical.ByContradiction
+            intro hnex
+            apply hnap
+            intro x
+            apply classical.ByContradiction
+            intro hnp
+            exact hnex({x, func(hp) { switch hnp(hp) {} }})
+        }
+    }
 }
 ```
 
@@ -573,9 +573,9 @@ Often proofs move from one fact to the next. Here is an example with a chain of 
 var f func(Nat) Nat
 
 theorem Le03(h forall(x Nat) f(x) <= f(x+1)) f(0) <= f(3) {
-	var h1 f(0) <= f(1) = h(0)
-	var h2 f(0) <= f(2) = Nat.LeTrans(_, _, _, h1, h(1))
-	exact Nat.LeTrans(_, _, _, h2, h(2))
+    var h1 f(0) <= f(1) = h(0)
+    var h2 f(0) <= f(2) = Nat.LeTrans(_, _, _, h1, h(1))
+    exact Nat.LeTrans(_, _, _, h2, h(2))
 }
 ```
 
@@ -584,9 +584,9 @@ The numbers that `Nat.LeTrans` takes can be inferred from the proofs, so we leav
 <!-- continue -->
 ```go
 theorem Le02(h forall(x Nat) f(x) <= f(x+1)) f(0) <= f(2) {
-	h1 := h(0)
-	h2 := h(1)
-	exact Nat.LeTrans(_, f(1), _, ...)
+    h1 := h(0)
+    h2 := h(1)
+    exact Nat.LeTrans(_, f(1), _, ...)
 }
 ```
 
@@ -595,9 +595,9 @@ To let the system find one hypothesis by its type, use the tactic `assumption`, 
 <!-- continue -->
 ```go
 theorem Le03b(h forall(x Nat) f(x) <= f(x+1)) f(0) <= f(3) {
-	var _ f(0) <= f(1) = h(0)
-	var _ f(0) <= f(2) = Nat.LeTrans(_, f(1), _, proof { assumption }, h(1))
-	exact Nat.LeTrans(_, f(2), _, proof { assumption }, h(2))
+    var _ f(0) <= f(1) = h(0)
+    var _ f(0) <= f(2) = Nat.LeTrans(_, f(1), _, proof { assumption }, h(1))
+    exact Nat.LeTrans(_, f(2), _, proof { assumption }, h(2))
 }
 ```
 
@@ -636,7 +636,7 @@ theorem B3() (forall(x A) r -> p(x)) <-> (r -> forall(x A) p(x)) { sorry }
 
 ```go
 theorem Barber(Men Type, barber Men, shaves func(Men, Men) Prop, h forall(x Men) shaves(barber, x) <-> !shaves(x, x)) False {
-	sorry
+    sorry
 }
 ```
 

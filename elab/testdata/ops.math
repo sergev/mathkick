@@ -38,7 +38,7 @@ func both(b Bool) Prop { b && true }
 theorem BothTrue() both(true) { exact {Eq.Refl[Bool, true], Eq.Refl[Bool, true]} }
 
 type Point struct {
-	x, y Nat
+    x, y Nat
 }
 
 func origin() Point { {0, 0} }
@@ -52,7 +52,7 @@ func letter() Char { 'a' }
 func greeting() String { "hi" }
 
 theorem Str() "ab" == String.Mk(List.Cons[Char]('a', List.Cons[Char]('b', List.Nil[Char]))) {
-	exact Eq.Refl[String, "ab"]
+    exact Eq.Refl[String, "ab"]
 }
 
 theorem CharVal() 'a'.val == 97 { exact Eq.Refl[Nat, 97] }

@@ -1,8 +1,8 @@
 // errorcheck
 
 import (
-	"example.com/m/lib"
-	"example.com/m/lib2"
+    "example.com/m/lib"
+    "example.com/m/lib2"
 )
 
 func a(n Nat) Nat { n.Triple() } // ERROR "ambiguous selector Nat.Triple"

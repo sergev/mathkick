@@ -234,7 +234,7 @@ func (e *elab) printDecl(name string, d *kernel.Decl) string {
 		ii, _ := d.Inductive()
 		for _, cn := range ii.Ctors {
 			cd, _ := e.c.env.Lookup(cn)
-			b.WriteString("\t" + e.sigString(cn.Last(), nil, cd.Type()) + "\n")
+			b.WriteString("    " + e.sigString(cn.Last(), nil, cd.Type()) + "\n")
 		}
 		b.WriteString("}")
 		return b.String()

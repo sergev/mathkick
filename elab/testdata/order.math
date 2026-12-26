@@ -11,7 +11,7 @@ func useF() Nat { f(0) }
 
 // A cycle may not mix types and functions (§6.2).
 type Loop inductive { // ERROR "cycle mixes types and functions: Loop, Wrap"
-	Mk(n Nat, w Wrap(n))
+    Mk(n Nat, w Wrap(n))
 }
 
 func Wrap(n Nat) Type { Loop }
@@ -26,10 +26,10 @@ func h(n Nat) Nat { func(h Nat) { h }(n) }
 
 // Mutual inductive types are a group.
 type Tree inductive {
-	Node(f Forest)
+    Node(f Forest)
 }
 
 type Forest inductive {
-	Nil
-	Cons(t Tree, rest Forest)
+    Nil
+    Cons(t Tree, rest Forest)
 }

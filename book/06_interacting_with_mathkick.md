@@ -27,7 +27,7 @@ A message starts with the file, line, and column it is about. For example, this 
 <!-- errors -->
 ```go
 theorem Wrong(n Nat) n + 1 == n {
-	rfl // ERROR "not definitionally equal"
+    rfl // ERROR "not definitionally equal"
 }
 
 func f(x Nat) Nat { x + "a" } // ERROR "type mismatch"
@@ -45,7 +45,7 @@ example.math:5:25: note: found    String
 
 A package that is accepted without any message is cached, so checking it again is fast. A computation may need more time or memory than you have. The options `-timeout` and `-maxmem` limit both, and `-v` makes automated tactics tell what they tried.
 
-The command `mkick fmt -w file.math` formats a file, as `gofmt` does for Go. It aligns comments and cases, and replaces Unicode symbols such as `∧` by the operators.
+The command `mkick fmt -w file.math` formats a file, as `gofmt` does for Go. It indents with four spaces, aligns comments and cases, and replaces Unicode symbols such as `∧` by the operators.
 
 An editor shows the messages as you type. The [VS Code extension](../doc/Editor.md) also shows the goals at the cursor in a panel, the type and the documentation of the name under the mouse, and completes names. Other editors can do the same through the language server, `mkick lsp`.
 
@@ -55,12 +55,12 @@ Definitions and theorems are grouped in packages, as in Go, and a package is a d
 
 ```go
 import (
-	"std/list"
-	"std/logic"
+    "std/list"
+    "std/logic"
 )
 
 theorem NotNil(x Nat, h !(True && False)) !list.Mem(x, List.Nil) {
-	exact func(m) { m }
+    exact func(m) { m }
 }
 
 #check logic.AndComm // logic.AndComm[a, b Prop]() a && b <-> b && a
@@ -102,15 +102,15 @@ var x, y Nat
 #check Double(2 * x) // Double(2*x) : Nat
 
 theorem DoubleAdd() Double(x + y) == Double(x) + Double(y) {
-	unfold Double
-	omega
+    unfold Double
+    omega
 }
 
 #check DoubleAdd(y) // DoubleAdd(y) : func(y1 Nat) Double(y + y1) == Double(y) + Double(y1)
 
 theorem DoubleMul() Double(x * y) == Double(x) * y {
-	unfold Double
-	rewrite Nat.RightDistrib
+    unfold Double
+    rewrite Nat.RightDistrib
 }
 ```
 
@@ -126,10 +126,10 @@ func (s String) Join(t String) String { String.Mk(append(s.data, t.data)) }
 func (a Bool) Join(b Bool) Bool { decide(a != b) }
 
 func append(as, bs List[Char]) List[Char] {
-	switch as {
-	case Nil:        bs
-	case Cons(a, t): Cons(a, append(t, bs))
-	}
+    switch as {
+    case Nil:        bs
+    case Cons(a, t): Cons(a, append(t, bs))
+    }
 }
 
 #check String.Join         // String.Join(s, t String) String
@@ -163,8 +163,8 @@ func IsPrefix(l1, l2 List[A]) Prop { exists(t List[A]) l1.Append(t) == l2 }
 
 @simp
 theorem IsPrefixSelf(as List[A]) IsPrefix(as, as) {
-	exists List.Nil
-	simp
+    exists List.Nil
+    simp
 }
 
 theorem Prefix123() IsPrefix(List[Nat]{1, 2, 3}, {1, 2, 3}) { simp }
@@ -210,17 +210,17 @@ func Euclidean(r func(A, A) Prop) Prop { forall[a, b, c A]() r(a, b) -> r(a, c) 
 var [r func(A, A) Prop]
 
 theorem Th1(reflr Reflexive(r), euclr Euclidean(r)) Symmetric(r) {
-	intro a, b, h
-	exact euclr(h, reflr(a))
+    intro a, b, h
+    exact euclr(h, reflr(a))
 }
 
 theorem Th2(symmr Symmetric(r), euclr Euclidean(r)) Transitive(r) {
-	intro a, b, c, rab, rbc
-	exact euclr(symmr(rab), rbc)
+    intro a, b, c, rab, rbc
+    exact euclr(symmr(rab), rbc)
 }
 
 theorem Th3(reflr Reflexive(r), euclr Euclidean(r)) Transitive(r) {
-	exact Th2(Th1(reflr, euclr), euclr)
+    exact Th2(Th1(reflr, euclr), euclr)
 }
 ```
 
@@ -250,7 +250,7 @@ The set of operators is fixed, and you cannot define new ones. But you can give 
 
 ```go
 type Point struct {
-	x, y Nat
+    x, y Nat
 }
 
 instance AddPoint Add[Point] {add: func(p, q Point) { Point{p.x + q.x, p.y + q.y} }}
@@ -359,7 +359,7 @@ Arguments in brackets can be given by name, rather than by position. This is use
 import "std/eq"
 
 theorem SubstMiddle(a, b Nat, p func(Nat, Nat, Nat) Prop, h1 p(a, b, b), h2 b == a) p(a, a, b) {
-	exact eq.Subst[p: func(x Nat) { p(a, x, b) }](h2, h1)
+    exact eq.Subst[p: func(x Nat) { p(a, x, b) }](h2, h1)
 }
 ```
 

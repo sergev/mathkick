@@ -47,7 +47,7 @@ A *predicate* saying that a value has no infinite descending chain under a relat
 <!-- fragment -->
 ```go
 type Acc[u Level, A Sort(u), r A -> A -> Prop] inductive(x A) Prop {
-	Intro(h func(y A) r(y, x) -> Acc[A, r](y)) : Acc[A, r](x)
+    Intro(h func(y A) r(y, x) -> Acc[A, r](y)) : Acc[A, r](x)
 }
 ```
 
@@ -81,9 +81,9 @@ If the target is `c` and `g` proves `b -> c`, then after `apply g` it remains to
 
 ```go
 theorem Chain(a, b, c Prop, f a -> b, g b -> c, ha a) c {
-	apply g // goal: b
-	apply f // goal: a
-	exact ha
+    apply g // goal: b
+    apply f // goal: a
+    exact ha
 }
 ```
 
@@ -233,11 +233,11 @@ A pen-and-paper proof often reads `a ≤ b < 10 ≤ 11`, with a reason for each 
 
 ```go
 theorem Cl(a, b Nat, h1 a <= b, h2 b < 10) a < 11 {
-	calc {
-		a <= b  : h1
-		_ < 10  : h2
-		_ <= 11 : proof { omega }
-	}
+    calc {
+        a <= b  : h1
+        _ < 10  : h2
+        _ <= 11 : proof { omega }
+    }
 }
 ```
 
@@ -251,10 +251,10 @@ Every natural number is `0` or `n + 1`; every list is `Nil` or `Cons(x, xs)`; a 
 
 ```go
 theorem OrSwap(a, b Prop, h a || b) b || a {
-	cases h {
-	case Inl(ha): right; exact ha
-	case Inr(hb): left; exact hb
-	}
+    cases h {
+    case Inl(ha): right; exact ha
+    case Inr(hb): left; exact hb
+    }
 }
 ```
 
@@ -321,10 +321,10 @@ In everyday mathematics, to prove `P` it is enough to show that `!P` is absurd. 
 import "std/classical"
 
 theorem DoubleNeg(p Prop, h !!p) p {
-	cases classical.Em(p) {
-	case Inl(hp): exact hp
-	case Inr(hn): exfalso; exact h(hn)
-	}
+    cases classical.Em(p) {
+    case Inl(hp): exact hp
+    case Inr(hn): exfalso; exact h(hn)
+    }
 }
 
 #axioms DoubleNeg // DoubleNeg depends on axioms: Quot.Sound, classical.Choice, logic.Propext
@@ -406,17 +406,17 @@ A constructor is like a variant of a tagged union, with its fields. Unlike Go's 
 
 ```go
 type Color inductive {
-	Red
-	Green
-	Blue
+    Red
+    Green
+    Blue
 }
 
 func next(c Color) Color {
-	switch c {
-	case Red:   Green
-	case Green: Blue
-	case Blue:  Red
-	}
+    switch c {
+    case Red:   Green
+    case Green: Blue
+    case Blue:  Red
+    }
 }
 ```
 
@@ -554,17 +554,17 @@ In Go, a function's result type is fixed. In Mathkick the result type may name a
 
 ```go
 func NatTuple(n Nat) Type {
-	switch n {
-	case 0:     Nat
-	case k + 1: Prod[Nat, NatTuple(k)]
-	}
+    switch n {
+    case 0:     Nat
+    case k + 1: Prod[Nat, NatTuple(k)]
+    }
 }
 
 func zeros(n Nat) NatTuple(n) {
-	switch n {
-	case 0:     0
-	case k + 1: {0, zeros(k)}
-	}
+    switch n {
+    case 0:     0
+    case k + 1: {0, zeros(k)}
+    }
 }
 
 #reduce zeros(2) // Prod.Mk(0, Prod.Mk(0, 0))
@@ -582,8 +582,8 @@ A proof of `exists(n Nat) n > 5` is a pair of a number `n` and a proof of `n > 5
 
 ```go
 type Pos struct {
-	n Nat
-	h n > 0 // depends on n
+    n Nat
+    h n > 0 // depends on n
 }
 
 func one() Pos { Pos{1, proof { omega }} }
@@ -622,9 +622,9 @@ As Go assigns the results of a multi-value call, `a, b := e` with one value on t
 
 ```go
 theorem Split(p func(Nat) Prop, h exists(n Nat) p(n) && n > 0) exists(n Nat) p(n) {
-	n, hp, hn := h
-	exists n
-	exact hp
+    n, hp, hn := h
+    exists n
+    exact hp
 }
 ```
 
@@ -646,10 +646,10 @@ Directives ask questions about a package after it is checked, and print the answ
 
 ```go
 func half(n Nat) Nat {
-	switch n {
-	case k + 2: half(k) + 1
-	default:    0
-	}
+    switch n {
+    case k + 2: half(k) + 1
+    default:    0
+    }
 }
 
 #eval half(7)   // 3
@@ -710,7 +710,7 @@ func double(n Nat) Nat { Nat.Rec(0, func(k, ih Nat) { ih + 2 }, n) }
 #eval double(5) // 10
 
 theorem ZeroAdd(n Nat) 0 + n == n {
-	exact Nat.Rec[motive: func(n) { 0 + n == n }](Eq.Refl, func(k, ih) { CongrArg(Nat.Succ, ih) }, n)
+    exact Nat.Rec[motive: func(n) { 0 + n == n }](Eq.Refl, func(k, ih) { CongrArg(Nat.Succ, ih) }, n)
 }
 ```
 
@@ -726,12 +726,12 @@ As in Go, a struct field given only by its type, whose fields are *promoted*; in
 
 ```go
 type Named struct {
-	name String
+    name String
 }
 
 type Item struct {
-	Named
-	price Nat
+    Named
+    price Nat
 }
 
 func apple() Item { Item{Named: {"apple"}, price: 3} }
@@ -759,10 +759,10 @@ A recursive function compiles to an expression with `BRecOn` or `WellFounded.Fix
 
 ```go
 func add(m, n Nat) Nat {
-	switch n {
-	case Zero:    m
-	case Succ(k): Succ(add(m, k))
-	}
+    switch n {
+    case Zero:    m
+    case Succ(k): Succ(add(m, k))
+    }
 }
 
 #check add.Eq1 // add.Eq1[m Nat]() add(m, 0) == m
@@ -781,7 +781,7 @@ The rule that a function is equal to `func(x) { f(x) }`, and a structure to the 
 
 ```go
 type Point struct {
-	x, y Int
+    x, y Int
 }
 
 theorem EtaFun(f Nat -> Nat) (func(n Nat) { f(n) }) == f { rfl }
@@ -819,13 +819,13 @@ It is the heart of *classical logic* and of proof by contradiction. In Mathkick 
 
 ```go
 theorem Ex() exists(n Nat) n + n == 4 {
-	exists 2
+    exists 2
 }
 
 theorem Ex2(h exists(n Nat) n > 3) exists(m Nat) m > 2 {
-	n, hn := h
-	exists n
-	omega
+    n, hn := h
+    exists n
+    omega
 }
 ```
 
@@ -889,7 +889,7 @@ The principle that two functions that agree on every argument are equal.
 
 ```go
 theorem F() (func(n Nat) { 0 + n }) == (func(n Nat) { n }) {
-	exact Funext(func(n) { n.ZeroAdd() })
+    exact Funext(func(n) { n.ZeroAdd() })
 }
 ```
 
@@ -907,17 +907,17 @@ The induction hypothesis is the goal with `n` replaced by a smaller value, and w
 
 ```go
 func addAcc(n, acc Nat) Nat {
-	switch n {
-	case 0:     acc
-	case k + 1: addAcc(k, acc+1)
-	}
+    switch n {
+    case 0:     acc
+    case k + 1: addAcc(k, acc+1)
+    }
 }
 
 theorem AddAcc(n, acc Nat) addAcc(n, acc) == n + acc {
-	induction n generalizing acc {
-	case Zero:        unfold addAcc; omega
-	case Succ(k, ih): unfold addAcc; rewrite ih(acc + 1); omega
-	}
+    induction n generalizing acc {
+    case Zero:        unfold addAcc; omega
+    case Succ(k, ih): unfold addAcc; rewrite ih(acc + 1); omega
+    }
 }
 ```
 
@@ -933,11 +933,11 @@ A tactic proof starts with one goal, the theorem's statement with its parameters
 
 ```go
 theorem Swap(a, b Prop) a && b -> b && a {
-	intro h
-	x, y := h
-	constructor
-	{ exact y }
-	{ exact x }
+    intro h
+    x, y := h
+    constructor
+    { exact y }
+    { exact x }
 }
 ```
 
@@ -1010,9 +1010,9 @@ Hypotheses are the assumptions available at a point of a proof. They come from t
 
 ```go
 theorem AndSwap(a, b Prop) a && b <-> b && a {
-	constructor
-	{ intro {x, y}; exact {y, x} }
-	{ intro {y, x}; exact {x, y} }
+    constructor
+    { intro {x, y}; exact {y, x} }
+    { intro {y, x}; exact {x, y} }
 }
 ```
 
@@ -1078,10 +1078,10 @@ import "std/list"
 var [A Type]
 
 theorem AppendNil(xs List[A]) xs.Append(Nil) == xs {
-	induction xs {
-	case Nil:            rfl
-	case Cons(x, t, ih): unfold List.Append; rewrite ih
-	}
+    induction xs {
+    case Nil:            rfl
+    case Cons(x, t, ih): unfold List.Append; rewrite ih
+    }
 }
 ```
 
@@ -1103,13 +1103,13 @@ An inductive family is defined by constructors whose result types choose the ind
 
 ```go
 type Vec[A Type] inductive(n Nat) {
-	Nil                     : Vec[A](0)
-	Cons(x A, xs Vec[A](n)) : Vec[A](n + 1)
+    Nil                     : Vec[A](0)
+    Cons(x A, xs Vec[A](n)) : Vec[A](n + 1)
 }
 
 type Even inductive(n Nat) Prop {
-	Zero            : Even(0)
-	Step(h Even(n)) : Even(n + 2)
+    Zero            : Even(0)
+    Step(h Even(n)) : Even(n + 2)
 }
 ```
 
@@ -1120,9 +1120,9 @@ type Even inductive(n Nat) Prop {
 <!-- continue -->
 ```go
 func head[A Type, n Nat](v Vec[A](n + 1)) A {
-	switch v {
-	case Cons(x, _): x
-	}
+    switch v {
+    case Cons(x, _): x
+    }
 }
 ```
 
@@ -1155,8 +1155,8 @@ A type defined by its *constructors*, possibly recursively (§6.7.2).
 
 ```go
 type Tree[A Type] inductive {
-	Leaf
-	Node(left Tree[A], value A, right Tree[A])
+    Leaf
+    Node(left Tree[A], value A, right Tree[A])
 }
 ```
 
@@ -1174,8 +1174,8 @@ Values of an *inductive type* built differently are different, and the same cons
 
 ```go
 theorem SuccInj(m, n Nat, h Nat.Succ(m) == Nat.Succ(n)) m == n {
-	injection h as hmn
-	exact hmn
+    injection h as hmn
+    exact hmn
 }
 ```
 
@@ -1217,8 +1217,8 @@ For a target `forall(x T) P(x)`, `intro x` adds `x : T` to the context and leave
 
 ```go
 theorem I1(a, b Prop) a && b -> b && a {
-	intro {ha, hb}
-	exact {hb, ha}
+    intro {ha, hb}
+    exact {hb, ha}
 }
 ```
 
@@ -1270,8 +1270,8 @@ A `let` names a value inside a term. Unlike a function parameter, its value is k
 
 ```go
 func f(n Nat) Nat {
-	m := n * n
-	m + m
+    m := n * n
+    m + m
 }
 
 theorem FDef(n Nat) f(n) == n*n + n*n { rfl }
@@ -1305,11 +1305,11 @@ A measure maps the arguments of a function to a type with a *well-founded* order
 
 ```go
 func ack(m, n Nat) Nat decreasing {m, n} {
-	switch m, n {
-	case 0, _:         n + 1
-	case k + 1, 0:     ack(k, 1)
-	case k + 1, j + 1: ack(k, ack(k+1, j))
-	}
+    switch m, n {
+    case 0, _:         n + 1
+    case k + 1, 0:     ack(k, 1)
+    case k + 1, j + 1: ack(k, ack(k+1, j))
+    }
 }
 
 #eval ack(2, 3) // 9
@@ -1363,25 +1363,25 @@ Declarations that refer to each other form a group, as in Go, and types in a gro
 
 ```go
 type Rose inductive {
-	Node(label Nat, children Forest)
+    Node(label Nat, children Forest)
 }
 
 type Forest inductive {
-	Nil
-	Cons(t Rose, rest Forest)
+    Nil
+    Cons(t Rose, rest Forest)
 }
 
 func (t Rose) size() Nat {
-	switch t {
-	case Node(_, cs): cs.size() + 1
-	}
+    switch t {
+    case Node(_, cs): cs.size() + 1
+    }
 }
 
 func (f Forest) size() Nat {
-	switch f {
-	case Nil:        0
-	case Cons(t, r): t.size() + r.size()
-	}
+    switch f {
+    case Nil:        0
+    case Cons(t, r): t.size() + r.size()
+    }
 }
 ```
 
@@ -1426,20 +1426,20 @@ A tree with any number of children is naturally `Node(label Nat, children List[T
 
 ```go
 type T inductive {
-	Node(label Nat, children List[T])
+    Node(label Nat, children List[T])
 }
 
 func (t T) size() Nat {
-	switch t {
-	case Node(_, cs): cs.size() + 1
-	}
+    switch t {
+    case Node(_, cs): cs.size() + 1
+    }
 }
 
 func (cs T.List) size() Nat {
-	switch cs {
-	case Nil:        0
-	case Cons(t, r): t.size() + r.size()
-	}
+    switch cs {
+    case Nil:        0
+    case Cons(t, r): t.size() + r.size()
+    }
 }
 ```
 
@@ -1453,7 +1453,7 @@ A *derived constant* proving that *constructors* are distinct and injective: `Ze
 
 ```go
 theorem SuccInj(a, b Nat, h Nat.Succ(a) == Nat.Succ(b)) a == b {
-	exact Nat.NoConfusion(h, func(e) { e })
+    exact Nat.NoConfusion(h, func(e) { e })
 }
 ```
 
@@ -1529,11 +1529,11 @@ A pattern is built from constructors, variables, `_`, literals, `{…}` for sing
 
 ```go
 func pairs(xs List[Nat]) Nat {
-	switch xs {
-	case Cons(x, Cons(y, _)): x + y
-	case {x}:                 x
-	case {}:                  0
-	}
+    switch xs {
+    case Cons(x, Cons(y, _)): x + y
+    case {x}:                 x
+    case {}:                  0
+    }
 }
 ```
 
@@ -1554,7 +1554,7 @@ Without it, the logic would be inconsistent. Suppose `type Bad inductive { Mk(f 
 <!-- errors -->
 ```go
 type Bad inductive {
-	Mk(f func(Bad) Nat) // ERROR "non-positive"
+    Mk(f func(Bad) Nat) // ERROR "non-positive"
 }
 ```
 
@@ -1621,16 +1621,16 @@ In Mathkick it is part of *definitional equality*: if `p` and `q` both have type
 
 ```go
 type Pos struct {
-	n Nat
-	h n > 0
+    n Nat
+    h n > 0
 }
 
 theorem PosEq(a, b Pos, e a.n == b.n) a == b {
-	cases a
-	cases b
-	var e2 n == n' = e
-	cases e2
-	rfl
+    cases a
+    cases b
+    var e2 n == n' = e
+    cases e2
+    rfl
 }
 ```
 
@@ -1695,9 +1695,9 @@ A statement that may be true or false; in Mathkick, a type in `Prop`.
 
 ```go
 theorem Unbounded() forall(n Nat) exists(m Nat) n < m {
-	intro n
-	exists n + 1
-	omega
+    intro n
+    exists n + 1
+    omega
 }
 ```
 
@@ -1713,7 +1713,7 @@ The type of the values of `A` up to a relation `r`, where related values become 
 func par(a, b Nat) Prop { a % 2 == b % 2 }
 
 func half(q Quot(par)) Nat {
-	Quot.Lift(func(n Nat) { n % 2 }, func(a, b, h) { h }, q)
+    Quot.Lift(func(n Nat) { n % 2 }, func(a, b, h) { h }, q)
 }
 
 #eval half(Quot.Mk(par, 7)) // 1
@@ -1745,10 +1745,10 @@ The kernel also computes arithmetic on literals, and projects fields of construc
 
 ```go
 func isZero(n Nat) Bool {
-	switch n {
-	case Zero:    true
-	case Succ(_): false
-	}
+    switch n {
+    case Zero:    true
+    case Succ(_): false
+    }
 }
 
 #reduce (func(x Nat) { y := x + 1; isZero(y) })(2) // Bool.false
@@ -1776,10 +1776,10 @@ In Go, a `switch` on a value does not change what the cases know about types. In
 
 ```go
 theorem PosPred(n Nat, h n > 0) n - 1 + 1 == n {
-	cases n {
-	case Zero:    contradiction // h 0 > 0
-	case Succ(k): omega         // h k + 1 > 0, target k + 1 - 1 + 1 == k + 1
-	}
+    cases n {
+    case Zero:    contradiction // h 0 > 0
+    case Succ(k): omega         // h k + 1 > 0, target k + 1 - 1 + 1 == k + 1
+    }
 }
 ```
 
@@ -1803,8 +1803,8 @@ A *tactic* that uses an equation `a == b` to replace `a` with `b` in the goal or
 import _ "std/logic"
 
 theorem Rw(a, b Nat, h a == b, h2 a > 0) b > 0 {
-	rewrite h at h2
-	exact h2
+    rewrite h at h2
+    exact h2
 }
 ```
 
@@ -1900,19 +1900,19 @@ This is the usual recursion of functional programming: a function on lists calls
 
 ```go
 func add(m, n Nat) Nat {
-	switch n {
-	case Zero:    m
-	case Succ(k): Succ(add(m, k))
-	}
+    switch n {
+    case Zero:    m
+    case Succ(k): Succ(add(m, k))
+    }
 }
 
 theorem AddZero(m Nat) add(m, 0) == m { rfl }
 
 theorem ZeroAdd(n Nat) add(0, n) == n {
-	induction n {
-	case Zero:        rfl
-	case Succ(k, ih): unfold add; rewrite ih
-	}
+    induction n {
+    case Zero:        rfl
+    case Succ(k, ih): unfold add; rewrite ih
+    }
 }
 ```
 
@@ -1936,7 +1936,7 @@ A structure's constructor is `T.Mk`, its parameters are the fields, and values a
 
 ```go
 type Point struct {
-	x, y Int
+    x, y Int
 }
 
 func (p Point) swap() Point { Point{p.y, p.x} }
@@ -1954,8 +1954,8 @@ Replacing a variable by a term everywhere: from `x == e`, every `x` in the goal 
 
 ```go
 theorem Sub(a, b Nat, h a == b + 1, ha a < 5) b < 4 {
-	subst h // ha becomes b + 1 < 5
-	omega
+    subst h // ha becomes b + 1 < 5
+    omega
 }
 ```
 
@@ -2059,25 +2059,25 @@ A Go interface says which methods a type has. A Mathkick interface is a structur
 
 ```go
 type Magma[M Type] interface {
-	op(a, b M) M
+    op(a, b M) M
 }
 
 type Monoid[M Type] interface {
-	Magma[M]
-	one M
-	opOne(a M) op(a, one) == a
+    Magma[M]
+    one M
+    opOne(a M) op(a, one) == a
 }
 
 instance NatMul Monoid[Nat] {
-	Magma: {op: func(a, b) { a * b }},
-	one:   1,
-	opOne: proof { intro a; show a * 1 == a; omega },
+    Magma: {op: func(a, b) { a * b }},
+    one:   1,
+    opOne: proof { intro a; show a * 1 == a; omega },
 }
 
 var [M Monoid]
 
 theorem OpOne2(a M) op(op(a, one), one) == a {
-	rewrite opOne, opOne
+    rewrite opOne, opOne
 }
 
 theorem NatOp() op(2, 3) == 6 { rfl }
@@ -2109,8 +2109,8 @@ A *tactic* that replaces a defined name by its definition (*δ-reduction*).
 func double(n Nat) Nat { n + n }
 
 theorem D(n Nat) double(n) == 2 * n {
-	unfold double
-	omega
+    unfold double
+    omega
 }
 ```
 
@@ -2165,10 +2165,10 @@ var [A Type]
 var xs, ys List[A]
 
 theorem AppendNil() xs.Append(Nil) == xs {
-	induction xs {
-	case Nil:            rfl
-	case Cons(x, t, ih): unfold List.Append; rewrite ih
-	}
+    induction xs {
+    case Nil:            rfl
+    case Cons(x, t, ih): unfold List.Append; rewrite ih
+    }
 }
 ```
 
@@ -2186,7 +2186,7 @@ Euclid's algorithm calls itself on `a % b`, which is not a part of `b` in the se
 
 ```go
 func gcd(a, b Nat) Nat decreasing b {
-	if h := b == 0 { a } else { gcd(b, a%b) }
+    if h := b == 0 { a } else { gcd(b, a%b) }
 }
 
 #eval gcd(48, 18) // 6

@@ -20,7 +20,7 @@ The spec is the source of truth for the language, and Roadmap.md for milestones 
 - Mathkick is for proofs only, with no code generation. Evaluation means kernel reduction (`#eval`/`#reduce`).
 - Proofs are written mainly as `proof { ... }` tactic blocks, and plain proof terms are also accepted.
 - Surface syntax follows Go:
-  - Code lives in packages and uses `func`, `type`, `struct`, and `interface`, with automatic semicolon insertion and `gofmt`-style formatting.
+  - Code lives in packages and uses `func`, `type`, `struct`, and `interface`, with automatic semicolon insertion and `gofmt`-style formatting, but indented with 4 spaces.
   - Implicit arguments go in `[...]`, like Go generics.
   - An `interface` is a type class.
   - A `struct` is a single-constructor inductive type.

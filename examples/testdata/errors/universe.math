@@ -10,5 +10,5 @@ func id[u Level, A Sort(u)](x A) A { x }
 
 // §8.4: a field may not live in a larger universe than its type.
 type Big inductive Type {
-	Mk(t Type) // ERROR "universe"
+    Mk(t Type) // ERROR "universe"
 }

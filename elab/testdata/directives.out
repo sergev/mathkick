@@ -23,8 +23,8 @@ func double(n Nat) Nat { n + n }
 theorem Twice(n Nat) double(n) == n + n
 axiom Choice[u Level, A Sort(u)](h Nonempty[A]) A
 type Vec[A Type](n Nat) Type {
-	Nil[A Type]() Vec[A](0)
-	Cons[A Type, n Nat](x A, xs Vec[A](n)) Vec[A](n + 1)
+    Nil[A Type]() Vec[A](0)
+    Cons[A Type, n Nat](x A, xs Vec[A](n)) Vec[A](n + 1)
 }
 Twice depends on no axioms
 Sorry depends on axioms: SorryAx

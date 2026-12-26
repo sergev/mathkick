@@ -1,5 +1,6 @@
 // Package format prints Mathkick source in its canonical style, as gofmt
-// does for Go (doc/Language_Specification.md, §4.6). The style has no options.
+// does for Go, but indented with spaces (doc/Language_Specification.md, §6.1).
+// The style has no options.
 package format
 
 import (
@@ -40,7 +41,7 @@ func Node(w io.Writer, fset *syntax.FileSet, f *syntax.SourceFile) error {
 		p.comments = append(p.comments, g.List...)
 	}
 	p.file(f)
-	tw := tabwriter.NewWriter(w, 0, 8, 1, ' ', tabwriter.DiscardEmptyColumns|tabwriter.TabIndent|tabwriter.StripEscape)
+	tw := tabwriter.NewWriter(w, 0, 8, 1, ' ', tabwriter.DiscardEmptyColumns|tabwriter.StripEscape)
 	if _, err := tw.Write(p.buf.Bytes()); err != nil {
 		return err
 	}
@@ -69,6 +70,9 @@ type printer struct {
 	next     int // index of the next comment to write
 }
 
+// indentation is one level of indentation. It is part of a line's first cell.
+const indentation = "    "
+
 // esc brackets text that tabwriter passes through unchanged.
 const esc = "\xff" // tabwriter.Escape
 
@@ -94,7 +98,7 @@ func (p *printer) write(s string) {
 			p.buf.Bytes()[p.lastNL] = '\f'
 		}
 		p.lastIndent = p.indent
-		p.buf.WriteString(strings.Repeat("\t", p.indent))
+		p.buf.WriteString(strings.Repeat(indentation, p.indent))
 		p.lineStart = false
 	}
 	if strings.ContainsAny(s, "\t\f\v") {

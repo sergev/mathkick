@@ -7,10 +7,10 @@ Intuitively, an inductive type is built up from a specified list of constructors
 <!-- fragment -->
 ```go
 type Foo inductive {
-	Constructor1(…)
-	Constructor2(…)
-	…
-	ConstructorN(…)
+    Constructor1(…)
+    Constructor2(…)
+    …
+    ConstructorN(…)
 }
 ```
 
@@ -30,13 +30,13 @@ The simplest kind of inductive type is a type with a finite, enumerated list of 
 
 ```go
 type Weekday inductive {
-	Sunday
-	Monday
-	Tuesday
-	Wednesday
-	Thursday
-	Friday
-	Saturday
+    Sunday
+    Monday
+    Tuesday
+    Wednesday
+    Thursday
+    Friday
+    Saturday
 }
 
 #check Weekday.Sunday // Weekday.Sunday() Weekday
@@ -56,25 +56,25 @@ We will use a `switch` to define a function from `Weekday` to the natural number
 
 ```go
 type Weekday inductive {
-	Sunday
-	Monday
-	Tuesday
-	Wednesday
-	Thursday
-	Friday
-	Saturday
+    Sunday
+    Monday
+    Tuesday
+    Wednesday
+    Thursday
+    Friday
+    Saturday
 }
 
 func NumberOfDay(d Weekday) Nat {
-	switch d {
-	case Sunday:    1
-	case Monday:    2
-	case Tuesday:   3
-	case Wednesday: 4
-	case Thursday:  5
-	case Friday:    6
-	case Saturday:  7
-	}
+    switch d {
+    case Sunday:    1
+    case Monday:    2
+    case Tuesday:   3
+    case Wednesday: 4
+    case Thursday:  5
+    case Friday:    6
+    case Saturday:  7
+    }
 }
 
 #eval NumberOfDay(Weekday.Sunday)  // 1
@@ -89,27 +89,27 @@ It is often useful to group functions and theorems related to a type in its name
 <!-- continue -->
 ```go
 func (d Weekday) Next() Weekday {
-	switch d {
-	case Sunday:    Monday
-	case Monday:    Tuesday
-	case Tuesday:   Wednesday
-	case Wednesday: Thursday
-	case Thursday:  Friday
-	case Friday:    Saturday
-	case Saturday:  Sunday
-	}
+    switch d {
+    case Sunday:    Monday
+    case Monday:    Tuesday
+    case Tuesday:   Wednesday
+    case Wednesday: Thursday
+    case Thursday:  Friday
+    case Friday:    Saturday
+    case Saturday:  Sunday
+    }
 }
 
 func (d Weekday) Previous() Weekday {
-	switch d {
-	case Sunday:    Saturday
-	case Monday:    Sunday
-	case Tuesday:   Monday
-	case Wednesday: Tuesday
-	case Thursday:  Wednesday
-	case Friday:    Thursday
-	case Saturday:  Friday
-	}
+    switch d {
+    case Sunday:    Saturday
+    case Monday:    Sunday
+    case Tuesday:   Monday
+    case Wednesday: Tuesday
+    case Thursday:  Wednesday
+    case Friday:    Thursday
+    case Saturday:  Friday
+    }
 }
 
 #eval Weekday.Tuesday.Next().Next()     // Weekday.Thursday
@@ -123,15 +123,15 @@ How can we prove the general theorem that `d.Previous().Next() == d` for any wee
 <!-- continue -->
 ```go
 theorem (d Weekday) NextPrevious() d.Previous().Next() == d {
-	exact switch d {
-	case Sunday:    Eq.Refl
-	case Monday:    Eq.Refl
-	case Tuesday:   Eq.Refl
-	case Wednesday: Eq.Refl
-	case Thursday:  Eq.Refl
-	case Friday:    Eq.Refl
-	case Saturday:  Eq.Refl
-	}
+    exact switch d {
+    case Sunday:    Eq.Refl
+    case Monday:    Eq.Refl
+    case Tuesday:   Eq.Refl
+    case Wednesday: Eq.Refl
+    case Thursday:  Eq.Refl
+    case Friday:    Eq.Refl
+    case Saturday:  Eq.Refl
+    }
 }
 ```
 
@@ -140,8 +140,8 @@ Using tactics, we can be more concise:
 <!-- continue -->
 ```go
 theorem (d Weekday) NextPreviousTac() d.Previous().Next() == d {
-	cases d
-	all { rfl }
+    cases d
+    all { rfl }
 }
 ```
 
@@ -154,8 +154,8 @@ The type `Bool` of the prelude is an enumerated type as well:
 <!-- fragment -->
 ```go
 type Bool inductive {
-	false
-	true
+    false
+    true
 }
 ```
 
@@ -163,15 +163,15 @@ As an exercise, you should think about what the introduction and elimination rul
 
 ```go
 type MyBool inductive {
-	False
-	True
+    False
+    True
 }
 
 func (a MyBool) And(b MyBool) MyBool {
-	switch a {
-	case True:  b
-	case False: MyBool.False
-	}
+    switch a {
+    case True:  b
+    case False: MyBool.False
+    }
 }
 ```
 
@@ -183,24 +183,24 @@ Enumerated types are a very special case of inductive types, in which the constr
 
 ```go
 type MyProd[A, B Type] inductive {
-	Mk(fst A, snd B)
+    Mk(fst A, snd B)
 }
 
 type MySum[A, B Type] inductive {
-	Inl(a A)
-	Inr(b B)
+    Inl(a A)
+    Inr(b B)
 }
 
 func (p MyProd[A, B]) Fst[A, B Type]() A {
-	switch p {
-	case Mk(a, _): a
-	}
+    switch p {
+    case Mk(a, _): a
+    }
 }
 
 func (p MyProd[A, B]) Snd[A, B Type]() B {
-	switch p {
-	case Mk(_, b): b
-	}
+    switch p {
+    case Mk(_, b): b
+    }
 }
 ```
 
@@ -210,12 +210,12 @@ Here is another example, where we use the eliminator `Prod.CasesOn` instead of `
 
 ```go
 func ProdExample(p Prod[Bool, Nat]) Nat {
-	Prod.CasesOn[motive: func(_ Prod[Bool, Nat]) { Nat }](
-		p,
-		func(b Bool, n Nat) {
-			if b { 2 * n } else { 2*n + 1 }
-		},
-	)
+    Prod.CasesOn[motive: func(_ Prod[Bool, Nat]) { Nat }](
+        p,
+        func(b Bool, n Nat) {
+            if b { 2 * n } else { 2*n + 1 }
+        },
+    )
 }
 
 #eval ProdExample({true, 3})  // 6
@@ -230,10 +230,10 @@ In contrast, the sum type has *two* constructors, `Inl` and `Inr` (for "insert l
 import "std/sum"
 
 func SumExample(s sum.Sum[Nat, Nat]) Nat {
-	switch s {
-	case Inl(n): 2 * n
-	case Inr(n): 2*n + 1
-	}
+    switch s {
+    case Inl(n): 2 * n
+    case Inr(n): 2*n + 1
+    }
 }
 
 #eval SumExample(sum.Sum.Inl(3)) // 6
@@ -248,7 +248,7 @@ A type, like `Prod`, that has only one constructor is purely conjunctive: the co
 
 ```go
 type Color struct {
-	red, green, blue Nat
+    red, green, blue Nat
 }
 
 func Yellow() Color { Color{255, 255, 0} }
@@ -262,9 +262,9 @@ Structures are especially useful for defining algebraic structures. Here, for ex
 
 ```go
 type Semigroup[u Level] struct {
-	carrier  Type(u)
-	mul      func(a, b carrier) carrier
-	mulAssoc forall(a, b, c carrier) mul(mul(a, b), c) == mul(a, mul(b, c))
+    carrier  Type(u)
+    mul      func(a, b carrier) carrier
+    mulAssoc forall(a, b, c carrier) mul(mul(a, b), c) == mul(a, mul(b, c))
 }
 ```
 
@@ -274,16 +274,16 @@ We have already discussed the dependent product type `Sigma`. This is its defini
 
 ```go
 type MySigma[A Type, B func(A) Type] inductive {
-	Mk(a A, b B(a))
+    Mk(a A, b B(a))
 }
 
 type MyOption[A Type] inductive {
-	None
-	Some(a A)
+    None
+    Some(a A)
 }
 
 type MyInhabited[A Type] inductive {
-	Mk(a A)
+    Mk(a A)
 }
 ```
 
@@ -302,16 +302,16 @@ type MyFalse inductive Prop {
 }
 
 type MyTrue inductive Prop {
-	Intro
+    Intro
 }
 
 type MyAnd[a, b Prop] inductive Prop {
-	Mk(left a, right b)
+    Mk(left a, right b)
 }
 
 type MyOr[a, b Prop] inductive Prop {
-	Inl(h a)
-	Inr(h b)
+    Inl(h a)
+    Inr(h b)
 }
 ```
 
@@ -321,7 +321,7 @@ Even the existential quantifier is inductively defined:
 
 ```go
 type MyExists[A Type, p func(A) Prop] inductive Prop {
-	Intro(w A, h p(w))
+    Intro(w A, h p(w))
 }
 ```
 
@@ -333,8 +333,8 @@ This is a good place to mention another type, `Subtype`, from the package `std/s
 
 ```go
 type MySubtype[A Type, p func(A) Prop] struct {
-	val      A
-	property p(val)
+    val      A
+    property p(val)
 }
 ```
 
@@ -346,15 +346,15 @@ The inductively defined types we have seen so far are "flat": constructors wrap 
 
 ```go
 type MyNat inductive {
-	Zero
-	Succ(n MyNat)
+    Zero
+    Succ(n MyNat)
 }
 
 func (m MyNat) Add(n MyNat) MyNat {
-	switch n {
-	case Zero:    m
-	case Succ(k): Succ(m.Add(k))
-	}
+    switch n {
+    case Zero:    m
+    case Succ(k): Succ(m.Add(k))
+    }
 }
 
 #eval MyNat.Succ(Succ(Zero)).Add(Succ(Zero))
@@ -379,15 +379,15 @@ To write `+` for our function, we need an *instance*, as explained in the chapte
 <!-- continue -->
 ```go
 type MyNat inductive {
-	Zero
-	Succ(n MyNat)
+    Zero
+    Succ(n MyNat)
 }
 
 func (m MyNat) Add(n MyNat) MyNat {
-	switch n {
-	case Zero:    m
-	case Succ(k): Succ(m.Add(k))
-	}
+    switch n {
+    case Zero:    m
+    case Succ(k): Succ(m.Add(k))
+    }
 }
 
 instance MyNatAdd Add[MyNat] {add: MyNat.Add}
@@ -401,18 +401,18 @@ Proving a fact like `Zero + n == n`, however, requires a proof by induction. As 
 <!-- continue -->
 ```go
 theorem ZeroAdd(n MyNat) MyNat.Zero + n == n {
-	exact MyNat.Rec[motive: func(x MyNat) { MyNat.Zero + x == x }](
-		Eq.Refl,
-		func(n MyNat, ih MyNat.Zero + n == n) {
-			proof {
-				calc {
-					MyNat.Zero + MyNat.Succ(n) == MyNat.Succ(MyNat.Zero+n) : Eq.Refl
-					_ == MyNat.Succ(n)                                     : proof { rewrite ih }
-				}
-			}
-		},
-		n,
-	)
+    exact MyNat.Rec[motive: func(x MyNat) { MyNat.Zero + x == x }](
+        Eq.Refl,
+        func(n MyNat, ih MyNat.Zero + n == n) {
+            proof {
+                calc {
+                    MyNat.Zero + MyNat.Succ(n) == MyNat.Succ(MyNat.Zero+n) : Eq.Refl
+                    _ == MyNat.Succ(n)                                     : proof { rewrite ih }
+                }
+            }
+        },
+        n,
+    )
 }
 ```
 
@@ -421,11 +421,11 @@ As another example, let us prove the associativity of addition. The operator `+`
 <!-- continue -->
 ```go
 theorem AddAssoc(m, n, k MyNat) m + n + k == m + (n+k) {
-	exact MyNat.Rec[motive: func(k MyNat) { m + n + k == m + (n+k) }](
-		Eq.Refl,
-		func(k MyNat, ih m + n + k == m + (n+k)) { CongrArg(MyNat.Succ, ih) },
-		k,
-	)
+    exact MyNat.Rec[motive: func(k MyNat) { m + n + k == m + (n+k) }](
+        Eq.Refl,
+        func(k MyNat, ih m + n + k == m + (n+k)) { CongrArg(MyNat.Succ, ih) },
+        k,
+    )
 }
 ```
 
@@ -434,17 +434,17 @@ You rarely need to write the recursor yourself. The tactic `induction` applies i
 <!-- continue -->
 ```go
 theorem SuccAdd(m, n MyNat) MyNat.Succ(m) + n == MyNat.Succ(m+n) {
-	induction n {
-	case Zero:        rfl
-	case Succ(k, ih): rewrite AddSucc, ih
-	}
+    induction n {
+    case Zero:        rfl
+    case Succ(k, ih): rewrite AddSucc, ih
+    }
 }
 
 theorem AddComm(m, n MyNat) m + n == n + m {
-	induction n {
-	case Zero:        rewrite ZeroAdd
-	case Succ(k, ih): rewrite AddSucc, SuccAdd, ih
-	}
+    induction n {
+    case Zero:        rewrite ZeroAdd
+    case Succ(k, ih): rewrite AddSucc, SuccAdd, ih
+    }
 }
 ```
 
@@ -456,23 +456,23 @@ Let us consider some more examples of inductively defined types. For any type `A
 
 ```go
 type MyList[A Type] inductive {
-	Nil
-	Cons(h A, t MyList[A])
+    Nil
+    Cons(h A, t MyList[A])
 }
 
 var [A Type]
 
 func (as MyList[A]) Append(bs MyList[A]) MyList[A] {
-	switch as {
-	case Nil:        bs
-	case Cons(a, t): Cons(a, t.Append(bs))
-	}
+    switch as {
+    case Nil:        bs
+    case Cons(a, t): Cons(a, t.Append(bs))
+    }
 }
 
 theorem NilAppend(as MyList[A]) MyList.Nil.Append(as) == as { rfl }
 
 theorem ConsAppend(a A, as, bs MyList[A]) MyList.Cons(a, as).Append(bs) == MyList.Cons(a, as.Append(bs)) {
-	rfl
+    rfl
 }
 ```
 
@@ -483,11 +483,11 @@ As an exercise, prove the following:
 <!-- continue -->
 ```go
 theorem AppendNil(as MyList[A]) as.Append(MyList.Nil) == as {
-	sorry
+    sorry
 }
 
 theorem AppendAssoc(as, bs, cs MyList[A]) as.Append(bs).Append(cs) == as.Append(bs.Append(cs)) {
-	sorry
+    sorry
 }
 ```
 
@@ -497,22 +497,22 @@ For another example, we can define the type of binary trees. In fact, we can eve
 
 ```go
 type BinaryTree inductive {
-	Leaf
-	Node(l, r BinaryTree)
+    Leaf
+    Node(l, r BinaryTree)
 }
 
 type CBTree inductive {
-	Leaf
-	Sup(f func(Nat) CBTree)
+    Leaf
+    Sup(f func(Nat) CBTree)
 }
 
 func (t CBTree) Succ() CBTree { CBTree.Sup(func(_ Nat) { t }) }
 
 func ToCBTree(n Nat) CBTree {
-	switch n {
-	case 0:     CBTree.Leaf
-	case k + 1: ToCBTree(k).Succ()
-	}
+    switch n {
+    case 0:     CBTree.Leaf
+    case k + 1: ToCBTree(k).Succ()
+    }
 }
 
 func Omega() CBTree { CBTree.Sup(ToCBTree) }
@@ -526,10 +526,10 @@ The `cases` tactic works on elements of an inductively defined type, and does wh
 
 ```go
 theorem CasesNat(p func(Nat) Prop, hz p(0), hs forall(n Nat) p(n + 1)) forall(n Nat) p(n) {
-	intro n
-	cases n
-	{ exact hz }
-	{ apply hs }
+    intro n
+    cases n
+    { exact hz }
+    { apply hs }
 }
 ```
 
@@ -553,10 +553,10 @@ There are extra bells and whistles. For one thing, `cases` with clauses allows y
 
 ```go
 theorem SuccPred(n Nat, h n != 0) Nat.Succ(Nat.Pred(n)) == n {
-	cases n {
-	case Zero:    contradiction
-	case Succ(m): rfl
-	}
+    cases n {
+    case Zero:    contradiction
+    case Succ(m): rfl
+    }
 }
 ```
 
@@ -564,15 +564,15 @@ The clauses do not need to be in the order in which the constructors were declar
 
 ```go
 type Foo inductive {
-	Bar1(a, b Nat)
-	Bar2(c, d, e Nat)
+    Bar1(a, b Nat)
+    Bar2(c, d, e Nat)
 }
 
 func Silly(x Foo) Nat {
-	switch x {
-	case Bar2(_, _, e): e
-	case Bar1(_, b):    b
-	}
+    switch x {
+    case Bar2(_, _, e): e
+    case Bar1(_, b):    b
+    }
 }
 ```
 
@@ -580,9 +580,9 @@ You can also use `cases` with an arbitrary expression. Assuming that expression 
 
 ```go
 theorem CasesTerm(p func(Nat) Prop, hz p(0), hs forall(n Nat) p(n + 1), m, k Nat) p(m + 3*k) {
-	cases m + 3*k
-	{ exact hz } // the goal is p(Nat.Zero)
-	{ apply hs } // the goal is p(Nat.Succ(x))
+    cases m + 3*k
+    { exact hz } // the goal is p(Nat.Zero)
+    { apply hs } // the goal is p(Nat.Succ(x))
 }
 ```
 
@@ -590,10 +590,10 @@ Think of this as saying "split on cases as to whether `m + 3*k` is zero or the s
 
 ```go
 theorem CasesTerm(p func(Nat) Prop, hz p(0), hs forall(n Nat) p(n + 1), m, k Nat) p(m + 3*k) {
-	generalize m + 3*k == n
-	cases n
-	{ exact hz }
-	{ apply hs }
+    generalize m + 3*k == n
+    cases n
+    { exact hz }
+    { apply hs }
 }
 ```
 
@@ -603,10 +603,10 @@ The expression may also be a proof, for example of a disjunction:
 
 ```go
 theorem CasesOr(p Prop, m, n Nat, h1 m < n -> p, h2 m >= n -> p) p {
-	cases Nat.LtOrGe(m, n) {
-	case Inl(hlt): exact h1(hlt)
-	case Inr(hge): exact h2(hge)
-	}
+    cases Nat.LtOrGe(m, n) {
+    case Inl(hlt): exact h1(hlt)
+    case Inr(hge): exact h2(hge)
+    }
 }
 ```
 
@@ -616,7 +616,7 @@ To split on a proposition and its negation, such as `m == n` and `m != n`, use t
 
 ```go
 theorem SubOrNe(m, n Nat) m - n == 0 || m != n {
-	if h := m == n { left; rewrite h; omega } else { right; exact h }
+    if h := m == n { left; rewrite h; omega } else { right; exact h }
 }
 ```
 
@@ -624,10 +624,10 @@ Just as the `cases` tactic can be used to carry out proof by cases, the `inducti
 
 ```go
 theorem ZeroAdd(n Nat) 0 + n == n {
-	induction n {
-	case Zero:        rfl
-	case Succ(k, ih): rewrite Nat.AddSucc, ih
-	}
+    induction n {
+    case Zero:        rfl
+    case Succ(k, ih): rewrite Nat.AddSucc, ih
+    }
 }
 ```
 
@@ -635,8 +635,8 @@ Often one tactic handles all cases, and no names are needed:
 
 ```go
 theorem ZeroAdd(n Nat) 0 + n == n {
-	induction n
-	all { simp }
+    induction n
+    all { simp }
 }
 ```
 
@@ -644,23 +644,23 @@ The `induction` tactic also supports other induction principles, given after `us
 
 ```go
 theorem StrongRec[motive func(Nat) Prop](step forall(n Nat) (forall(m Nat) m < n -> motive(m)) -> motive(n), n Nat) motive(n) {
-	exact WellFounded.Fix[C: motive](NatLtWf(), step, n)
+    exact WellFounded.Fix[C: motive](NatLtWf(), step, n)
 }
 
 theorem EvenOrOdd(n Nat) exists(k Nat) n == 2*k || n == 2*k + 1 {
-	induction n using StrongRec {
-	case step(n, ih):
-		if h := n < 2 {
-			exists 0
-			omega
-		} else {
-			cases ih(n-2, proof { omega }) {
-			case Intro(k, hk):
-				exists k + 1
-				omega
-			}
-		}
-	}
+    induction n using StrongRec {
+    case step(n, ih):
+        if h := n < 2 {
+            exists 0
+            omega
+        } else {
+            cases ih(n-2, proof { omega }) {
+            case Intro(k, hk):
+                exists k + 1
+                omega
+            }
+        }
+    }
 }
 ```
 
@@ -668,8 +668,8 @@ You can destructure hypotheses as they are introduced. Pattern matching has been
 
 ```go
 theorem IntroPattern(p, q, r, s Prop) s && q && r -> p && r -> q && p {
-	intro {_, hq, _}, {hp, _}
-	exact {hq, hp}
+    intro {_, hq, _}, {hp, _}
+    exact {hq, hp}
 }
 ```
 
@@ -677,9 +677,9 @@ We close this section with one last tactic that is designed to facilitate workin
 
 ```go
 theorem Injection(m, n, k Nat, h Nat.Succ(Nat.Succ(m)) == Nat.Succ(Nat.Succ(n))) n + k == m + k {
-	injection h as h1
-	injection h1 as h2
-	rewrite h2
+    injection h as h1
+    injection h1 as h2
+    rewrite h2
 }
 ```
 
@@ -702,10 +702,10 @@ An inductive family is an indexed family of types defined by a simultaneous indu
 <!-- fragment -->
 ```go
 type Foo inductive(…) {
-	Constructor1(…) : Foo(…)
-	Constructor2(…) : Foo(…)
-	…
-	ConstructorN(…) : Foo(…)
+    Constructor1(…) : Foo(…)
+    Constructor2(…) : Foo(…)
+    …
+    ConstructorN(…) : Foo(…)
 }
 ```
 
@@ -713,8 +713,8 @@ In contrast to an ordinary inductive definition, which constructs a type, the mo
 
 ```go
 type Vect[A Type] inductive(n Nat) {
-	Nil                     : Vect[A](0)
-	Cons(a A, v Vect[A](n)) : Vect[A](n + 1)
+    Nil                     : Vect[A](0)
+    Cons(a A, v Vect[A](n)) : Vect[A](n + 1)
 }
 ```
 
@@ -724,7 +724,7 @@ A more exotic example is given by the definition of the equality type:
 
 ```go
 type MyEq[A Type, a A] inductive(b A) Prop {
-	Refl : MyEq[A, a](a)
+    Refl : MyEq[A, a](a)
 }
 ```
 
@@ -742,13 +742,13 @@ The recursor is also used to define substitution:
 <!-- continue -->
 ```go
 type MyEq[A Type, a A] inductive(b A) Prop {
-	Refl : MyEq[A, a](a)
+    Refl : MyEq[A, a](a)
 }
 
 var [A, B Type, a, b, c A]
 
 theorem SubstRec[p func(A) Prop](h1 MyEq[A, a](b), h2 p(a)) p(b) {
-	exact MyEq.Rec[motive: func(x A, _ MyEq[A, a](x)) { p(x) }](h2, h1)
+    exact MyEq.Rec[motive: func(x A, _ MyEq[A, a](x)) { p(x) }](h2, h1)
 }
 ```
 
@@ -757,9 +757,9 @@ You can also define it using `switch`:
 <!-- continue -->
 ```go
 theorem Subst[p func(A) Prop](h1 MyEq[A, a](b), h2 p(a)) p(b) {
-	exact switch h1 {
-	case Refl: h2
-	}
+    exact switch h1 {
+    case Refl: h2
+    }
 }
 ```
 
@@ -770,17 +770,17 @@ It is not hard to prove that equality is symmetric and transitive. In the follow
 <!-- continue -->
 ```go
 theorem Symm(h MyEq[A, a](b)) MyEq[A, b](a) {
-	exact switch h {
-	case Refl: MyEq.Refl
-	}
+    exact switch h {
+    case Refl: MyEq.Refl
+    }
 }
 
 theorem Trans(h1 MyEq[A, a](b), h2 MyEq[A, b](c)) MyEq[A, a](c) {
-	sorry
+    sorry
 }
 
 theorem Congr(f func(A) B, h MyEq[A, a](b)) MyEq[B, f(a)](f(b)) {
-	sorry
+    sorry
 }
 ```
 
@@ -795,7 +795,7 @@ We have seen that an inductive type takes *parameters*, in brackets, which remai
 <!-- errors -->
 ```go
 type Bad inductive {
-	Mk(f func(Bad) Nat) // ERROR "positiv"
+    Mk(f func(Bad) Nat) // ERROR "positiv"
 }
 ```
 
@@ -821,12 +821,12 @@ First, Mathkick supports *mutually defined* inductive types. The idea is that we
 
 ```go
 type Even inductive(n Nat) Prop {
-	Zero           : Even(0)
-	Succ(h Odd(n)) : Even(n + 1)
+    Zero           : Even(0)
+    Succ(h Odd(n)) : Even(n + 1)
 }
 
 type Odd inductive(n Nat) Prop {
-	Succ(h Even(n)) : Odd(n + 1)
+    Succ(h Even(n)) : Odd(n + 1)
 }
 ```
 
@@ -836,12 +836,12 @@ A mutual inductive definition can also be used to define finite trees with nodes
 
 ```go
 type Tree[A Type] inductive {
-	Node(a A, ts TreeList[A])
+    Node(a A, ts TreeList[A])
 }
 
 type TreeList[A Type] inductive {
-	Nil
-	Cons(t Tree[A], ts TreeList[A])
+    Nil
+    Cons(t Tree[A], ts TreeList[A])
 }
 ```
 
@@ -853,7 +853,7 @@ In fact, Mathkick allows us to define the inductive type we really want:
 
 ```go
 type Tree[A Type] inductive {
-	Mk(a A, ts List[Tree[A]])
+    Mk(a A, ts List[Tree[A]])
 }
 ```
 

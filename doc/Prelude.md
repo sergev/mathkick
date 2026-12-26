@@ -234,7 +234,7 @@ An operator is a method of an `interface`. To give your type an operator, declar
 
 ```go
 type Vec2 struct {
-	X, Y Int
+    X, Y Int
 }
 
 instance Vec2Add Add[Vec2] {add: func(a, b Vec2) { Vec2{a.X + b.X, a.Y + b.Y} }}
@@ -257,11 +257,11 @@ Other classes:
 
 ```go
 theorem Chain(a, b, c, d Nat, h1 a < b, h2 b <= c, h3 c == d) a < d {
-	calc {
-		a < b  : h1
-		_ <= c : h2
-		_ == d : h3
-	}
+    calc {
+        a < b  : h1
+        _ <= c : h2
+        _ == d : h3
+    }
 }
 ```
 
@@ -337,7 +337,7 @@ Laws are methods: `n.AddComm(m)`, or `Nat.AddComm(n, m)`. For linear facts, try 
 theorem ByLaw(a, b Nat) a + b == b + a { exact a.AddComm(b) }
 
 theorem ByRewrite(a, b, c Nat) a*(b+c) == a*c + a*b {
-	rewrite a.LeftDistrib(b, c), (a * b).AddComm(a * c)
+    rewrite a.LeftDistrib(b, c), (a * b).AddComm(a * c)
 }
 
 theorem ByTactic(a, b Nat, h a < b) 2*a + 1 < 2*b { omega }
@@ -683,7 +683,7 @@ A function with a `decreasing` clause must get smaller at each call, in an order
 
 ```go
 func log2(n Nat) Nat decreasing n {
-	if h := n < 2 { 0 } else { log2(n / 2) + 1 }
+    if h := n < 2 { 0 } else { log2(n / 2) + 1 }
 }
 
 #eval log2(1000) // 9

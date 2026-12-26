@@ -2,26 +2,26 @@
 // structures.
 
 type Semigroup[M Type] struct {
-	op      func(a, b M) M
-	opAssoc forall(a, b, c M) op(op(a, b), c) == op(a, op(b, c))
+    op      func(a, b M) M
+    opAssoc forall(a, b, c M) op(op(a, b), c) == op(a, op(b, c))
 }
 
 type Monoid[M Type] struct {
-	Semigroup[M]
-	unit   M
-	unitOp forall(a M) op(unit, a) == a
+    Semigroup[M]
+    unit   M
+    unitOp forall(a M) op(unit, a) == a
 }
 
 type CommSemigroup[M Type] struct {
-	Semigroup[M]
-	opComm forall(a, b M) op(a, b) == op(b, a)
+    Semigroup[M]
+    opComm forall(a, b M) op(a, b) == op(b, a)
 }
 
 // Semigroup[M] is reached through Monoid and CommSemigroup: it is stored
 // once, in Monoid, and CommSemigroup contributes only opComm.
 type CommMonoid[M Type] struct {
-	Monoid[M]
-	CommSemigroup[M]
+    Monoid[M]
+    CommSemigroup[M]
 }
 
 var [M Type]
@@ -31,15 +31,15 @@ var [M Type]
 
 // Booleans under and.
 theorem AndAssoc(a, b, c Bool) and(and(a, b), c) == and(a, and(b, c)) {
-	cases a
-	all { rfl }
+    cases a
+    all { rfl }
 }
 
 theorem TrueAnd(a Bool) and(true, a) == a { rfl }
 
 theorem AndComm(a, b Bool) and(a, b) == and(b, a) {
-	cases a
-	all { cases b; all { rfl } }
+    cases a
+    all { cases b; all { rfl } }
 }
 
 func boolAnd() Semigroup[Bool] { {and, AndAssoc} }

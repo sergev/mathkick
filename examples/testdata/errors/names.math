@@ -1,8 +1,8 @@
 // errorcheck
 
 type Box[A Type] inductive {
-	Empty
-	Full(x A)
+    Empty
+    Full(x A)
 }
 
 // §5.3: no auto-bound implicits.

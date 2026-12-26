@@ -5,24 +5,24 @@
 // rule given its arguments picks the subterm.
 
 theorem ConvMulComm(a, b, c Nat) a * (b*c) == a * (c*b) {
-	rewrite Nat.MulComm(b, c)
+    rewrite Nat.MulComm(b, c)
 }
 
 theorem ConvTwoSides(a, b, c Nat) (0 + a) * (b*c) == a * (c*b) {
-	rewrite Nat.ZeroAdd(a), Nat.MulComm(b, c)
+    rewrite Nat.ZeroAdd(a), Nat.MulComm(b, c)
 }
 
 func g1(x Nat) Nat { if x > 0 { x + 1 } else { x + 2 } }
 
 theorem ConvRhs(x Nat, g func(Nat) Nat, h1 g(x) == x + 1, h2 x > 0) g(x) == g1(x) {
-	unfold g1
-	simp h2
-	exact h1
+    unfold g1
+    simp h2
+    exact h1
 }
 
 // A rule with a hypothesis: the hypothesis is given as an argument.
 theorem ConvSide(x Nat, g func(Nat, Nat) Nat, h1 forall(x Nat) x != 0 -> g(x, x) == 1, h2 x != 0) g(x, x) + x == 1 + x {
-	rewrite h1(x, h2)
+    rewrite h1(x, h2)
 }
 
 // Sections: var plays the role of variable.
@@ -34,13 +34,13 @@ var x, y Nat
 #check Double(y)
 
 theorem T1() Double(x + y) == Double(x) + Double(y) {
-	unfold Double
-	omega
+    unfold Double
+    omega
 }
 
 theorem T2() Double(x * y) == Double(x) * y {
-	unfold Double
-	rewrite Nat.RightDistrib
+    unfold Double
+    rewrite Nat.RightDistrib
 }
 
 // Implicit arguments in definitions: forall[a, b A]() is Lean's ∀ {a b}.
@@ -58,19 +58,19 @@ func Euclidean(r func(A, A) Prop) Prop { forall[a, b, c A]() r(a, b) -> r(a, c) 
 var [r func(A, A) Prop]
 
 theorem Th1(reflr Reflexive(r), euclr Euclidean(r)) Symmetric(r) {
-	intro a, b, h
-	exact euclr(h, reflr(a))
+    intro a, b, h
+    exact euclr(h, reflr(a))
 }
 
 theorem Th2(symmr Symmetric(r), euclr Euclidean(r)) Transitive(r) {
-	intro a, b, c, rab, rbc
-	exact euclr(symmr(rab), rbc)
+    intro a, b, c, rab, rbc
+    exact euclr(symmr(rab), rbc)
 }
 
 // The book needs @euclr here, to keep the implicit arguments; Mathkick
 // passes a proof of Euclidean(r) as it is.
 theorem Th3(reflr Reflexive(r), euclr Euclidean(r)) Transitive(r) {
-	exact Th2(Th1(reflr, euclr), euclr)
+    exact Th2(Th1(reflr, euclr), euclr)
 }
 
 // Attributes: @simp adds a lemma to the default simp set.
@@ -79,9 +79,9 @@ func IsPrefix(l1, l2 List[A]) Prop { exists(t List[A]) l1.Append(t) == l2 }
 
 @simp
 theorem IsPrefixSelf(as List[A]) IsPrefix(as, as) {
-	exact {List.Nil, as.AppendNil()}
+    exact {List.Nil, as.AppendNil()}
 }
 
 theorem IsPrefix123() IsPrefix(List[Nat]{1, 2, 3}, {1, 2, 3}) {
-	simp
+    simp
 }

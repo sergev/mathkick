@@ -1,6 +1,6 @@
 import (
-	"example.com/m/none"
-	"other.org/z"
-	"std/none"
-	"std/prelude"
+    "example.com/m/none"
+    "other.org/z"
+    "std/none"
+    "std/prelude"
 )

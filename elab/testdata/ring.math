@@ -19,27 +19,27 @@ theorem Generic[R CommRing](a, b R) (a + b) * (a - b) == a*a - b*b { ring }
 type Unit struct{}
 
 instance UnitRing CommRing[Unit] {
-	CommSemiring: CommSemiring[Unit]{
-		Add:         Add[Unit]{func(a, b Unit) { Unit{} }},
-		Mul:         Mul[Unit]{func(a, b Unit) { Unit{} }},
-		OfNat:       OfNat[Unit]{func(n Nat) { Unit{} }},
-		Pow:         Pow[Unit]{func(a Unit, n Nat) { Unit{} }},
-		AddAssoc:    func(a, b, c Unit) { Eq.Refl },
-		AddComm:     func(a, b Unit) { Eq.Refl },
-		ZeroAdd:     func(a Unit) { Eq.Refl },
-		MulAssoc:    func(a, b, c Unit) { Eq.Refl },
-		MulComm:     func(a, b Unit) { Eq.Refl },
-		OneMul:      func(a Unit) { Eq.Refl },
-		LeftDistrib: func(a, b, c Unit) { Eq.Refl },
-		ZeroMul:     func(a Unit) { Eq.Refl },
-		OfNatSucc:   func(n Nat) { Eq.Refl },
-		PowZero:     func(a Unit) { Eq.Refl },
-		PowSucc:     func(a Unit, n Nat) { Eq.Refl },
-	},
-	Neg:    Neg[Unit]{func(a Unit) { Unit{} }},
-	Sub:    Sub[Unit]{func(a, b Unit) { Unit{} }},
-	AddNeg: func(a Unit) { Eq.Refl },
-	SubEq:  func(a, b Unit) { Eq.Refl },
+    CommSemiring: CommSemiring[Unit]{
+        Add:         Add[Unit]{func(a, b Unit) { Unit{} }},
+        Mul:         Mul[Unit]{func(a, b Unit) { Unit{} }},
+        OfNat:       OfNat[Unit]{func(n Nat) { Unit{} }},
+        Pow:         Pow[Unit]{func(a Unit, n Nat) { Unit{} }},
+        AddAssoc:    func(a, b, c Unit) { Eq.Refl },
+        AddComm:     func(a, b Unit) { Eq.Refl },
+        ZeroAdd:     func(a Unit) { Eq.Refl },
+        MulAssoc:    func(a, b, c Unit) { Eq.Refl },
+        MulComm:     func(a, b Unit) { Eq.Refl },
+        OneMul:      func(a Unit) { Eq.Refl },
+        LeftDistrib: func(a, b, c Unit) { Eq.Refl },
+        ZeroMul:     func(a Unit) { Eq.Refl },
+        OfNatSucc:   func(n Nat) { Eq.Refl },
+        PowZero:     func(a Unit) { Eq.Refl },
+        PowSucc:     func(a Unit, n Nat) { Eq.Refl },
+    },
+    Neg:    Neg[Unit]{func(a Unit) { Unit{} }},
+    Sub:    Sub[Unit]{func(a, b Unit) { Unit{} }},
+    AddNeg: func(a Unit) { Eq.Refl },
+    SubEq:  func(a, b Unit) { Eq.Refl },
 }
 
 theorem UnitSquare(a, b Unit) (a + b)^2 == a^2 + 2*a*b + b^2 { ring }

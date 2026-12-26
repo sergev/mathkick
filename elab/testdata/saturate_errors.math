@@ -19,13 +19,13 @@ func f() Nat { 0 }
 axiom Other(p Pt) p.Blue()
 
 theorem Missing(a Pt, h a.Blue()) a.Red() {
-	saturate // ERROR "saturate could not prove Pt.Red.a."
+    saturate // ERROR "saturate could not prove Pt.Red.a."
 }
 
 theorem Exists(a Pt, h a.Red()) exists(q Pt) q.Blue() {
-	saturate // ERROR "saturate could not prove"
+    saturate // ERROR "saturate could not prove"
 }
 
 theorem Depth(a Pt, h a.Red()) a.Blue() {
-	saturate(depth: 9) // ERROR "depth must be a literal from 0 to 8"
+    saturate(depth: 9) // ERROR "depth must be a literal from 0 to 8"
 }

@@ -19,9 +19,9 @@ axiom Between(a, b, c Point) Prop
 // The abbreviations.
 
 func DistinctPointsOnLine(p, q Point, L Line) Prop {
-	p.OnLine(L) && q.OnLine(L) && p != q
+    p.OnLine(L) && q.OnLine(L) && p != q
 }
 
 func (p Point) OpposingSides(q Point, L Line) Prop {
-	!p.OnLine(L) && !q.OnLine(L) && !p.SameSide(q, L)
+    !p.OnLine(L) && !q.OnLine(L) && !p.SameSide(q, L)
 }

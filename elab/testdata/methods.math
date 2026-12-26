@@ -1,8 +1,8 @@
 // Methods (§6.5).
 
 type Seq[A Type] inductive {
-	Empty
-	More(head A, tail Seq[A])
+    Empty
+    More(head A, tail Seq[A])
 }
 
 // A is bound by the receiver.
@@ -11,7 +11,7 @@ func (s Seq[A]) push(x A) Seq[A] { More(x, s) }
 theorem (s Seq[A]) PushHead(x A) s.push(x) == More(x, s) { exact Refl }
 
 type Point struct {
-	x, y Nat
+    x, y Nat
 }
 
 func (p Point) sum() Nat { p.x + p.y }
@@ -33,13 +33,13 @@ func (n Nat) double() Nat { n + n }
 
 // Receivers with variables.
 type Vec[A Type] inductive(n Nat) {
-	Nil                     : Vec[A](0)
-	Cons(x A, xs Vec[A](n)) : Vec[A](n + 1)
+    Nil                     : Vec[A](0)
+    Cons(x A, xs Vec[A](n)) : Vec[A](n + 1)
 }
 
 var (
-	[A Type]
-	[n Nat]
+    [A Type]
+    [n Nat]
 )
 
 func (v Vec[A](n)) cons(x A) Vec[A](n + 1) { Vec.Cons(x, v) }
@@ -59,11 +59,11 @@ func two() Vec[Nat](2) { Vec.Nil[Nat].cons(1).cons(2) }
 // so it counts as a call of every method f, Q.f included. The group is
 // split by the calls that the bodies make: Q.f calls P.f, not itself.
 type P2 struct {
-	n Nat
+    n Nat
 }
 
 type Q2 struct {
-	n Nat
+    n Nat
 }
 
 func (p P2) f() Nat { p.n }
@@ -86,8 +86,8 @@ func (p Pt) Off(l Ln) Prop { !p.On(l) }
 axiom (p Pt) Keep(l Ln, h p.On(l)) p.On(l)
 
 theorem NotOff(p Pt, l Ln, h p.On(l)) !p.Off(l) {
-	intro k
-	exact k(p.Keep(l, h))
+    intro k
+    exact k(p.Keep(l, h))
 }
 
 #check Pt.On

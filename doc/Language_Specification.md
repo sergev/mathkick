@@ -98,7 +98,7 @@ The consequences are Go's:
 
 ```go
 theorem AddZero(n Nat) n + 0 == n { // brace on the same line
-	rfl // ";" inserted after rfl
+    rfl // ";" inserted after rfl
 }
 ```
 
@@ -399,7 +399,7 @@ axiom Pt() Type
 axiom Mid(a, b Pt, h a != b) exists(m Pt) m != a && m != b
 
 theorem Some(a, b Pt, h b != a) exists(m Pt) m != a && m != b {
-	exact Mid(a, b, ...) // h is NeSymm(h)
+    exact Mid(a, b, ...) // h is NeSymm(h)
 }
 ```
 
@@ -508,7 +508,7 @@ Element      = [ identifier ":" ] Expr .
 
 ```go
 type Point struct {
-	x, y Int
+    x, y Int
 }
 
 func origin() Point { Point{0, 0} }
@@ -554,9 +554,9 @@ LocalDecl = IdentifierList [ "," "..." ] ":=" ExprList
 
 ```go
 func f(n Nat) Nat {
-	m := n * n
-	var k Nat = m + 1
-	k * k
+    m := n * n
+    var k Nat = m + 1
+    k * k
 }
 ```
 
@@ -566,8 +566,8 @@ func f(n Nat) Nat {
 
 ```go
 theorem Swap(a, b Prop, h a && b) b && a {
-	x, y := h
-	exact {y, x}
+    x, y := h
+    exact {y, x}
 }
 ```
 
@@ -604,18 +604,18 @@ PatternArg    = [ identifier ":" ] Pattern .
 
 ```go
 func add(m, n Nat) Nat {
-	switch n {
-	case Zero:    m
-	case Succ(k): Succ(add(m, k))
-	}
+    switch n {
+    case Zero:    m
+    case Succ(k): Succ(add(m, k))
+    }
 }
 
 func zip(xs, ys List[Nat]) List[Nat] {
-	switch xs, ys {
-	case Nil, _:                 ys
-	case _, Nil:                 xs
-	case Cons(x, a), Cons(y, b): Cons(x+y, zip(a, b))
-	}
+    switch xs, ys {
+    case Nil, _:                 ys
+    case _, Nil:                 xs
+    case Cons(x, a), Cons(y, b): Cons(x+y, zip(a, b))
+    }
 }
 ```
 
@@ -669,24 +669,24 @@ Unlike Go, theorem statements, measures, `if`, `switch`, and `cases` recognize c
 theorem T0(p Point) p.x == p.x { rfl } // "p.x {" starts the body
 
 theorem OriginX(p Point) p == Point{0, 0} -> p.x == 0 {
-	intro h
-	rewrite h // then tries rfl, which closes the goal
+    intro h
+    rewrite h // then tries rfl, which closes the goal
 }
 
 theorem Origin() Point{0, 0}.x == 0 { rfl }
 
 func isEmpty(xs List[Nat]) Bool {
-	switch xs, List[Nat]{} {
-	case {}, _: true
-	default:    false
-	}
+    switch xs, List[Nat]{} {
+    case {}, _: true
+    default:    false
+    }
 }
 ```
 
 <!-- continue -->
 ```go
 type Point struct {
-	x, y Int
+    x, y Int
 }
 ```
 
@@ -755,17 +755,17 @@ Packages and imports work as in Go, except that a file has no package clause:
 
 **Export.** `mkick export` checks its arguments as `mkick prove` does, then writes the kernel's records of the named packages and of everything they import, prelude included, to an export file (`.mathx`), with `-o file`, or to standard output. Nothing is written if a package has errors. The standalone verifier `mverify` reads an export and replays its records through the kernel, without the parser, the elaborator, or the cache. It lists the axioms of declarations with `-axioms`, prints their types with `-show`, and compares the statements and definitions with those of a reference export with `-expect`. The format and the commands are described in doc/Export.md (§8.8).
 
-**Formatting.** `mkick fmt` formats files as `gofmt` does: to standard output, or in place with `-w`. Directories are walked recursively, skipping those named `testdata` below the named ones. `-l` lists the files whose formatting differs, and `-d` shows the differences. The formatter keeps the line structure of the source, aligns cells in columns, and rewrites Unicode spellings of tokens to ASCII (§4.6). As in Go, a long header is split after `(` and commas, or after a binary operator, since a line that ends in `)` ends the declaration's header there (§4.3). A parameter list whose first parameter and closer are on different lines, or which holds comments, is written as gofmt writes one: a group of parameters per line, each followed by a comma, and the closer at the start of a line, where the statement or result follows it. A chain of one operator broken after its operators, as `p &&` newline `q &&` newline `r`, indents its continuation lines one level, all of them:
+**Formatting.** `mkick fmt` formats files as `gofmt` does: to standard output, or in place with `-w`. Unlike `gofmt`, it indents with four spaces per level, not with tabs; there is no option to change this. Tabs in the source are accepted as white space. Directories are walked recursively, skipping those named `testdata` below the named ones. `-l` lists the files whose formatting differs, and `-d` shows the differences. The formatter keeps the line structure of the source, aligns cells in columns, and rewrites Unicode spellings of tokens to ASCII (§4.6). As in Go, a long header is split after `(` and commas, or after a binary operator, since a line that ends in `)` ends the declaration's header there (§4.3). A parameter list whose first parameter and closer are on different lines, or which holds comments, is written as gofmt writes one: a group of parameters per line, each followed by a comma, and the closer at the start of a line, where the statement or result follows it. A chain of one operator broken after its operators, as `p &&` newline `q &&` newline `r`, indents its continuation lines one level, all of them:
 
 ```go
 theorem Swap3(
-	p, q, r Prop,
-	h p && q && r,
+    p, q, r Prop,
+    h p && q && r,
 ) r &&
-	q &&
-	p {
-	x, y, z := h
-	exact {z, y, x}
+    q &&
+    p {
+    x, y, z := h
+    exact {z, y, x}
 }
 ```
 
@@ -801,10 +801,10 @@ var [A Type]
 var xs, ys List[A]
 
 theorem AppendNil() xs.Append(Nil) == xs {
-	induction xs {
-	case Nil:            rfl
-	case Cons(x, t, ih): unfold List.Append; rewrite ih
-	}
+    induction xs {
+    case Nil:            rfl
+    case Cons(x, t, ih): unfold List.Append; rewrite ih
+    }
 }
 ```
 
@@ -842,10 +842,10 @@ func two() Nat { 2 } // write two or two()
 var [A Type]
 
 func (xs List[A]) len() Nat {
-	switch xs {
-	case Nil:        0
-	case Cons(_, t): t.len() + 1
-	}
+    switch xs {
+    case Nil:        0
+    case Cons(_, t): t.len() + 1
+    }
 }
 
 func three() Nat { List.Cons(1, Cons(2, Cons(3, Nil))).len() } // method call
@@ -868,10 +868,10 @@ AxiomDecl   = "axiom" [ Receiver ] identifier Signature Expr .
 theorem AddZero(n Nat) n + 0 == n { rfl }
 
 theorem ZeroAdd(n Nat) 0 + n == n {
-	induction n {
-	case Zero:        rfl
-	case Succ(k, ih): omega
-	}
+    induction n {
+    case Zero:        rfl
+    case Succ(k, ih): omega
+    }
 }
 ```
 
@@ -940,24 +940,24 @@ CtorDecl      = identifier [ TypeParams ] [ Parameters ] [ ":" Expr ] .
 
 ```go
 type Color inductive {
-	Red
-	Green
-	Blue
+    Red
+    Green
+    Blue
 }
 
 type Tree[A Type] inductive {
-	Leaf
-	Node(left Tree[A], value A, right Tree[A])
+    Leaf
+    Node(left Tree[A], value A, right Tree[A])
 }
 
 type Vec[A Type] inductive(n Nat) {
-	Nil                     : Vec[A](0)
-	Cons(x A, xs Vec[A](n)) : Vec[A](n + 1)
+    Nil                     : Vec[A](0)
+    Cons(x A, xs Vec[A](n)) : Vec[A](n + 1)
 }
 
 type Even inductive(n Nat) Prop {
-	Zero            : Even(0)
-	Step(h Even(n)) : Even(n + 2)
+    Zero            : Even(0)
+    Step(h Even(n)) : Even(n + 2)
 }
 ```
 
@@ -973,7 +973,7 @@ type Even inductive(n Nat) Prop {
 <!-- errors -->
 ```go
 type Bad inductive {
-	Mk(f func(Bad) Nat) // ERROR "non-positive"
+    Mk(f func(Bad) Nat) // ERROR "non-positive"
 }
 ```
 
@@ -983,12 +983,12 @@ type Bad inductive {
 
 ```go
 type Rose[A Type] inductive {
-	Node(label A, children Forest[A])
+    Node(label A, children Forest[A])
 }
 
 type Forest[A Type] inductive {
-	Nil
-	Cons(t Rose[A], rest Forest[A])
+    Nil
+    Cons(t Rose[A], rest Forest[A])
 }
 ```
 
@@ -998,20 +998,20 @@ They have the same parameters, but may have different indices. They are in the s
 
 ```go
 type T inductive {
-	Node(label Nat, children List[T])
+    Node(label Nat, children List[T])
 }
 
 func (t T) size() Nat {
-	switch t {
-	case Node(_, cs): cs.size() + 1
-	}
+    switch t {
+    case Node(_, cs): cs.size() + 1
+    }
 }
 
 func (cs T.List) size() Nat {
-	switch cs {
-	case Nil:        0
-	case Cons(t, r): t.size() + r.size()
-	}
+    switch cs {
+    case Nil:        0
+    case Cons(t, r): t.size() + r.size()
+    }
 }
 ```
 
@@ -1034,13 +1034,13 @@ EmbeddedField = PatternName [ TypeArgs ] { TypeArgs | "." identifier } .
 
 ```go
 type Pos struct {
-	n Nat
-	h n > 0 // a proof
+    n Nat
+    h n > 0 // a proof
 }
 
 type Dep[A Type, B func(A) Type] struct {
-	fst A
-	snd B(fst) // depends on fst
+    fst A
+    snd B(fst) // depends on fst
 }
 
 func one() Pos { Pos{1, proof { omega }} }
@@ -1054,12 +1054,12 @@ func one() Pos { Pos{1, proof { omega }} }
 
 ```go
 type Named struct {
-	name String
+    name String
 }
 
 type Item struct {
-	Named
-	price Nat
+    Named
+    price Nat
 }
 
 func apple() Item { Item{Named: {"apple"}, price: 3} }
@@ -1070,19 +1070,19 @@ theorem AppleName() apple.name == "apple" { rfl } // promoted from Named
 
 ```go
 type A struct {
-	a Nat
+    a Nat
 }
 type B struct {
-	A
-	b Nat
+    A
+    b Nat
 }
 type C struct {
-	A
-	c Nat
+    A
+    c Nat
 }
 type D struct {
-	B
-	C // shares A with B: only c is stored
+    B
+    C // shares A with B: only c is stored
 }
 
 func d() D { D{B: {A: {1}, b: 2}, c: 3} }
@@ -1107,13 +1107,13 @@ MemberDecl    = identifier Signature Expr | IdentifierList Expr | EmbeddedField 
 
 ```go
 type Magma[M Type] interface {
-	op(a, b M) M
+    op(a, b M) M
 }
 
 type Monoid[M Type] interface {
-	Magma[M]
-	one M
-	opOne(a M) op(a, one) == a
+    Magma[M]
+    one M
+    opOne(a M) op(a, one) == a
 }
 ```
 
@@ -1133,15 +1133,15 @@ InstanceDecl = "instance" identifier [ TypeParams ] Expr LiteralValue .
 <!-- continue -->
 ```go
 instance NatMul Monoid[Nat] {
-	Magma: {op: func(a, b) { a * b }},
-	one:   1,
-	opOne: proof { intro a; show a * 1 == a; omega },
+    Magma: {op: func(a, b) { a * b }},
+    one:   1,
+    opOne: proof { intro a; show a * 1 == a; omega },
 }
 
 var [M Monoid]
 
 theorem OpOne2(a M) op(op(a, one), one) == a {
-	rewrite opOne, opOne
+    rewrite opOne, opOne
 }
 
 theorem NatOp() op(2, 3) == 6 { rfl } // resolves Magma[Nat] through NatMul
@@ -1184,18 +1184,18 @@ Every function and theorem terminates; there are no partial functions. A recursi
 
 ```go
 type Ev inductive(n Nat) Prop {
-	Zero          : Ev(0)
-	Step(h Ev(n)) : Ev(n + 2)
+    Zero          : Ev(0)
+    Step(h Ev(n)) : Ev(n + 2)
 }
 
 theorem (h Ev(n)) Double[n Nat]() exists(k Nat) n == 2 * k {
-	cases h {
-	case Zero: exists 0
-	case Step(h1):
-		k, hk := h1.Double() // recursion on the subproof h1
-		exists k + 1
-		omega
-	}
+    cases h {
+    case Zero: exists 0
+    case Step(h1):
+        k, hk := h1.Double() // recursion on the subproof h1
+        exists k + 1
+        omega
+    }
 }
 ```
 
@@ -1207,15 +1207,15 @@ Decreasing = "decreasing" Expr [ ProofExpr ] .
 
 ```go
 func gcd(a, b Nat) Nat decreasing b {
-	if h := b == 0 { a } else { gcd(b, a%b) }
+    if h := b == 0 { a } else { gcd(b, a%b) }
 }
 
 func ack(m, n Nat) Nat decreasing {m, n} {
-	switch m, n {
-	case 0, _:         n + 1
-	case k + 1, 0:     ack(k, 1)
-	case k + 1, j + 1: ack(k, ack(k+1, j))
-	}
+    switch m, n {
+    case 0, _:         n + 1
+    case k + 1, 0:     ack(k, 1)
+    case k + 1, j + 1: ack(k, ack(k+1, j))
+    }
 }
 ```
 
@@ -1256,9 +1256,9 @@ Attributes precede a declaration, on their own lines or on its line:
 ```go
 @derive(DecidableEq, Inhabited)
 type Color inductive {
-	Red
-	Green
-	Blue
+    Red
+    Green
+    Blue
 }
 
 theorem Distinct() Color.Red != Color.Blue { decide }
@@ -1291,10 +1291,10 @@ Directives are commands to the checker. They add nothing. The variables they men
 
 ```go
 func half(n Nat) Nat {
-	switch n {
-	case k + 2: half(k) + 1
-	default:    0
-	}
+    switch n {
+    case k + 2: half(k) + 1
+    default:    0
+    }
 }
 
 #eval half(7)                        // 3
@@ -1383,10 +1383,10 @@ The proof state is a list of *goals*. A goal has a *local context*, the variable
 Goals are displayed one hypothesis per line, name and type, a let-bound one with its value after `=`, then the target after `|-`. In a diagnostic, each line is a note:
 
 ```
-proof.math:11:20: error: rfl: add(0, Nat.Succ(k)) and Nat.Succ(k) are not definitionally equal
-proof.math:11:20: note: k Nat
-proof.math:11:20: note: ih add(0, k) == k
-proof.math:11:20: note: |- add(0, Nat.Succ(k)) == Nat.Succ(k)
+proof.math:11:23: error: rfl: add(0, Nat.Succ(k)) and Nat.Succ(k) are not definitionally equal
+proof.math:11:23: note: k Nat
+proof.math:11:23: note: ih add(0, k) == k
+proof.math:11:23: note: |- add(0, Nat.Succ(k)) == Nat.Succ(k)
 ```
 
 ### 7.2 Tactic blocks
@@ -1406,15 +1406,15 @@ The local definitions of blocks (§5.10) are tactics too. They add to the contex
 
 ```go
 theorem Loc(a, b Nat, h a == b) b == a {
-	h2 := Eq.Symm(h)   // type inferred
-	var h3 b == a = h2 // type given
-	exact h3
+    h2 := Eq.Symm(h)   // type inferred
+    var h3 b == a = h2 // type given
+    exact h3
 }
 
 theorem Split(p func(Nat) Prop, h exists(n Nat) p(n) && n > 0) exists(n Nat) p(n) {
-	n, hp, hn := h // destructuring
-	exists n
-	exact hp
+    n, hp, hn := h // destructuring
+    exists n
+    exact hp
 }
 ```
 
@@ -1429,9 +1429,9 @@ axiom Pt() Type
 axiom Mid(a, b Pt, h a != b) exists(m Pt) m != a && m != b
 
 theorem Third(a, b Pt, h a != b) exists(m Pt) m != b {
-	m, ... := Mid(a, b, ...) // h1: m != a, h2: m != b
-	exists m
-	exact h2
+    m, ... := Mid(a, b, ...) // h1: m != a, h2: m != b
+    exists m
+    exact h2
 }
 ```
 
@@ -1446,8 +1446,8 @@ Each tactic is given with its syntax, its effect on the main goal, and when it f
 
 ```go
 theorem I1(a, b Prop) a && b -> b && a {
-	intro {ha, hb}
-	exact {hb, ha}
+    intro {ha, hb}
+    exact {hb, ha}
 }
 ```
 
@@ -1463,9 +1463,9 @@ theorem I1(a, b Prop) a && b -> b && a {
 
 ```go
 theorem Ap(a, b, c Prop, f a -> b, g b -> c, ha a) c {
-	apply g
-	apply f
-	exact ha
+    apply g
+    apply f
+    exact ha
 }
 ```
 
@@ -1485,13 +1485,13 @@ theorem Ap(a, b, c Prop, f a -> b, g b -> c, ha a) c {
 import _ "std/logic"
 
 theorem Rw(a, b Nat, h a == b, h2 a > 0) b > 0 {
-	rewrite h at h2
-	exact h2
+    rewrite h at h2
+    exact h2
 }
 
 theorem RwIff(p, q Prop, h p <-> q, hq q) p {
-	rewrite h
-	exact hq
+    rewrite h
+    exact hq
 }
 ```
 
@@ -1517,7 +1517,7 @@ theorem RwIff(p, q Prop, h p <-> q, hq q) p {
 
 ```go
 theorem Ex() exists(n Nat) n + n == 4 {
-	exists 2
+    exists 2
 }
 ```
 
@@ -1562,8 +1562,8 @@ theorem Ex() exists(n Nat) n + n == 4 {
 
 ```go
 theorem Sp(p func(Nat) Prop, h forall(n Nat) p(n)) p(3) {
-	specialize h(3)
-	exact h
+    specialize h(3)
+    exact h
 }
 ```
 
@@ -1579,8 +1579,8 @@ theorem Sp(p func(Nat) Prop, h forall(n Nat) p(n)) p(3) {
 
 ```go
 theorem Sb(a, b Nat, h a == b + 1) a > b {
-	subst h
-	omega
+    subst h
+    omega
 }
 ```
 
@@ -1591,8 +1591,8 @@ theorem Sb(a, b Nat, h a == b + 1) a > b {
 
 ```go
 theorem Inj(m, n Nat, h Nat.Succ(m) == Nat.Succ(n)) m == n {
-	injection h as hmn
-	exact hmn
+    injection h as hmn
+    exact hmn
 }
 ```
 
@@ -1605,8 +1605,8 @@ theorem Inj(m, n Nat, h Nat.Succ(m) == Nat.Succ(n)) m == n {
 import _ "std/logic"
 
 theorem Fx(f, g func(Nat) Nat, h forall(x Nat) f(x) == g(x)) f == g {
-	funext x
-	exact h(x)
+    funext x
+    exact h(x)
 }
 ```
 
@@ -1630,17 +1630,17 @@ TacticCase      = ( "case" identifier [ "(" [ IdentifierList ] ")" ] | "default"
 
 ```go
 theorem Cs(a, b Prop, h a || b) b || a {
-	cases h {
-	case Inl(ha): right; exact ha
-	case Inr(hb): left; exact hb
-	}
+    cases h {
+    case Inl(ha): right; exact ha
+    case Inr(hb): left; exact hb
+    }
 }
 
 theorem Ind(n Nat) 0 + n == n {
-	induction n {
-	case Zero:        rfl
-	case Succ(k, ih): omega
-	}
+    induction n {
+    case Zero:        rfl
+    case Succ(k, ih): omega
+    }
 }
 ```
 
@@ -1658,11 +1658,11 @@ theorem Ind(n Nat) 0 + n == n {
 
 ```go
 theorem MaxGe(a, b Nat) a <= (if a <= b { b } else { a }) {
-	if h := a <= b {
-		simp h
-	} else {
-		simp h
-	}
+    if h := a <= b {
+        simp h
+    } else {
+        simp h
+    }
 }
 ```
 
@@ -1679,13 +1679,13 @@ theorem MaxGe(a, b Nat) a <= (if a <= b { b } else { a }) {
 ```go
 // Strong induction on Nat, as an eliminator.
 theorem StrongRec[motive func(n Nat) Prop](step forall(n Nat) (forall(m Nat) m < n -> motive(m)) -> motive(n), n Nat) motive(n) {
-	exact WellFounded.Fix[C: motive](NatLtWf(), step, n)
+    exact WellFounded.Fix[C: motive](NatLtWf(), step, n)
 }
 
 theorem Pos(n Nat) n == 0 || n >= 1 {
-	induction n using StrongRec {
-	case step(n, ih): omega
-	}
+    induction n using StrongRec {
+    case step(n, ih): omega
+    }
 }
 ```
 
@@ -1708,11 +1708,11 @@ CalcStep   = Expr ":" Expr .
 
 ```go
 theorem Cl(a, b Nat, h1 a <= b, h2 b < 10) a < 11 {
-	calc {
-		a <= b  : h1
-		_ < 10  : h2
-		_ <= 11 : proof { omega }
-	}
+    calc {
+        a <= b  : h1
+        _ < 10  : h2
+        _ <= 11 : proof { omega }
+    }
 }
 ```
 
@@ -1742,14 +1742,14 @@ AllTactic   = "all" TacticBlock .
 
 ```go
 theorem Ctor(a, b Prop, ha a, hb b) a && b {
-	constructor
-	{ exact ha }
-	{ exact hb }
+    constructor
+    { exact ha }
+    { exact hb }
 }
 
 theorem Al(a, b Prop, ha a, hb b) a && b && a {
-	constructor
-	all { try { assumption } else { constructor; all { assumption } } }
+    constructor
+    all { try { assumption } else { constructor; all { assumption } } }
 }
 ```
 
@@ -1793,15 +1793,15 @@ theorem Sp(n Nat) n + 0 + 0 == n { simp }
 theorem SpOnly(n Nat) double(n) == n + n { simp only double }
 
 theorem SpAt(n Nat, h n + 0 == 5) n == 5 {
-	simp at h
-	exact h
+    simp at h
+    exact h
 }
 
 theorem SpStar(a, b Nat, h1 a == b, h2 b == 3) a + 1 == 4 { simp * }
 
 theorem SpLinear(x, y Nat, h x == y) x + 1 + 1 == 2 + y {
-	simp // x == y
-	exact h
+    simp // x == y
+    exact h
 }
 ```
 
@@ -1877,7 +1877,7 @@ theorem Au(a, b, c Prop, f a -> b, g b -> c) a -> c { auto }
 theorem Step(n Nat) n < n + 1 { omega }
 
 theorem Au2(a, b, c, d, e, f, g Prop, h1 a -> b, h2 b -> c, h3 c -> d, h4 d -> e, h5 e -> f, h6 f -> g, ha a) g {
-	auto(depth: 8)
+    auto(depth: 8)
 }
 ```
 
@@ -2108,10 +2108,10 @@ The kernel has no termination checker. The elaborator compiles every recursive d
 
 ```go
 func add(m, n Nat) Nat {
-	switch n {
-	case Zero:    m
-	case Succ(k): Succ(add(m, k))
-	}
+    switch n {
+    case Zero:    m
+    case Succ(k): Succ(add(m, k))
+    }
 }
 
 #check add.Eq1 // add.Eq1[m Nat]() add(m, 0) == m
@@ -2367,12 +2367,12 @@ The abstract syntax is in `doc/grammar.asdl`, the checker's AST in `doc/ast.asdl
 The checker reports errors, warnings, and notes in the style of GCC, on standard error. The output of directives goes to standard output.
 
 ```
-proof.math:11:20: error: rfl: add(0, Nat.Succ(k)) and Nat.Succ(k) are not definitionally equal
-   11 | 	case Succ(k, ih): rfl
-      | 	                  ^
-proof.math:11:20: note: k Nat
-proof.math:11:20: note: ih add(0, k) == k
-proof.math:11:20: note: |- add(0, Nat.Succ(k)) == Nat.Succ(k)
+proof.math:11:23: error: rfl: add(0, Nat.Succ(k)) and Nat.Succ(k) are not definitionally equal
+   11 |     case Succ(k, ih): rfl
+      |                       ^
+proof.math:11:23: note: k Nat
+proof.math:11:23: note: ih add(0, k) == k
+proof.math:11:23: note: |- add(0, Nat.Succ(k)) == Nat.Succ(k)
 ```
 
 - **Header.** `file:line:column: severity: message`. Lines and columns start at 1; columns count code points. The severity is `error`, `warning`, or `note`.

@@ -6,7 +6,7 @@
     hq Q
     |- P && Q
   after: no goals
-7:2-7:54
+7:5-7:57
   before:
     P Prop
     Q Prop
@@ -14,7 +14,7 @@
     hq Q
     |- P && Q
   after: no goals
-7:21-7:33
+7:24-7:36
   before:
     P Prop
     Q Prop
@@ -22,7 +22,7 @@
     hq Q
     |- P
   after: no goals
-7:23-7:31
+7:26-7:34
   before:
     P Prop
     Q Prop
@@ -30,7 +30,7 @@
     hq Q
     |- P
   after: no goals
-7:41-7:53
+7:44-7:56
   before:
     P Prop
     Q Prop
@@ -38,7 +38,7 @@
     hq Q
     |- Q
   after: no goals
-7:43-7:51
+7:46-7:54
   before:
     P Prop
     Q Prop
@@ -52,31 +52,31 @@
     hp P
     |- P
   after: no goals
-11:2-13:3
+11:5-13:6
   before:
     P Prop
     hp P
     |- P
   after: no goals
-11:14-13:3
+11:17-13:6
   before:
     P Prop
     hp P
     |- P
   after: no goals
-12:3-12:27
+12:9-12:33
   before:
     P Prop
     hp P
     |- P
   after: no goals
-12:15-12:27
+12:21-12:33
   before:
     P Prop
     hp P
     |- P
   after: no goals
-12:17-12:25
+12:23-12:31
   before:
     P Prop
     hp P
@@ -123,7 +123,7 @@
     hqr Q -> R
     |- P -> R
   after: no goals
-36:2-36:10
+36:5-36:13
   before:
     P Prop
     Q Prop
@@ -139,7 +139,7 @@
     hqr Q -> R
     hp P
     |- R
-37:2-37:11
+37:5-37:14
   before:
     P Prop
     Q Prop
@@ -156,7 +156,7 @@
     hqr Q -> R
     hp P
     |- Q
-38:2-38:11
+38:5-38:14
   before:
     P Prop
     Q Prop
@@ -173,7 +173,7 @@
     hqr Q -> R
     hp P
     |- P
-39:2-39:10
+39:5-39:13
   before:
     P Prop
     Q Prop
@@ -189,7 +189,7 @@
     Q Prop
     |- P && Q -> Q && P
   after: no goals
-44:2-44:16
+44:5-44:19
   before:
     P Prop
     Q Prop
@@ -200,7 +200,7 @@
     hp P
     hq Q
     |- Q && P
-45:2-45:22
+45:5-45:25
   before:
     P Prop
     Q Prop
@@ -212,14 +212,14 @@
   before:
     |- (exists(n Nat) n == 2) -> (exists(m Nat) 2 == m)
   after: no goals
-49:2-49:14
+49:5-49:17
   before:
     |- (exists(n Nat) n == 2) -> (exists(m Nat) 2 == m)
   after:
     n Nat
     h n == 2
     |- exists(m Nat) 2 == m
-50:2-50:33
+50:5-50:36
   before:
     n Nat
     h n == 2
@@ -231,7 +231,7 @@
     Q Prop
     |- P -> Q -> P
   after: no goals
-55:2-55:7
+55:5-55:10
   before:
     P Prop
     Q Prop
@@ -242,7 +242,7 @@
     x P
     x' Q
     |- P
-56:2-56:12
+56:5-56:15
   before:
     P Prop
     Q Prop
@@ -257,7 +257,7 @@
     hp P
     |- Q -> P
   after: no goals
-60:2-60:9
+60:5-60:12
   before:
     P Prop
     Q Prop
@@ -269,7 +269,7 @@
     hp P
     _ Q
     |- P
-61:2-61:10
+61:5-61:13
   before:
     P Prop
     Q Prop
@@ -283,7 +283,7 @@
     hp P
     |- !!P
   after: no goals
-66:2-66:10
+66:5-66:13
   before:
     P Prop
     hp P
@@ -293,7 +293,7 @@
     hp P
     hn !P
     |- False
-67:2-67:14
+67:5-67:17
   before:
     P Prop
     hp P
@@ -308,7 +308,7 @@
     hq Q
     |- P && Q
   after: no goals
-72:2-72:14
+72:5-72:17
   before:
     P Prop
     Q Prop
@@ -326,7 +326,7 @@
     hp P
     hq Q
     |- Q
-73:2-73:10
+73:5-73:13
   before:
     P Prop
     Q Prop
@@ -344,7 +344,7 @@
     hp P
     hq Q
     |- Q
-74:2-74:10
+74:5-74:13
   before:
     P Prop
     Q Prop
@@ -362,7 +362,7 @@
     hr R
     |- (P && Q) && R
   after: no goals
-79:2-79:32
+79:5-79:35
   before:
     P Prop
     Q Prop
@@ -386,7 +386,7 @@
     hq Q
     hr R
     |- R
-80:2-80:10
+80:5-80:13
   before:
     P Prop
     Q Prop
@@ -410,7 +410,7 @@
     hq Q
     hr R
     |- R
-81:2-81:10
+81:5-81:13
   before:
     P Prop
     Q Prop
@@ -426,41 +426,41 @@
     b Nat
     |- a <= (if a <= b { b } else { a })
   after: no goals
-86:2-90:3
+86:5-90:6
   before:
     a Nat
     b Nat
     |- a <= (if a <= b { b } else { a })
   after: no goals
-86:17-88:3
-  before:
-    a Nat
-    b Nat
-    h a <= b
-    |- a <= (if a <= b { b } else { a })
-  after: no goals
-87:3-87:9
+86:20-88:6
   before:
     a Nat
     b Nat
     h a <= b
     |- a <= (if a <= b { b } else { a })
   after: no goals
-88:9-90:3
+87:9-87:15
+  before:
+    a Nat
+    b Nat
+    h a <= b
+    |- a <= (if a <= b { b } else { a })
+  after: no goals
+88:12-90:6
   before:
     a Nat
     b Nat
     h Nat.Ble(a, b) != Bool.true
     |- a <= (if a <= b { b } else { a })
   after: no goals
-88:9-90:3
+88:12-90:6
   before:
     a Nat
     b Nat
     h Nat.Ble(a, b) != Bool.true
     |- a <= (if a <= b { b } else { a })
   after: no goals
-89:3-89:9
+89:9-89:15
   before:
     a Nat
     b Nat
@@ -472,18 +472,18 @@
     a Nat
     |- a < 2 || a == 2 || 2 < a
   after: no goals
-94:2-100:3
+94:5-100:6
   before:
     a Nat
     |- a < 2 || a == 2 || 2 < a
   after: no goals
-94:16-96:3
+94:19-96:6
   before:
     a Nat
     h a < 2
     |- a < 2 || a == 2 || 2 < a
   after: no goals
-95:3-95:7
+95:9-95:13
   before:
     a Nat
     h a < 2
@@ -492,32 +492,32 @@
     a Nat
     h a < 2
     |- a < 2
-95:9-95:16
+95:15-95:22
   before:
     a Nat
     h a < 2
     |- a < 2
   after: no goals
-96:9-100:3
+96:12-100:6
   before:
     a Nat
     h Nat.Ble(a + 1, 2) != Bool.true
     |- a < 2 || a == 2 || 2 < a
   after: no goals
-96:9-100:3
+96:12-100:6
   before:
     a Nat
     h Nat.Ble(a + 1, 2) != Bool.true
     |- a < 2 || a == 2 || 2 < a
   after: no goals
-96:24-98:3
+96:27-98:6
   before:
     a Nat
     h Nat.Ble(a + 1, 2) != Bool.true
     e a == 2
     |- a < 2 || a == 2 || 2 < a
   after: no goals
-97:3-97:8
+97:9-97:14
   before:
     a Nat
     h Nat.Ble(a + 1, 2) != Bool.true
@@ -528,7 +528,7 @@
     h Nat.Ble(a + 1, 2) != Bool.true
     e a == 2
     |- a == 2 || 2 < a
-97:10-97:14
+97:16-97:20
   before:
     a Nat
     h Nat.Ble(a + 1, 2) != Bool.true
@@ -539,28 +539,28 @@
     h Nat.Ble(a + 1, 2) != Bool.true
     e a == 2
     |- a == 2
-97:16-97:23
+97:22-97:29
   before:
     a Nat
     h Nat.Ble(a + 1, 2) != Bool.true
     e a == 2
     |- a == 2
   after: no goals
-98:9-100:3
+98:12-100:6
   before:
     a Nat
     h Nat.Ble(a + 1, 2) != Bool.true
     e a != 2
     |- a < 2 || a == 2 || 2 < a
   after: no goals
-98:9-100:3
+98:12-100:6
   before:
     a Nat
     h Nat.Ble(a + 1, 2) != Bool.true
     e a != 2
     |- a < 2 || a == 2 || 2 < a
   after: no goals
-99:3-99:8
+99:9-99:14
   before:
     a Nat
     h Nat.Ble(a + 1, 2) != Bool.true
@@ -571,7 +571,7 @@
     h Nat.Ble(a + 1, 2) != Bool.true
     e a != 2
     |- a == 2 || 2 < a
-99:10-99:15
+99:16-99:21
   before:
     a Nat
     h Nat.Ble(a + 1, 2) != Bool.true
@@ -582,7 +582,7 @@
     h Nat.Ble(a + 1, 2) != Bool.true
     e a != 2
     |- 2 < a
-99:17-99:22
+99:23-99:28
   before:
     a Nat
     h Nat.Ble(a + 1, 2) != Bool.true
@@ -635,7 +635,7 @@
     h False
     |- P
   after: no goals
-107:2-107:9
+107:5-107:12
   before:
     P Prop
     h False
@@ -644,7 +644,7 @@
     P Prop
     h False
     |- False
-108:2-108:12
+108:5-108:15
   before:
     P Prop
     h False
@@ -655,14 +655,14 @@
     n Nat
     |- double(n) == n + n
   after: no goals
-115:2-115:21
+115:5-115:24
   before:
     n Nat
     |- double(n) == n + n
   after:
     n Nat
     |- n + n == n + n
-116:2-116:5
+116:5-116:8
   before:
     n Nat
     |- n + n == n + n
@@ -683,21 +683,21 @@
     h n == 0
     |- n == 0
   after: no goals
-123:2-123:10
+123:5-123:13
   before:
     n Nat
     h n == 0
     |- n == 0
   after:
     |- func(n Nat) n == 0 -> n == 0
-124:2-124:13
+124:5-124:16
   before:
     |- func(n Nat) n == 0 -> n == 0
   after:
     m Nat
     hm m == 0
     |- m == 0
-125:2-125:10
+125:5-125:13
   before:
     m Nat
     hm m == 0
@@ -711,7 +711,7 @@
     hp P
     |- Q && P
   after: no goals
-131:2-131:15
+131:5-131:18
   before:
     P Prop
     Q Prop
@@ -725,7 +725,7 @@
     hp P
     hq Q
     |- Q && P
-132:2-136:3
+132:5-136:6
   before:
     P Prop
     Q Prop
@@ -741,7 +741,7 @@
     hq Q
     both Q && P
     |- Q && P
-132:26-136:3
+132:29-136:6
   before:
     P Prop
     Q Prop
@@ -750,7 +750,7 @@
     hq Q
     |- Q && P
   after: no goals
-133:3-133:15
+133:9-133:21
   before:
     P Prop
     Q Prop
@@ -771,7 +771,7 @@
     hp P
     hq Q
     |- P
-134:3-134:11
+134:9-134:17
   before:
     P Prop
     Q Prop
@@ -792,7 +792,7 @@
     hp P
     hq Q
     |- P
-135:3-135:11
+135:9-135:17
   before:
     P Prop
     Q Prop
@@ -801,7 +801,7 @@
     hq Q
     |- P
   after: no goals
-137:2-137:12
+137:5-137:15
   before:
     P Prop
     Q Prop
@@ -815,20 +815,20 @@
   before:
     |- double(2) == 4
   after: no goals
-141:2-141:8
+141:5-141:11
   before:
     |- double(2) == 4
   after:
     n Nat = 2
     |- double(2) == 4
-142:2-142:21
+142:5-142:24
   before:
     n Nat = 2
     |- double(2) == 4
   after:
     n Nat = 2
     |- double(n) == 4
-143:2-143:5
+143:5-143:8
   before:
     n Nat = 2
     |- double(n) == 4
@@ -838,7 +838,7 @@
     h exists(n Nat) n + 1 == 3
     |- exists(m Nat) 3 == m + 1
   after: no goals
-147:2-147:12
+147:5-147:15
   before:
     h exists(n Nat) n + 1 == 3
     |- exists(m Nat) 3 == m + 1
@@ -846,7 +846,7 @@
     n Nat
     hn n + 1 == 3
     |- exists(m Nat) 3 == m + 1
-148:2-148:34
+148:5-148:37
   before:
     n Nat
     hn n + 1 == 3
@@ -860,7 +860,7 @@
     h P && Q && R
     |- R
   after: no goals
-152:2-152:15
+152:5-152:18
   before:
     P Prop
     Q Prop
@@ -875,7 +875,7 @@
     _ Q
     hr R
     |- R
-153:2-153:10
+153:5-153:13
   before:
     P Prop
     Q Prop
@@ -893,7 +893,7 @@
     hq Q
     |- Q && P
   after: no goals
-158:2-158:13
+158:5-158:16
   before:
     P Prop
     Q Prop
@@ -911,7 +911,7 @@
     hp P
     hq Q
     |- P
-159:2-159:10
+159:5-159:13
   before:
     P Prop
     Q Prop
@@ -929,7 +929,7 @@
     hp P
     hq Q
     |- P
-160:2-160:10
+160:5-160:13
   before:
     P Prop
     Q Prop
@@ -943,7 +943,7 @@
     Q Prop
     |- P && Q <-> Q && P
   after: no goals
-164:2-164:13
+164:5-164:16
   before:
     P Prop
     Q Prop
@@ -955,7 +955,7 @@
     P Prop
     Q Prop
     |- Q && P -> P && Q
-165:2-165:16
+165:5-165:19
   before:
     P Prop
     Q Prop
@@ -972,7 +972,7 @@
     P Prop
     Q Prop
     |- Q && P -> P && Q
-166:2-166:22
+166:5-166:25
   before:
     P Prop
     Q Prop
@@ -986,7 +986,7 @@
     P Prop
     Q Prop
     |- Q && P -> P && Q
-167:2-167:16
+167:5-167:19
   before:
     P Prop
     Q Prop
@@ -997,7 +997,7 @@
     hq Q
     hp P
     |- P && Q
-168:2-168:22
+168:5-168:25
   before:
     P Prop
     Q Prop
@@ -1012,7 +1012,7 @@
     hp P
     |- P || Q
   after: no goals
-172:2-172:6
+172:5-172:9
   before:
     P Prop
     Q Prop
@@ -1023,7 +1023,7 @@
     Q Prop
     hp P
     |- P
-173:2-173:10
+173:5-173:13
   before:
     P Prop
     Q Prop
@@ -1037,7 +1037,7 @@
     hq Q
     |- P || Q
   after: no goals
-177:2-177:7
+177:5-177:10
   before:
     P Prop
     Q Prop
@@ -1048,7 +1048,7 @@
     Q Prop
     hq Q
     |- Q
-178:2-178:12
+178:5-178:15
   before:
     P Prop
     Q Prop
@@ -1067,7 +1067,7 @@
   before:
     |- exists(n Nat) n + n == 4
   after: no goals
-185:2-185:10
+185:5-185:13
   before:
     |- exists(n Nat) n + n == 4
   after: no goals
@@ -1075,7 +1075,7 @@
   before:
     |- exists(n Nat) exists(m Nat) n + m == 5
   after: no goals
-189:2-189:13
+189:5-189:16
   before:
     |- exists(n Nat) exists(m Nat) n + m == 5
   after: no goals
@@ -1085,7 +1085,7 @@
     hp P
     |- exists(n Nat) P
   after: no goals
-193:2-193:10
+193:5-193:13
   before:
     P Prop
     hp P
@@ -1094,7 +1094,7 @@
     P Prop
     hp P
     |- P
-194:2-194:10
+194:5-194:13
   before:
     P Prop
     hp P
@@ -1189,7 +1189,7 @@
     h2 add(b, c) == 0
     |- add(a, c) == 0
   after: no goals
-228:2-228:12
+228:5-228:15
   before:
     a Nat
     b Nat
@@ -1204,7 +1204,7 @@
     h1 a == b
     h2 add(b, c) == 0
     |- add(b, c) == 0
-229:2-229:10
+229:5-229:13
   before:
     a Nat
     b Nat
@@ -1222,7 +1222,7 @@
     h2 add(b, c) == 0
     |- add(a, c) == 0
   after: no goals
-233:2-233:20
+233:5-233:23
   before:
     a Nat
     b Nat
@@ -1237,7 +1237,7 @@
     h1 a == b
     h2 add(a, c) == 0
     |- add(a, c) == 0
-234:2-234:10
+234:5-234:13
   before:
     a Nat
     b Nat
@@ -1262,7 +1262,7 @@
     b Nat
     |- add(add(a, 0), b) == add(a, b)
   after: no goals
-240:2-240:17
+240:5-240:20
   before:
     a Nat
     b Nat
@@ -1277,7 +1277,7 @@
     h2 b == c
     |- a == c
   after: no goals
-244:2-244:16
+244:5-244:19
   before:
     a Nat
     b Nat
@@ -1293,7 +1293,7 @@
     h a == b
     |- add(a, a) == add(b, b)
   after: no goals
-248:2-248:11
+248:5-248:14
   before:
     a Nat
     b Nat
@@ -1305,35 +1305,35 @@
     n Nat
     |- add(n, Nat.Succ(Nat.Zero)) == Nat.Succ(n)
   after: no goals
-254:2-254:12
+254:5-254:15
   before:
     n Nat
     |- add(n, Nat.Succ(Nat.Zero)) == Nat.Succ(n)
   after:
     n Nat
     |- Nat.Succ(add(n, Nat.Zero)) == Nat.Succ(n)
-255:2-255:41
+255:5-255:44
   before:
     n Nat
     |- Nat.Succ(add(n, Nat.Zero)) == Nat.Succ(n)
   after:
     n Nat
     |- Nat.Succ(add(n, 0)) == Nat.Succ(n)
-256:2-256:12
+256:5-256:15
   before:
     n Nat
     |- Nat.Succ(add(n, 0)) == Nat.Succ(n)
   after:
     n Nat
     |- Nat.Succ(n) == Nat.Succ(n)
-257:2-257:33
+257:5-257:36
   before:
     n Nat
     |- Nat.Succ(n) == Nat.Succ(n)
   after:
     n Nat
     |- Nat.Succ(n) == Nat.Succ(n)
-258:2-258:5
+258:5-258:8
   before:
     n Nat
     |- Nat.Succ(n) == Nat.Succ(n)
@@ -1345,7 +1345,7 @@
     h add(Nat.Succ(k), n) == 0
     |- add(Nat.Succ(k), n) == 0
   after: no goals
-262:2-262:12
+262:5-262:15
   before:
     n Nat
     k Nat
@@ -1356,7 +1356,7 @@
     k Nat
     h add(Nat.Succ(k), n) == 0
     |- add(Nat.Succ(k), n) == 0
-263:2-263:9
+263:5-263:12
   before:
     n Nat
     k Nat
@@ -1368,21 +1368,21 @@
     n Nat
     |- double(n) == n + n
   after: no goals
-267:2-267:15
+267:5-267:18
   before:
     n Nat
     |- double(n) == n + n
   after:
     n Nat
     |- n + n == n + n
-268:2-268:21
+268:5-268:24
   before:
     n Nat
     |- n + n == n + n
   after:
     n Nat
     |- n + n == n + n
-269:2-269:5
+269:5-269:8
   before:
     n Nat
     |- n + n == n + n
@@ -1393,7 +1393,7 @@
     h double(n) == 4
     |- n + n == 4
   after: no goals
-273:2-273:20
+273:5-273:23
   before:
     n Nat
     h double(n) == 4
@@ -1402,7 +1402,7 @@
     n Nat
     h n + n == 4
     |- n + n == 4
-274:2-274:9
+274:5-274:12
   before:
     n Nat
     h n + n == 4
@@ -1414,7 +1414,7 @@
     r List[Nat]
     |- List.app(List.Cons(x, r), List.Nil) == List.Cons(x, List.app(r, List.Nil))
   after: no goals
-285:2-285:17
+285:5-285:20
   before:
     x Nat
     r List[Nat]
@@ -1423,7 +1423,7 @@
     x Nat
     r List[Nat]
     |- List.Cons(x, List.app(r, List.Nil)) == List.Cons(x, List.app(r, List.Nil))
-286:2-286:69
+286:5-286:72
   before:
     x Nat
     r List[Nat]
@@ -1432,7 +1432,7 @@
     x Nat
     r List[Nat]
     |- List.Cons(x, List.app(r, List.Nil)) == List.Cons(x, List.app(r, List.Nil))
-287:2-287:5
+287:5-287:8
   before:
     x Nat
     r List[Nat]
@@ -1445,21 +1445,21 @@
     h P || Q
     |- Q || P
   after: no goals
-292:2-295:3
+292:5-295:6
   before:
     P Prop
     Q Prop
     h P || Q
     |- Q || P
   after: no goals
-293:7-293:31
+293:10-293:34
   before:
     P Prop
     Q Prop
     hp P
     |- Q || P
   after: no goals
-293:16-293:21
+293:19-293:24
   before:
     P Prop
     Q Prop
@@ -1470,21 +1470,21 @@
     Q Prop
     hp P
     |- P
-293:23-293:31
+293:26-293:34
   before:
     P Prop
     Q Prop
     hp P
     |- P
   after: no goals
-294:7-294:30
+294:10-294:33
   before:
     P Prop
     Q Prop
     hq Q
     |- Q || P
   after: no goals
-294:16-294:20
+294:19-294:23
   before:
     P Prop
     Q Prop
@@ -1495,7 +1495,7 @@
     Q Prop
     hq Q
     |- Q
-294:22-294:30
+294:25-294:33
   before:
     P Prop
     Q Prop
@@ -1509,7 +1509,7 @@
     h P || Q
     |- Q || P
   after: no goals
-299:2-299:9
+299:5-299:12
   before:
     P Prop
     Q Prop
@@ -1524,7 +1524,7 @@
     Q Prop
     h Q
     |- Q || P
-300:2-300:7
+300:5-300:10
   before:
     P Prop
     Q Prop
@@ -1543,7 +1543,7 @@
     Q Prop
     h Q
     |- Q || P
-301:2-301:12
+301:5-301:15
   before:
     P Prop
     Q Prop
@@ -1558,7 +1558,7 @@
     Q Prop
     h Q
     |- Q || P
-302:2-302:6
+302:5-302:9
   before:
     P Prop
     Q Prop
@@ -1569,7 +1569,7 @@
     Q Prop
     h Q
     |- Q
-303:2-303:12
+303:5-303:15
   before:
     P Prop
     Q Prop
@@ -1581,18 +1581,18 @@
     h exists(n Nat) n + 1 == 3
     |- exists(m Nat) 3 == m + 1
   after: no goals
-307:2-309:3
+307:5-309:6
   before:
     h exists(n Nat) n + 1 == 3
     |- exists(m Nat) 3 == m + 1
   after: no goals
-308:7-308:53
+308:10-308:56
   before:
     n Nat
     hn n + 1 == 3
     |- exists(m Nat) 3 == m + 1
   after: no goals
-308:21-308:53
+308:24-308:56
   before:
     n Nat
     hn n + 1 == 3
@@ -1603,24 +1603,24 @@
     b Bool
     |- negb(negb(b)) == b
   after: no goals
-320:2-323:3
+320:5-323:6
   before:
     b Bool
     |- negb(negb(b)) == b
   after: no goals
-321:7-321:17
+321:10-321:20
   before:
     |- negb(negb(Bool.true)) == Bool.true
   after: no goals
-321:14-321:17
+321:17-321:20
   before:
     |- negb(negb(Bool.true)) == Bool.true
   after: no goals
-322:7-322:17
+322:10-322:20
   before:
     |- negb(negb(Bool.false)) == Bool.false
   after: no goals
-322:14-322:17
+322:17-322:20
   before:
     |- negb(negb(Bool.false)) == Bool.false
   after: no goals
@@ -1629,24 +1629,24 @@
     b Bool
     |- and(b, Bool.true) == b
   after: no goals
-327:2-330:3
+327:5-330:6
   before:
     b Bool
     |- and(b, Bool.true) == b
   after: no goals
-328:7-328:16
+328:10-328:19
   before:
     |- and(Bool.true, Bool.true) == Bool.true
   after: no goals
-328:13-328:16
+328:16-328:19
   before:
     |- and(Bool.true, Bool.true) == Bool.true
   after: no goals
-329:2-329:16
+329:5-329:19
   before:
     |- and(Bool.false, Bool.true) == Bool.false
   after: no goals
-329:13-329:16
+329:16-329:19
   before:
     |- and(Bool.false, Bool.true) == Bool.false
   after: no goals
@@ -1655,37 +1655,37 @@
     n Nat
     |- n == 0 || (exists(k Nat) n == k + 1)
   after: no goals
-334:2-337:3
+334:5-337:6
   before:
     n Nat
     |- n == 0 || (exists(k Nat) n == k + 1)
   after: no goals
-335:7-335:25
+335:10-335:28
   before:
     |- Nat.Zero == 0 || (exists(k Nat) Nat.Zero == k + 1)
   after: no goals
-335:16-335:20
+335:19-335:23
   before:
     |- Nat.Zero == 0 || (exists(k Nat) Nat.Zero == k + 1)
   after:
     |- Nat.Zero == 0
-335:22-335:25
+335:25-335:28
   before:
     |- Nat.Zero == 0
   after: no goals
-336:7-336:31
+336:10-336:34
   before:
     k Nat
     |- Nat.Succ(k) == 0 || (exists(k1 Nat) Nat.Succ(k) == k1 + 1)
   after: no goals
-336:16-336:21
+336:19-336:24
   before:
     k Nat
     |- Nat.Succ(k) == 0 || (exists(k1 Nat) Nat.Succ(k) == k1 + 1)
   after:
     k Nat
     |- exists(k1 Nat) Nat.Succ(k) == k1 + 1
-336:23-336:31
+336:26-336:34
   before:
     k Nat
     |- exists(k1 Nat) Nat.Succ(k) == k1 + 1
@@ -1696,19 +1696,19 @@
     h Even(n + 2)
     |- Even(n)
   after: no goals
-349:2-351:3
+349:5-351:6
   before:
     n Nat
     h Even(n + 2)
     |- Even(n)
   after: no goals
-350:7-350:25
+350:10-350:28
   before:
     n Nat
     h' Even(n)
     |- Even(n)
   after: no goals
-350:17-350:25
+350:20-350:28
   before:
     n Nat
     h' Even(n)
@@ -1719,7 +1719,7 @@
     h Even(1)
     |- False
   after: no goals
-355:2-355:9
+355:5-355:12
   before:
     h Even(1)
     |- False
@@ -1730,32 +1730,32 @@
     h Even(n)
     |- n == 0 || (exists(m Nat) n == m + 2)
   after: no goals
-360:2-363:3
+360:5-363:6
   before:
     n Nat
     h Even(n)
     |- n == 0 || (exists(m Nat) n == m + 2)
   after: no goals
-361:7-361:25
+361:10-361:28
   before:
     |- 0 == 0 || (exists(m Nat) 0 == m + 2)
   after: no goals
-361:16-361:20
+361:19-361:23
   before:
     |- 0 == 0 || (exists(m Nat) 0 == m + 2)
   after:
     |- 0 == 0
-361:22-361:25
+361:25-361:28
   before:
     |- 0 == 0
   after: no goals
-362:7-362:53
+362:10-362:56
   before:
     _ Nat
     _ Even(_)
     |- _ + 2 == 0 || (exists(m Nat) _ + 2 == m + 2)
   after: no goals
-362:16-362:21
+362:19-362:24
   before:
     _ Nat
     _ Even(_)
@@ -1764,7 +1764,7 @@
     _ Nat
     _ Even(_)
     |- exists(m Nat) _ + 2 == m + 2
-362:23-362:53
+362:26-362:56
   before:
     _ Nat
     _ Even(_)
@@ -1775,7 +1775,7 @@
     b Bool
     |- negb(b) == Bool.true || negb(b) == Bool.false
   after: no goals
-368:2-368:15
+368:5-368:18
   before:
     b Bool
     |- negb(b) == Bool.true || negb(b) == Bool.false
@@ -1784,7 +1784,7 @@
     |- Bool.false == Bool.true || Bool.false == Bool.false
     b Bool
     |- Bool.true == Bool.true || Bool.true == Bool.false
-369:2-369:7
+369:5-369:10
   before:
     b Bool
     |- Bool.false == Bool.true || Bool.false == Bool.false
@@ -1795,7 +1795,7 @@
     |- Bool.false == Bool.false
     b Bool
     |- Bool.true == Bool.true || Bool.true == Bool.false
-370:2-370:5
+370:5-370:8
   before:
     b Bool
     |- Bool.false == Bool.false
@@ -1804,14 +1804,14 @@
   after:
     b Bool
     |- Bool.true == Bool.true || Bool.true == Bool.false
-371:2-371:6
+371:5-371:9
   before:
     b Bool
     |- Bool.true == Bool.true || Bool.true == Bool.false
   after:
     b Bool
     |- Bool.true == Bool.true
-372:2-372:5
+372:5-372:8
   before:
     b Bool
     |- Bool.true == Bool.true
@@ -1823,7 +1823,7 @@
     R Prop
     |- P && Q && R -> R
   after: no goals
-377:2-377:22
+377:5-377:25
   before:
     P Prop
     Q Prop
@@ -1837,7 +1837,7 @@
     hq Q
     hr R
     |- R
-378:2-378:10
+378:5-378:13
   before:
     P Prop
     Q Prop
@@ -1852,26 +1852,26 @@
     a Nat
     |- add(0, a) == a
   after: no goals
-383:2-388:3
+383:5-388:6
   before:
     a Nat
     |- add(0, a) == a
   after: no goals
-384:2-384:16
+384:5-384:19
   before:
     |- add(0, Nat.Zero) == Nat.Zero
   after: no goals
-384:13-384:16
+384:16-384:19
   before:
     |- add(0, Nat.Zero) == Nat.Zero
   after: no goals
-385:2-387:13
+385:5-387:19
   before:
     k Nat
     ih add(0, k) == k
     |- add(0, Nat.Succ(k)) == Nat.Succ(k)
   after: no goals
-386:3-386:13
+386:9-386:19
   before:
     k Nat
     ih add(0, k) == k
@@ -1880,7 +1880,7 @@
     k Nat
     ih add(0, k) == k
     |- Nat.Succ(add(0, k)) == Nat.Succ(k)
-387:3-387:13
+387:9-387:19
   before:
     k Nat
     ih add(0, k) == k
@@ -1891,7 +1891,7 @@
     a Nat
     |- add(0, a) == a
   after: no goals
-392:2-392:13
+392:5-392:16
   before:
     a Nat
     |- add(0, a) == a
@@ -1900,7 +1900,7 @@
     x Nat
     ih add(0, x) == x
     |- add(0, Nat.Succ(x)) == Nat.Succ(x)
-393:2-393:5
+393:5-393:8
   before:
     |- add(0, Nat.Zero) == Nat.Zero
     x Nat
@@ -1910,7 +1910,7 @@
     x Nat
     ih add(0, x) == x
     |- add(0, Nat.Succ(x)) == Nat.Succ(x)
-394:2-394:12
+394:5-394:15
   before:
     x Nat
     ih add(0, x) == x
@@ -1919,7 +1919,7 @@
     x Nat
     ih add(0, x) == x
     |- Nat.Succ(add(0, x)) == Nat.Succ(x)
-395:2-395:12
+395:5-395:15
   before:
     x Nat
     ih add(0, x) == x
@@ -1931,30 +1931,30 @@
     a Nat
     |- add(Nat.Succ(m), a) == Nat.Succ(add(m, a))
   after: no goals
-407:2-412:3
+407:5-412:6
   before:
     m Nat
     a Nat
     |- add(Nat.Succ(m), a) == Nat.Succ(add(m, a))
   after: no goals
-408:2-408:16
+408:5-408:19
   before:
     m Nat
     |- add(Nat.Succ(m), Nat.Zero) == Nat.Succ(add(m, Nat.Zero))
   after: no goals
-408:13-408:16
+408:16-408:19
   before:
     m Nat
     |- add(Nat.Succ(m), Nat.Zero) == Nat.Succ(add(m, Nat.Zero))
   after: no goals
-409:2-411:13
+409:5-411:19
   before:
     m Nat
     k Nat
     ih add(Nat.Succ(m), k) == Nat.Succ(add(m, k))
     |- add(Nat.Succ(m), Nat.Succ(k)) == Nat.Succ(add(m, Nat.Succ(k)))
   after: no goals
-410:3-410:13
+410:9-410:19
   before:
     m Nat
     k Nat
@@ -1965,7 +1965,7 @@
     k Nat
     ih add(Nat.Succ(m), k) == Nat.Succ(add(m, k))
     |- Nat.Succ(add(Nat.Succ(m), k)) == Nat.Succ(Nat.Succ(add(m, k)))
-411:3-411:13
+411:9-411:19
   before:
     m Nat
     k Nat
@@ -1978,30 +1978,30 @@
     a Nat
     |- addAcc(m, a) == add(m, a)
   after: no goals
-416:2-423:3
+416:5-423:6
   before:
     m Nat
     a Nat
     |- addAcc(m, a) == add(m, a)
   after: no goals
-417:2-418:6
+417:5-418:12
   before:
     m Nat
     |- addAcc(m, Nat.Zero) == add(m, Nat.Zero)
   after: no goals
-418:3-418:6
+418:9-418:12
   before:
     m Nat
     |- addAcc(m, Nat.Zero) == add(m, Nat.Zero)
   after: no goals
-419:2-422:22
+419:5-422:28
   before:
     k Nat
     ih func(m Nat) addAcc(m, k) == add(m, k)
     m Nat
     |- addAcc(m, Nat.Succ(k)) == add(m, Nat.Succ(k))
   after: no goals
-420:3-420:53
+420:9-420:59
   before:
     k Nat
     ih func(m Nat) addAcc(m, k) == add(m, k)
@@ -2012,7 +2012,7 @@
     ih func(m Nat) addAcc(m, k) == add(m, k)
     m Nat
     |- addAcc(Nat.Succ(m), k) == Nat.Succ(add(m, k))
-421:3-421:26
+421:9-421:32
   before:
     k Nat
     ih func(m Nat) addAcc(m, k) == add(m, k)
@@ -2023,7 +2023,7 @@
     ih func(m Nat) addAcc(m, k) == add(m, k)
     m Nat
     |- add(Nat.Succ(m), k) == Nat.Succ(add(m, k))
-422:3-422:22
+422:9-422:28
   before:
     k Nat
     ih func(m Nat) addAcc(m, k) == add(m, k)
@@ -2035,27 +2035,27 @@
     xs List[Nat]
     |- List.app(xs, List.Nil) == xs
   after: no goals
-428:2-433:3
+428:5-433:6
   before:
     xs List[Nat]
     |- List.app(xs, List.Nil) == xs
   after: no goals
-429:2-429:15
+429:5-429:18
   before:
     |- List.app(List.Nil, List.Nil) == List.Nil
   after: no goals
-429:12-429:15
+429:15-429:18
   before:
     |- List.app(List.Nil, List.Nil) == List.Nil
   after: no goals
-430:2-432:13
+430:5-432:19
   before:
     x Nat
     r List[Nat]
     ih List.app(r, List.Nil) == r
     |- List.app(List.Cons(x, r), List.Nil) == List.Cons(x, r)
   after: no goals
-431:3-431:18
+431:9-431:24
   before:
     x Nat
     r List[Nat]
@@ -2066,7 +2066,7 @@
     r List[Nat]
     ih List.app(r, List.Nil) == r
     |- List.Cons(x, List.app(r, List.Nil)) == List.Cons(x, r)
-432:3-432:13
+432:9-432:19
   before:
     x Nat
     r List[Nat]
@@ -2079,28 +2079,28 @@
     h Even(n)
     |- isEven(n) == Bool.true
   after: no goals
-445:2-448:3
+445:5-448:6
   before:
     n Nat
     h Even(n)
     |- isEven(n) == Bool.true
   after: no goals
-446:2-446:24
+446:5-446:27
   before:
     |- isEven(0) == Bool.true
   after: no goals
-446:21-446:24
+446:24-446:27
   before:
     |- isEven(0) == Bool.true
   after: no goals
-447:2-447:29
+447:5-447:32
   before:
     n Nat
     h' Even(n)
     ih isEven(n) == Bool.true
     |- isEven(n + 2) == Bool.true
   after: no goals
-447:21-447:29
+447:24-447:32
   before:
     n Nat
     h' Even(n)
@@ -2113,7 +2113,7 @@
     h a == a
     |- a == a
   after: no goals
-453:2-453:13
+453:5-453:16
   before:
     a Nat
     h a == a
@@ -2125,7 +2125,7 @@
     ih x == x -> x == x
     h Nat.Succ(x) == Nat.Succ(x)
     |- Nat.Succ(x) == Nat.Succ(x)
-454:2-454:9
+454:5-454:12
   before:
     h Nat.Zero == Nat.Zero
     |- Nat.Zero == Nat.Zero
@@ -2138,7 +2138,7 @@
     ih x == x -> x == x
     h Nat.Succ(x) == Nat.Succ(x)
     |- Nat.Succ(x) == Nat.Succ(x)
-455:2-455:9
+455:5-455:12
   before:
     x Nat
     ih x == x -> x == x
@@ -2162,7 +2162,7 @@
     h a == b
     |- add(a, 0) == add(0, b)
   after: no goals
-462:2-466:3
+462:5-466:6
   before:
     a Nat
     b Nat
@@ -2179,7 +2179,7 @@
     h3 c == 7
     |- a < 7
   after: no goals
-470:2-474:3
+470:5-474:6
   before:
     a Nat
     b Nat
@@ -2198,7 +2198,7 @@
     h2 b < c
     |- a < c
   after: no goals
-478:2-481:3
+478:5-481:6
   before:
     a Nat
     b Nat
@@ -2218,7 +2218,7 @@
     h3 d == a
     |- d < c
   after: no goals
-485:2-489:3
+485:5-489:6
   before:
     a Nat
     b Nat
@@ -2235,7 +2235,7 @@
     Q Prop
     |- P && Q -> Q && P
   after: no goals
-494:2-494:16
+494:5-494:19
   before:
     P Prop
     Q Prop
@@ -2246,7 +2246,7 @@
     hp P
     hq Q
     |- Q && P
-495:2-495:13
+495:5-495:16
   before:
     P Prop
     Q Prop
@@ -2264,7 +2264,7 @@
     hp P
     hq Q
     |- P
-496:2-496:14
+496:5-496:17
   before:
     P Prop
     Q Prop
@@ -2282,7 +2282,7 @@
     hp P
     hq Q
     |- P
-496:4-496:12
+496:7-496:15
   before:
     P Prop
     Q Prop
@@ -2290,7 +2290,7 @@
     hq Q
     |- Q
   after: no goals
-497:2-497:14
+497:5-497:17
   before:
     P Prop
     Q Prop
@@ -2298,7 +2298,7 @@
     hq Q
     |- P
   after: no goals
-497:4-497:12
+497:7-497:15
   before:
     P Prop
     Q Prop
@@ -2313,14 +2313,14 @@
     hp P
     |- Q || P
   after: no goals
-501:2-501:53
+501:5-501:56
   before:
     P Prop
     Q Prop
     hp P
     |- Q || P
   after: no goals
-501:8-501:12
+501:11-501:15
   before:
     P Prop
     Q Prop
@@ -2331,14 +2331,14 @@
     Q Prop
     hp P
     |- Q
-501:14-501:24
+501:17-501:27
   before:
     P Prop
     Q Prop
     hp P
     |- Q
   failed
-501:34-501:39
+501:37-501:42
   before:
     P Prop
     Q Prop
@@ -2349,7 +2349,7 @@
     Q Prop
     hp P
     |- P
-501:41-501:51
+501:44-501:54
   before:
     P Prop
     Q Prop
@@ -2364,7 +2364,7 @@
     hp P
     |- Q || R || P
   after: no goals
-505:2-505:97
+505:5-505:100
   before:
     P Prop
     Q Prop
@@ -2372,7 +2372,7 @@
     hp P
     |- Q || R || P
   after: no goals
-505:8-505:12
+505:11-505:15
   before:
     P Prop
     Q Prop
@@ -2385,7 +2385,7 @@
     R Prop
     hp P
     |- Q
-505:14-505:24
+505:17-505:27
   before:
     P Prop
     Q Prop
@@ -2393,7 +2393,7 @@
     hp P
     |- Q
   failed
-505:38-505:43
+505:41-505:46
   before:
     P Prop
     Q Prop
@@ -2406,7 +2406,7 @@
     R Prop
     hp P
     |- R || P
-505:45-505:49
+505:48-505:52
   before:
     P Prop
     Q Prop
@@ -2419,7 +2419,7 @@
     R Prop
     hp P
     |- R
-505:51-505:61
+505:54-505:64
   before:
     P Prop
     Q Prop
@@ -2427,7 +2427,7 @@
     hp P
     |- R
   failed
-505:71-505:76
+505:74-505:79
   before:
     P Prop
     Q Prop
@@ -2440,7 +2440,7 @@
     R Prop
     hp P
     |- R || P
-505:78-505:83
+505:81-505:86
   before:
     P Prop
     Q Prop
@@ -2453,7 +2453,7 @@
     R Prop
     hp P
     |- P
-505:85-505:95
+505:88-505:98
   before:
     P Prop
     Q Prop
@@ -2467,7 +2467,7 @@
     hp P
     |- P
   after: no goals
-509:2-509:29
+509:5-509:32
   before:
     P Prop
     hp P
@@ -2476,7 +2476,7 @@
     P Prop
     hp P
     |- P
-509:8-509:15
+509:11-509:18
   before:
     P Prop
     hp P
@@ -2485,13 +2485,13 @@
     P Prop
     hp P
     |- False
-509:17-509:27
+509:20-509:30
   before:
     P Prop
     hp P
     |- False
   failed
-510:2-510:10
+510:5-510:13
   before:
     P Prop
     hp P
@@ -2507,7 +2507,7 @@
     hr R
     |- P && Q && R
   after: no goals
-514:2-514:49
+514:5-514:52
   before:
     P Prop
     Q Prop
@@ -2517,7 +2517,7 @@
     hr R
     |- P && Q && R
   after: no goals
-514:8-514:47
+514:11-514:50
   before:
     P Prop
     Q Prop
@@ -2541,7 +2541,7 @@
     hq Q
     hr R
     |- Q && R
-514:8-514:47
+514:11-514:50
   before:
     P Prop
     Q Prop
@@ -2565,7 +2565,7 @@
     hq Q
     hr R
     |- Q && R
-514:8-514:47
+514:11-514:50
   before:
     P Prop
     Q Prop
@@ -2589,7 +2589,7 @@
     hq Q
     hr R
     |- R
-514:8-514:47
+514:11-514:50
   before:
     P Prop
     Q Prop
@@ -2613,7 +2613,7 @@
     hq Q
     hr R
     |- R
-514:8-514:47
+514:11-514:50
   before:
     P Prop
     Q Prop
@@ -2623,7 +2623,7 @@
     hr R
     |- R
   after: no goals
-514:14-514:25
+514:17-514:28
   before:
     P Prop
     Q Prop
@@ -2647,7 +2647,7 @@
     hq Q
     hr R
     |- Q && R
-514:14-514:25
+514:17-514:28
   before:
     P Prop
     Q Prop
@@ -2664,7 +2664,7 @@
     hr R
     |- Q && R
   failed
-514:14-514:25
+514:17-514:28
   before:
     P Prop
     Q Prop
@@ -2688,7 +2688,7 @@
     hq Q
     hr R
     |- R
-514:14-514:25
+514:17-514:28
   before:
     P Prop
     Q Prop
@@ -2705,7 +2705,7 @@
     hr R
     |- R
   failed
-514:14-514:25
+514:17-514:28
   before:
     P Prop
     Q Prop
@@ -2715,7 +2715,7 @@
     hr R
     |- R
   failed
-514:35-514:45
+514:38-514:48
   before:
     P Prop
     Q Prop
@@ -2739,7 +2739,7 @@
     hq Q
     hr R
     |- Q && R
-514:35-514:45
+514:38-514:48
   before:
     P Prop
     Q Prop
@@ -2763,7 +2763,7 @@
     hq Q
     hr R
     |- R
-514:35-514:45
+514:38-514:48
   before:
     P Prop
     Q Prop
@@ -2778,23 +2778,23 @@
     b Bool
     |- negb(negb(negb(b))) == negb(b)
   after: no goals
-518:2-518:9
+518:5-518:12
   before:
     b Bool
     |- negb(negb(negb(b))) == negb(b)
   after:
     |- negb(negb(negb(Bool.false))) == negb(Bool.false)
     |- negb(negb(negb(Bool.true))) == negb(Bool.true)
-519:2-519:13
+519:5-519:16
   before:
     |- negb(negb(negb(Bool.false))) == negb(Bool.false)
     |- negb(negb(negb(Bool.true))) == negb(Bool.true)
   after: no goals
-519:8-519:11
+519:11-519:14
   before:
     |- negb(negb(negb(Bool.false))) == negb(Bool.false)
   after: no goals
-519:8-519:11
+519:11-519:14
   before:
     |- negb(negb(negb(Bool.true))) == negb(Bool.true)
   after: no goals
@@ -2806,7 +2806,7 @@
     hnp !P
     |- Q
   after: no goals
-524:2-524:9
+524:5-524:12
   before:
     P Prop
     Q Prop
@@ -2819,7 +2819,7 @@
     hp P
     hnp !P
     |- False
-525:2-525:15
+525:5-525:18
   before:
     P Prop
     Q Prop
@@ -2833,7 +2833,7 @@
     h a == 0
     |- add(a, 0) == 0
   after: no goals
-529:2-529:10
+529:5-529:13
   before:
     a Nat
     h a == 0
@@ -2841,7 +2841,7 @@
   after:
     a Nat
     |- a == 0 -> add(a, 0) == 0
-530:2-530:10
+530:5-530:13
   before:
     a Nat
     |- a == 0 -> add(a, 0) == 0
@@ -2849,7 +2849,7 @@
     a Nat
     h' a == 0
     |- add(a, 0) == 0
-531:2-531:12
+531:5-531:15
   before:
     a Nat
     h' a == 0
@@ -2862,7 +2862,7 @@
     h Nat.Succ(a) == Nat.Zero
     |- P
   after: no goals
-535:2-535:15
+535:5-535:18
   before:
     P Prop
     a Nat

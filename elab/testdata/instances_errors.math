@@ -1,7 +1,7 @@
 // errorcheck
 
 type Pointed[A Type] interface {
-	point A
+    point A
 }
 
 // §6.8: overlapping instances of equal priority in one package.
